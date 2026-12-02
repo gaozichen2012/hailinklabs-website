@@ -392,6 +392,9 @@ h1 {
   font-size: 14px;
 }
 .category-links a {
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   gap: 18px;
   padding: 12px 20px;
   border: 1px solid var(--line);
@@ -553,6 +556,7 @@ h1 {
 .screenshot-grid figcaption {
   font-size: 12px;
   color: #3d5545;
+  overflow-wrap: anywhere;
 }
 .product-story {
   padding: 56px;
@@ -866,6 +870,12 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 16px;
     padding: 20px;
+  }
+  .product-gallery .screenshot-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(clamp(45%, 10ch, 100%), 1fr)
+    );
   }
   .policy {
     padding: 28px;

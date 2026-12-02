@@ -54,6 +54,7 @@ test('GEO discovery and compatible handoff facts', async ({ request }) => {
     );
     expect(product.listing.appId).toBeGreaterThan(0);
     expect(product.listing.version).toBeTruthy();
+    expect(manifest.updatedAt >= product.listing.verified).toBe(true);
     expect(product.fitAndLimits).toHaveLength(2);
     expect(product.templates.length).toBeGreaterThanOrEqual(1);
     expect(

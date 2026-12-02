@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
 import { changedUrls, validateManifest } from './indexnow-lib.mjs';
+import { prepareBaseline } from './indexnow-baseline.mjs';
 const config = JSON.parse(
   await readFile('src/data/search-config.json', 'utf8'),
 );
@@ -13,6 +14,7 @@ if (process.argv[2] === 'snapshot') {
   let baseline;
   try {
     const r = await fetch(`${origin}/indexnow-manifest.json`, {
+      redirect: 'error',
       signal: AbortSignal.timeout(20000),
     });
     if (r.status === 404)
@@ -21,12 +23,15 @@ if (process.argv[2] === 'snapshot') {
         initial: true,
         manifest: { version: 1, entries: [] },
       };
-    else if (r.ok)
+    else if (r.ok) {
+      const observed = validateManifest(await r.json());
+      const manifest = await prepareBaseline(observed);
       baseline = {
         available: true,
-        manifest: validateManifest(await r.json()),
+        manifest,
+        ...(manifest !== observed && { observedManifest: observed }),
       };
-    else throw new Error(`Snapshot HTTP ${r.status}`);
+    } else throw new Error(`Snapshot HTTP ${r.status}`);
   } catch (error) {
     baseline = { available: false, error: error.message };
   }
@@ -41,14 +46,28 @@ if (process.argv[2] === 'snapshot') {
     JSON.parse(await readFile('dist/indexnow-manifest.json', 'utf8')),
   );
   const baseline = JSON.parse(await readFile(baselineFile, 'utf8'));
-  const urls = baseline.available
-    ? changedUrls(local.entries, baseline.manifest.entries)
-    : [];
+  let urls = [];
+  let baselineError = baseline.error;
+  if (baseline.available) {
+    try {
+      // Also handle a pre-upgrade snapshot saved by the old command.
+      const previous = local.entries.some((entry) => entry.semanticSha256)
+        ? await prepareBaseline(baseline.manifest)
+        : validateManifest(baseline.manifest);
+      urls = changedUrls(local.entries, previous.entries);
+    } catch (error) {
+      baselineError = error.message;
+    }
+  }
   const receipt = {
     checkedAt: new Date().toISOString(),
     initial: baseline.initial || false,
     urls,
-    state: baseline.available ? 'NO_CHANGES' : 'BASELINE_UNAVAILABLE',
+    state:
+      baseline.available && !baselineError
+        ? 'NO_CHANGES'
+        : 'BASELINE_UNAVAILABLE',
+    ...(baselineError && { error: baselineError }),
     attempts: [],
   };
   if (urls.length) {
@@ -57,11 +76,13 @@ if (process.argv[2] === 'snapshot') {
       throw new Error('IndexNow key file mismatch');
     try {
       const key = await fetch(`${origin}/${config.indexNowKey}.txt`, {
+        redirect: 'error',
         signal: AbortSignal.timeout(20000),
       });
       if (!key.ok || (await key.text()).trim() !== config.indexNowKey)
         throw new Error('Live key is not ready');
       const live = await fetch(`${origin}/indexnow-manifest.json`, {
+        redirect: 'error',
         signal: AbortSignal.timeout(20000),
       });
       if (

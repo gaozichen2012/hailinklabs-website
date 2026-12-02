@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { legacyFingerprint, semanticFingerprint } from './indexnow-lib.mjs';
 const xml = await readFile('dist/sitemap.xml', 'utf8');
 const entries = [];
 for (const match of xml.matchAll(
@@ -10,22 +10,11 @@ for (const match of xml.matchAll(
     `dist/${url.pathname === '/' ? 'index' : url.pathname.slice(1)}.html`,
     'utf8',
   );
-  // Navigation/CSS-only changes do not trigger bulk notifications. Main content,
-  // metadata and schema changes do; all are already live before submission.
-  const substantive = [
-    html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1],
-    html.match(/<title>(.*?)<\/title>/)?.[1],
-    ...html.matchAll(/<meta name="(?:description|apple-itunes-app)"[^>]*>/g),
-    ...html.matchAll(
-      /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-    ),
-  ]
-    .map((part) => String(part))
-    .join('\n');
   entries.push({
     url: url.href,
     lastmod: match[2],
-    sha256: createHash('sha256').update(substantive).digest('hex'),
+    sha256: legacyFingerprint(html),
+    semanticSha256: semanticFingerprint(html),
   });
 }
 if (!entries.length) throw new Error('Empty indexable manifest');

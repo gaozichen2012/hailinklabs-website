@@ -5,6 +5,51 @@ import { productGalleries } from '../src/data/screenshots';
 test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
 
 for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'en'} large type keeps category links and screenshot captions inside a narrow screen`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`${prefix}/products`);
+    await page
+      .locator('.category-links a, .category-count')
+      .evaluateAll((elements) =>
+        elements.forEach((el) => ((el as HTMLElement).style.fontSize = '32px')),
+      );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    await page.locator('.category-links a[href="#work"]').press('Enter');
+    await expect(page.locator('#work')).toBeInViewport();
+
+    await page.goto(`${prefix}/products/tmproof`);
+    const gallery = page.locator('.product-gallery').last();
+    const figures = gallery.locator('figure');
+    const columns = () =>
+      figures.evaluateAll(
+        (items) =>
+          new Set(items.map((item) => item.getBoundingClientRect().x)).size,
+      );
+    expect(await columns()).toBe(2);
+    await gallery
+      .locator('.screenshot-grid, figcaption')
+      .evaluateAll((elements) =>
+        elements.forEach((el) => ((el as HTMLElement).style.fontSize = '32px')),
+      );
+    expect(await columns()).toBe(1);
+    const overflow = await gallery
+      .locator('figcaption')
+      .evaluateAll((captions) =>
+        captions
+          .filter((caption) => caption.scrollWidth > caption.clientWidth)
+          .map((caption) => caption.textContent),
+      );
+    expect(overflow).toEqual([]);
+    const original = figures.first().locator('a');
+    const href = await original.getAttribute('href');
+    await original.press('Enter');
+    await expect(page).toHaveURL(href!);
+  });
+
   test(`${prefix || 'en'} responsive screenshots load without scripts and keep original links`, async ({
     page,
     request,

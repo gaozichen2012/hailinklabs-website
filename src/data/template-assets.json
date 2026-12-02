@@ -213,13 +213,13 @@
     },
     {
       "file": "/downloads/repeat-customer-invoice-example.xlsx",
-      "sha256": "8e4ef673a4063b8c52035b1a32823864e711ab976938d00316b3eb103581d006",
-      "bytes": 4915
+      "sha256": "7a29dcdc4b8b61883695791ffd4975e4079c287468ddca6e062d36978e8a5525",
+      "bytes": 5088
     },
     {
       "file": "/downloads/repeat-customer-invoice.xlsx",
-      "sha256": "75ea40a3fd5ba41a5dd2370164ece1515313ed9120027342092e1c6745737bfb",
-      "bytes": 4722
+      "sha256": "3746fe9b6027c365ae160b61a0d0f1c0fed166fe0ed2573fc26692f09605b13f",
+      "bytes": 4894
     }
   ]
 }

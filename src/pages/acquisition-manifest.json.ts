@@ -9,7 +9,12 @@ export function GET() {
     JSON.stringify(
       {
         schemaVersion: 1,
-        updatedAt: '2026-11-20',
+        updatedAt: [
+          '2026-11-20', // Last change to the handoff content outside listing verification.
+          ...Object.values(listings).map((listing) => listing.verified),
+        ]
+          .sort()
+          .at(-1),
         origin: site.url,
         listingSource: 'src/data/catalog.ts; verified public US Apple listings',
         metrics:

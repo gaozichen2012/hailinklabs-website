@@ -3,6 +3,32 @@ import { guides, templates } from '../src/data/resources';
 import { listings } from '../src/data/catalog';
 import { buildAppStoreUrl, campaignName } from '../src/data/app-store';
 for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'English'} template cards offer named downloads in the page language`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/templates`);
+    const cards = page.locator('.template-cards article');
+    await expect(cards).toHaveCount(templates.length);
+    for (const sheet of templates) {
+      const title = sheet.title[prefix ? 1 : 0];
+      const card = cards.filter({
+        has: page.getByRole('heading', { name: title, exact: true }),
+      });
+      const csv = card.locator(
+        `a[href="/downloads/${sheet.slug}${prefix ? '-zh' : ''}.csv"][download]`,
+      );
+      await expect(csv).toHaveAccessibleName(
+        `${prefix ? '中文 CSV' : 'English CSV'} — ${title}`,
+      );
+      await expect(card.locator('a[href$=".pdf"]')).toHaveAccessibleName(
+        `${prefix ? 'Letter PDF（英文）' : 'Letter PDF (English)'} — ${title}`,
+      );
+      await expect(card.locator('a[href$=".xlsx"][download]')).toHaveCount(
+        sheet.slug === 'repeat-customer-invoice' ? 1 : 0,
+      );
+    }
+  });
+
   test(`${prefix || 'English'} printing keeps guide content and isolates the blank worksheet`, async ({
     page,
   }) => {
