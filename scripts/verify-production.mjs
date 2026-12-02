@@ -93,7 +93,7 @@ const request = (url, options) =>
 
 async function readRemote(url, file, size) {
   const video = file.endsWith('.mp4');
-  const chunk = 1024 * 1024;
+  const chunk = 256 * 1024;
   const hash = createHash('sha256');
   for (let start = 0; ; start += chunk) {
     const end = Math.min(start + chunk, size) - 1;
