@@ -13,7 +13,21 @@ for (const prefix of ['', '/zh']) {
     await expect(page.locator('#family')).toContainText('StoryUndo');
     await expect(page.locator('#family')).toContainText('ClueMend');
     await page.locator(`header a[href="${prefix}/support"]`).click();
-    await expect(page.locator('.support-directory a')).toHaveCount(29);
+    const supportLinks = page.locator('.support-directory a');
+    await expect(supportLinks).toHaveCount(29);
+    const names = await supportLinks.allTextContents();
+    expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b, 'en')));
+    const shortcut = page.getByRole('link', {
+      name: prefix ? '通过邮件联系支持' : 'Contact support by email',
+    });
+    await expect(page.locator('main a').first()).toBeVisible();
+    await expect(page.locator('main a').first()).toHaveAttribute(
+      'href',
+      '#email-support',
+    );
+    await shortcut.press('Enter');
+    await expect(page.locator('#email-support')).toBeFocused();
+    await expect(page.locator('main a[href^="mailto:"]')).toBeInViewport();
     await page
       .locator('.support-directory a')
       .filter({ hasText: 'HearDraw' })

@@ -9,6 +9,7 @@ import { guides, templates, hubs, resourceText } from '../../data/resources';
 import { catalog, highlights } from '../../data/catalog';
 import { products, copy } from '../../data/products';
 import { localizedPath, type Locale } from '../../data/i18n';
+import { lastModified } from '../../data/freshness';
 interface Props {
   locale: Locale;
 }
@@ -49,6 +50,7 @@ const d = (value: readonly string[]) => resourceText(value, locale);
 const summary = (value: readonly string[]) =>
   d(value).split(locale === 'en' ? /(?<=[.!?])\s+/ : /(?<=。)/)[0];
 const link = (target: string) => localizedPath(target, locale);
+const pageUpdatedAt = lastModified(link(path));
 const isTemplates = path.startsWith('/templates');
 const title = resource
   ? d(resource.title)
@@ -124,7 +126,7 @@ const templateList = hub
           {c('Published', '发布')}{' '}
           <time datetime={resource.publishedAt}>{resource.publishedAt}</time> ·{' '}
           {c('Last updated', '更新')}{' '}
-          <time datetime={resource.updatedAt}>{resource.updatedAt}</time>
+          <time datetime={pageUpdatedAt}>{pageUpdatedAt}</time>
         </p>
       )}
     </header>
@@ -680,7 +682,7 @@ const templateList = hub
         <div class="print-only">
           <WorksheetPreview sheet={sheet} locale={locale} printOnly />
         </div>
-        <details class="worksheet-preview" id="filled-example" open>
+        <details class="worksheet-preview" open>
           <summary>
             {c(
               'Filled example · independent worksheet',

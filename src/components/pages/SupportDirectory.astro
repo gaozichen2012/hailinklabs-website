@@ -20,6 +20,9 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
 >
   <section class="page-intro">
     <h1>{c('App support', 'App 使用支持')}</h1>
+    <a class="text-link" href="#email-support">
+      {c('Contact support by email', '通过邮件联系支持')}
+    </a>
   </section>
   <section class="section-row">
     <div class="section-label">
@@ -51,7 +54,9 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
   </section>
   <section class="section-row">
     <div class="section-label">
-      <h2>{c('Still need help?', '还需要帮助？')}</h2>
+      <h2 id="email-support" tabindex="-1">
+        {c('Still need help?', '还需要帮助？')}
+      </h2>
     </div>
     <div class="section-body prose">
       <a class="email-link" href={`mailto:${site.email}`}>

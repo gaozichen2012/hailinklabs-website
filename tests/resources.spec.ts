@@ -3,6 +3,43 @@ import { guides, templates } from '../src/data/resources';
 import { listings } from '../src/data/catalog';
 import { buildAppStoreUrl, campaignName } from '../src/data/app-store';
 for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'English'} printing keeps guide content and isolates the blank worksheet`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ media: 'print' });
+    await page.goto(`${prefix}/guides/how-to-import-a-workout`);
+    await expect(page.locator('#sample-plan pre')).toBeVisible();
+    for (const selector of [
+      '#record-checklist ~ div table',
+      '#workflow + ol',
+      '#common-mistakes + ul',
+    ]) {
+      await expect(page.locator(selector)).toBeVisible();
+    }
+
+    await page.goto(`${prefix}/guides/workout-timing`);
+    await expect(page.locator('.resource-faq').first()).toBeVisible();
+    await page.goto(`${prefix}/templates`);
+    await expect(
+      page.locator('a[href$="/templates/repeat-workout-log"]').first(),
+    ).toBeVisible();
+
+    await page.goto(`${prefix}/templates/repeat-customer-invoice`);
+    await expect(page.locator('.print-only table').first()).toBeVisible();
+    await expect(page.locator('.resource-product-details')).toBeHidden();
+    await expect(page.locator('#filled-example')).toBeHidden();
+
+    await page.goto(`${prefix}/templates/camera-kit-return-checklist`);
+    const returnFields = page.locator(
+      '.print-only .metadata-table tbody td:first-child',
+    );
+    await expect(returnFields).toHaveText(
+      prefix
+        ? ['交接编号／借用人', '归还核对时间', '原始借出记录']
+        : ['Handoff / borrower', 'Checked at', 'Original checkout'],
+    );
+  });
+
   test(`${prefix || 'English'} compact navigation and direct resource links at 320px`, async ({
     page,
   }) => {

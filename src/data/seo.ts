@@ -5,6 +5,8 @@ import { guides, templates, hubs, resourceText } from './resources';
 import { site } from './site';
 import { gearproofDemo } from './gearproof-demo';
 import { calvingpocketDemo } from './calvingpocket-demo';
+import { lastModified } from './freshness';
+import templateAssets from './template-assets.json' with { type: 'json' };
 
 const absolute = (path: string) => new URL(path, site.url).href;
 const linkedApplications = [
@@ -254,7 +256,7 @@ export function structuredData(
         headline: label(guide.title),
         description: label(guide.description),
         datePublished: guide.publishedAt,
-        dateModified: guide.updatedAt,
+        dateModified: lastModified(new URL(canonical).pathname),
         author: { '@id': organization['@id'] },
         publisher: { '@id': organization['@id'] },
         mainEntityOfPage: canonical,
@@ -271,15 +273,16 @@ export function structuredData(
         name: label(template.title),
         description: label(template.description),
         datePublished: template.publishedAt,
-        dateModified: template.updatedAt,
+        dateModified: lastModified(new URL(canonical).pathname),
         publisher: { '@id': organization['@id'] },
         inLanguage: locale,
-        relatedLink: [
-          `${site.url}/downloads/${template.slug}.pdf`,
-          `${site.url}/downloads/${template.slug}-a4.pdf`,
-          `${site.url}/downloads/${template.slug}.csv`,
-          `${site.url}/downloads/${template.slug}-zh.csv`,
-        ],
+        relatedLink: templateAssets.assets
+          .filter(
+            ({ file }) =>
+              file.startsWith(`/downloads/${template.slug}.`) ||
+              file.startsWith(`/downloads/${template.slug}-`),
+          )
+          .map(({ file }) => absolute(file)),
       });
     return { '@context': 'https://schema.org', '@graph': graph };
   }

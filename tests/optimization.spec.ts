@@ -182,15 +182,21 @@ for (const prefix of ['', '/zh']) {
             }),
           ).toHaveCount(0);
         });
-      const toggle = page.locator('#filled-example > summary');
+      const example = page
+        .locator('details')
+        .filter({ has: page.locator('#filled-example') });
+      const toggle = example.locator('summary');
       await toggle.focus();
       await page.keyboard.press('Enter');
-      await expect(page.locator('#filled-example')).not.toHaveAttribute(
-        'open',
-        '',
-      );
+      await expect(example).not.toHaveAttribute('open', '');
       await page.keyboard.press('Enter');
-      await expect(page.locator('#filled-example')).toHaveAttribute('open', '');
+      await expect(example).toHaveAttribute('open', '');
+      await page.keyboard.press('Enter');
+      await expect(example).not.toHaveAttribute('open', '');
+      await page.locator('a[href="#filled-example"]').press('Enter');
+      await expect(example).toHaveAttribute('open', '');
+      await expect(page.locator('#filled-example')).toBeFocused();
+      await expect(example.locator('table').first()).toBeVisible();
       await page
         .locator('details')
         .evaluateAll((es) =>

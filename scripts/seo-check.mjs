@@ -77,7 +77,7 @@ for (const u of urls) {
   assert(u.loc.startsWith(origin));
   assert.equal(new URL(u.loc).pathname, canonicalPath(new URL(u.loc).pathname));
 }
-const sitemap = new Set(urls.map((u) => u.loc));
+const sitemap = new Map(urls.map((u) => [u.loc, u.lastmod]));
 const pages = new Map();
 const names = await readdir('dist', { recursive: true });
 for (const name of names.filter((name) => name.endsWith('.html'))) {
@@ -159,19 +159,46 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
       graph.some((s) => s['@type'] === 'BreadcrumbList'),
       `${path} breadcrumb`,
     );
-  if (guide) {
-    const article = graph.find((s) => s['@type'] === 'Article');
+  const resource = guide || template;
+  if (resource) {
+    const schema = graph.find(
+      (s) => s['@type'] === (guide ? 'Article' : 'WebPage'),
+    );
+    const modified = sitemap.get(origin + path);
     assert(
-      article &&
-        article.dateModified === guide.updatedAt &&
-        article.datePublished === guide.publishedAt &&
-        article.mainEntityOfPage === origin + path,
-      path,
+      schema && modified >= resource.updatedAt,
+      `${path} resource freshness`,
     );
     assert.equal(
-      article.headline,
-      text(walk(main).find((n) => n.tagName === 'h1')),
+      schema.dateModified,
+      modified,
+      `${path} structured update date`,
     );
+    assert.equal(schema.datePublished, resource.publishedAt, path);
+    const dates = get('time').slice(0, 2);
+    assert.deepEqual(
+      dates.map((n) => attr(n, 'datetime')),
+      [resource.publishedAt, modified],
+      path,
+    );
+    assert.deepEqual(dates.map(text), [resource.publishedAt, modified], path);
+    if (guide) {
+      assert.equal(schema.mainEntityOfPage, origin + path, path);
+      assert.equal(
+        schema.headline,
+        text(walk(main).find((n) => n.tagName === 'h1')),
+      );
+    } else {
+      const downloads = get('a')
+        .map((n) => attr(n, 'href'))
+        .filter((href) => href?.startsWith('/downloads/'))
+        .map((href) => new URL(href, origin).href);
+      assert.deepEqual(
+        new Set(schema.relatedLink),
+        new Set(downloads),
+        `${path} structured download links`,
+      );
+    }
   }
   if (/^\/products\/[^/]+$/.test(english)) {
     const software = graph.find((s) => s['@type'] === 'SoftwareApplication');

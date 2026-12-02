@@ -728,7 +728,7 @@
       "对照原始借出记录清点机身与附件，保留缺件和损坏问题，无需账号或注册。"
     ],
     "publishedAt": "2026-10-30",
-    "updatedAt": "2026-10-30",
+    "updatedAt": "2026-12-02",
     "fields": [
       ["Handoff ID", "交接编号"],
       ["Borrower", "借用人"],
@@ -758,7 +758,11 @@
           ["Original checkout", "CAM-01 / Interview kit"]
         ],
         "blankRows": 3,
-        "blankLabels": []
+        "blankLabels": [
+          ["Handoff / borrower", "交接编号／借用人"],
+          ["Checked at", "归还核对时间"],
+          ["Original checkout", "原始借出记录"]
+        ]
       },
       {
         "title": ["Count each item and accessory", "逐项清点器材与附件"],

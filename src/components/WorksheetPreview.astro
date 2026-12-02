@@ -12,7 +12,10 @@ const d = (v: readonly string[]) => resourceText(v, locale);
 ---
 
 <div class={example ? 'worksheet-example' : 'print-sheet'}>
-  <h2>
+  <h2
+    id={example ? 'filled-example' : undefined}
+    tabindex={example ? -1 : undefined}
+  >
     {example
       ? locale === 'en'
         ? 'Filled demonstration'

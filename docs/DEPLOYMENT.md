@@ -26,6 +26,27 @@ npm run verify:production
 
 Production checks cover all English and Chinese pages listed in the built sitemap, sitemap, robots, favicon, missing-path 404, normal certificate trust, HTTP-to-HTTPS and www-to-apex redirects. Browser emulation does not constitute physical-device testing.
 
+### Prepare the local Pages package
+
+Build from the committed website source. From the repository root, snapshot the build that will receive local validation. Keep the snapshot and test logs in an ignored evidence directory.
+
+```sh
+source_commit=$(git rev-parse HEAD)
+evidence="artifacts/pages-$source_commit"
+mkdir -p "$evidence"
+python3 scripts/prepare-pages-package.py snapshot --source-commit "$source_commit" > "$evidence/candidate.json"
+```
+
+After the local checks pass, save their actual results in `$evidence/validation.json`. Set `result` to `PASS`, set `contentSourceCommit` to the same full source SHA and include a `validation` object with nonempty text fields named `lint`, `typecheck`, `release`, `build`, `seo`, `browser` and `scope`. Include observed counts, skips and limitations in the appropriate fields. This summary goes into the public manifest. Keep raw logs and private details in local evidence.
+
+```sh
+python3 scripts/prepare-pages-package.py package \
+  --source-commit "$(git rev-parse HEAD)" \
+  --snapshot "$evidence/candidate.json" --validation "$evidence/validation.json"
+```
+
+The command checks the report's source commit and the complete candidate file inventory. It reads the archive back, verifies each file, and writes `.pages-release/site.tar.gz` and `.pages-release/manifest.json`. Use the printed package SHA-256 for the manual dispatch after the package commit reaches main. Use `--output-dir` for a local rehearsal.
+
 ## Privacy publication gate
 
 `src/data/privacy-review.json` records the existing company publication decision, review date, unresolved items and per-product source-review completion. `npm run release:check` blocks publication until the recorded approval is complete. Authorized maintainers must review the private supporting records when data practices change; the public build does not access them.

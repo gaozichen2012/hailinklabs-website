@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "025f1693a0b35109133de7d7395aa1ce1d40aa8b83408c4c6340c2ae40138731",
+  "sourceSha256": "b9af06d270422c619672df62f44ad919163225ca7b1830080c13e80df9b974ff",
   "assets": [
     {
       "file": "/downloads/time-and-materials-ticket.pdf",
@@ -163,18 +163,18 @@
     },
     {
       "file": "/downloads/camera-kit-return-checklist.pdf",
-      "sha256": "6833ea0db01040e4828c76ae04d6a2463dab32aeb3af7d457e2f771d78b0464a",
-      "bytes": 2925
+      "sha256": "7563e8886fe48c65701a3a466c6c3b9ec2154587818b96f0ffee12959b8fd5b7",
+      "bytes": 2926
     },
     {
       "file": "/downloads/camera-kit-return-checklist-a4.pdf",
-      "sha256": "c7ea362d1e232adb14e3b9e541eff78abe028c8ff3c9ea0725b1f617a3bbcd03",
+      "sha256": "4365f7f043f56f671a67aba96e956e7080aca4a409fa5580c3484f3ede4b981c",
       "bytes": 3015
     },
     {
       "file": "/downloads/camera-kit-return-checklist-example.pdf",
-      "sha256": "12b3105461886a9f8a43e8f88d0678743a8e32f968798be1f5b8d49f31562340",
-      "bytes": 3041
+      "sha256": "a345c094ceefcbbd78d0eec08fd7a23d01f089a577daf36850ff5475df377ffb",
+      "bytes": 3045
     },
     {
       "file": "/downloads/camera-kit-return-checklist.csv",

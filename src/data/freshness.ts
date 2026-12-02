@@ -5,7 +5,7 @@ import { guides, templates, hubs, resourceForPath } from './resources';
 const pageUpdates: Record<string, string> = {
   ...Object.fromEntries([
     ...guides.map((g) => [`/guides/${g.slug}`, '2026-10-21']),
-    ...templates.map((t) => [`/templates/${t.slug}`, '2026-11-24']),
+    ...templates.map((t) => [`/templates/${t.slug}`, '2026-12-02']),
     ...hubs.map((h) => [`/guides/${h.slug}`, '2026-10-21']),
   ]),
   '/guides/invoice-template-repeat-customers': '2026-10-31',
@@ -65,9 +65,9 @@ const pageUpdates: Record<string, string> = {
 
   '/': '2026-11-24',
   '/products': '2026-11-24',
-  '/support': '2026-11-22',
+  '/support': '2026-12-02',
   '/products/songorun/privacy': '2026-11-22',
-  '/contact': '2026-10-08',
+  '/contact': '2026-12-02',
   '/about': '2026-11-24',
   '/zh/guides/animal-records': '2026-11-24',
   '/products/batchmise': '2026-10-07',
@@ -108,10 +108,9 @@ const pageUpdates: Record<string, string> = {
 };
 export const lastModified = (path: string) => {
   const english = path.replace(/^\/zh/, '') || '/';
-  return (
-    pageUpdates[path] ||
-    pageUpdates[english] ||
-    resourceForPath(english)?.updatedAt ||
-    '2026-10-04'
-  );
+  const pageUpdate = pageUpdates[path] || pageUpdates[english] || '2026-10-04';
+  const resourceUpdate = resourceForPath(english)?.updatedAt;
+  return resourceUpdate && resourceUpdate > pageUpdate
+    ? resourceUpdate
+    : pageUpdate;
 };

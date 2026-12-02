@@ -29,7 +29,14 @@ def make_pdf(item,suffix,paper,filled=False,sections=None):
         story += [Paragraph(escape(section['title'][0]),section_heading)]
         columns=section['columns']
         rows=[[Paragraph(escape(c[0]),label) for c in columns]]
-        rows += [[cell(v) for v in row] for row in section['exampleRows']] if filled else ([[cell(row[0]),''] for row in section['exampleRows']] if len(columns)==2 else [['']*len(columns) for _ in range(section['blankRows'])])
+        if filled:
+            rows.extend([cell(value) for value in row] for row in section['exampleRows'])
+        elif len(columns) == 2:
+            if len(section['blankLabels']) != section['blankRows']:
+                raise ValueError(f"Missing blank field labels in {item['slug']}: {section['title'][0]}")
+            rows.extend([cell(field[0]), ''] for field in section['blankLabels'])
+        else:
+            rows.extend([''] * len(columns) for _ in range(section['blankRows']))
         widths=[width/len(columns)]*len(columns)
         if len(columns)==2: widths=[width*.38,width*.62]
         table=Table(rows,colWidths=widths,repeatRows=1,minRowHeights=[24]*len(rows))

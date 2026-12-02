@@ -220,8 +220,8 @@ section.resource-body {
   .resource-page {
     padding: 0;
   }
-  .resource-page .resource-body > section:not(.print-sheet),
-  .resource-page > section {
+  .resource-page .task-shortcuts,
+  .resource-body:has(> .print-only) > :not(.print-only) {
     display: none;
   }
   .resource-intro {
@@ -274,7 +274,6 @@ section.resource-body {
     padding: 0;
   }
   @page {
-    size: letter;
     margin: 15mm;
   }
 }
