@@ -82,15 +82,22 @@ After substantial content changes, update the explicit content dates; regenerate
 PDF/CSV assets with `python3 scripts/generate-templates.py` in an authoring
 environment with reportlab and visually review the PDFs. Checked-in assets and
 `template-assets.json` let builds verify source freshness without Python.
+To check the actual downloads after editing them, run
+`python3 scripts/check-template-downloads.py` with pypdf and LibreOffice
+installed. It checks both languages' CSV columns, recalculates the two invoice
+workbooks with sample inputs, and verifies that each prints on one page.
+Use `--soffice /path/to/soffice` when LibreOffice is outside your PATH.
 
 Run `npm run seo:check` after building and `npm run audit:quality` for Lighthouse
 reports. `npm run check` retains the full four-project Playwright suite. Optional
 `SITE_VISUAL_AUDIT=1 npm test` captures every page at both release widths.
 
-IndexNow snapshots the previous live content manifest before deployment and
-submits only changed indexable URLs after verified deployment. Receipts are saved
-in artifacts. A temporary service failure leaves Pages online; retain the original
-baseline when retrying. Acceptance does not prove indexing.
+Run `npm run indexnow:snapshot` before replacing the previous Pages package.
+It records the live baseline and can use the matching package to verify older
+manifests. After verifying the new deployment, run `npm run indexnow:submit`
+to notify search engines of changes to indexable content, links or metadata.
+Receipts are saved in `artifacts/`. Keep the original baseline when retrying a
+temporary service failure. Acceptance does not prove indexing.
 
 Optional real public verification/provider values are configured in
 `src/data/search-config.json` or local build environment variables
