@@ -957,12 +957,12 @@ export const products = [
       },
       {
         question: [
-          'How do I back up PressRecipe records and photos on my iPhone?',
-          '如何备份 iPhone 上的 PressRecipe 记录和照片？',
+          'Can I restore PressRecipe test records and photos from a CSV?',
+          '能用 CSV 恢复 PressRecipe 的测试记录和照片吗？',
         ],
         answer: [
-          'In PressRecipe, open Settings and choose Create Full Backup. Save the .pressrecipe file outside the app. It contains your records and photos. On the destination iPhone, Restore Full Backup validates the file and asks before replacing the records already there. Use CSV when you only need test results in a spreadsheet.',
-          '在 PressRecipe 的 Settings 中选择 Create Full Backup，将包含记录和照片的 .pressrecipe 文件保存在 App 之外。在目标 iPhone 上选择 Restore Full Backup，App 会校验文件，并在替换已有记录前请你确认。只想在表格中查看测试结果时，可导出 CSV。',
+          'A CSV exports test results for a spreadsheet. To restore records and photos, use a .pressrecipe file. In PressRecipe, open Settings, choose Create Full Backup and save the file outside the app. On the destination iPhone, Restore Full Backup checks the file before you confirm replacing the existing records.',
+          'CSV 用于在表格中查看测试结果。要恢复记录和照片，请使用 .pressrecipe 文件。在 PressRecipe 的 Settings 中选择 Create Full Backup，将文件保存在 App 以外的位置。在目标 iPhone 上选择 Restore Full Backup，App 会先校验文件，再请你确认是否替换已有记录。',
         ],
       },
       {
