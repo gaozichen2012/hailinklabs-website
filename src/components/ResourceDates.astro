@@ -1,0 +1,16 @@
+---
+import type { Locale } from '../data/i18n';
+interface Props {
+  locale: Locale;
+  published: string;
+  updated: string;
+}
+const { locale, published, updated } = Astro.props;
+---
+
+<p class="resource-dates">
+  {locale === 'en' ? 'Published' : '发布'}{' '}
+  <time datetime={published}>{published}</time> ·{' '}
+  {locale === 'en' ? 'Last updated' : '更新'}{' '}
+  <time datetime={updated}>{updated}</time>
+</p>

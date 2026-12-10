@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ResourceDates from '../ResourceDates.astro';
 import TemplateCards from '../TemplateCards.astro';
 import WorksheetPreview from '../WorksheetPreview.astro';
 import AppStoreLink from '../AppStoreLink.astro';
@@ -24,6 +25,7 @@ const guide = guides.find((g) => path === `/guides/${g.slug}`);
 const importText =
   guide && 'importText' in guide ? guide.importText : undefined;
 const sheet = templates.find((t) => path === `/templates/${t.slug}`);
+const isTmSheet = sheet?.slug === 'time-and-materials-ticket';
 const hub = hubs.find((h) => path === `/guides/${h.slug}`);
 const resource = guide || sheet;
 const relatedTemplates = sheet
@@ -90,7 +92,7 @@ const templateList = hub
   title={`${title}${sheet ? (sheet.app === 'samejob' ? c(' — Free Excel, PDF & CSV', ' — 免费公式 Excel、PDF 与 CSV') : c(' — Free PDF & CSV', ' — 免费 PDF 与 CSV')) : ''} | Hailink Labs`}
   description={description}
 >
-  <article class="resource-page">
+  <article class:list={['resource-page', { 'tm-worksheet': isTmSheet }]}>
     <nav class="resource-breadcrumb" aria-label={c('Breadcrumb', '面包屑导航')}>
       <a href={link('/')}>Hailink Labs</a>
       {(resource || hub) && (
@@ -114,20 +116,28 @@ const templateList = hub
       )}
     </nav>
     <header class="resource-intro">
-      <p class="eyebrow">
-        {c('Practical records. Clear answers.', '实用记录，清楚解答。')}
-      </p>
+      {!isTmSheet && (
+        <p class="eyebrow">
+          {c('Practical records. Clear answers.', '实用记录，清楚解答。')}
+        </p>
+      )}
       <h1>{title}</h1>
       <p class={guide ? 'quick-answer' : 'resource-description'}>
-        {guide ? d(guide.answer) : description}
+        {guide
+          ? d(guide.answer)
+          : isTmSheet
+            ? c(
+                'Record labor, materials, equipment and customer sign-off for extra work.',
+                '用这张工单记录额外施工的人工、材料、设备及客户签认。',
+              )
+            : description}
       </p>
-      {resource && (
-        <p class="resource-dates">
-          {c('Published', '发布')}{' '}
-          <time datetime={resource.publishedAt}>{resource.publishedAt}</time> ·{' '}
-          {c('Last updated', '更新')}{' '}
-          <time datetime={pageUpdatedAt}>{pageUpdatedAt}</time>
-        </p>
+      {resource && !isTmSheet && (
+        <ResourceDates
+          {locale}
+          published={resource.publishedAt}
+          updated={pageUpdatedAt}
+        />
       )}
     </header>
     {importText && (
@@ -447,10 +457,21 @@ const templateList = hub
     {sheet && (
       <div class="resource-body">
         <section class="free-resource">
-          <h2 id="downloads">{c('Download or print', '下载或打印')}</h2>
+          <h2 id="downloads">
+            {isTmSheet
+              ? c('Downloads', '下载工单')
+              : c('Download or print', '下载或打印')}
+          </h2>
+          {isTmSheet && (
+            <p class="tm-formats">
+              {c('PDFs are in English.', 'PDF 为英文。')}
+            </p>
+          )}
           <div class="resource-downloads">
             <a class="button" href={`/downloads/${sheet.slug}.pdf`} download>
-              {c('Download Letter PDF (English)', '下载 Letter PDF（英文）')}
+              {isTmSheet
+                ? c('Blank Letter PDF', 'Letter 空白 PDF')
+                : c('Download Letter PDF (English)', '下载 Letter PDF（英文）')}
             </a>
             <a
               class="button secondary"
@@ -472,14 +493,18 @@ const templateList = hub
               href={`/downloads/${sheet.slug}-a4.pdf`}
               download
             >
-              {c('Download A4 PDF (English)', '下载 A4 PDF（英文）')}
+              {isTmSheet
+                ? c('Blank A4 PDF', 'A4 空白 PDF')
+                : c('Download A4 PDF (English)', '下载 A4 PDF（英文）')}
             </a>
             <a
               class="text-link"
               href={`/downloads/${sheet.slug}-example.pdf`}
               download
             >
-              {c('Filled example PDF (English)', '完整演示 PDF（英文）')}
+              {isTmSheet
+                ? c('Example PDF', '填写示例 PDF')
+                : c('Filled example PDF (English)', '完整演示 PDF（英文）')}
             </a>
             {sheet.app === 'samejob' && (
               <>
@@ -521,6 +546,13 @@ const templateList = hub
               </>
             )}
           </div>
+          {isTmSheet && (
+            <ResourceDates
+              {locale}
+              published={sheet.publishedAt}
+              updated={pageUpdatedAt}
+            />
+          )}
           <details class="format-help">
             <summary>
               {c('Which format should I choose?', '应该选哪种格式？')}

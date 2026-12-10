@@ -82,3 +82,24 @@ for (const prefix of ['', '/zh']) {
     }
   });
 }
+
+test('narrow T&M worksheet exposes every download on the first screen in both languages', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 667 });
+  for (const prefix of ['', '/zh']) {
+    await page.goto(`${prefix}/templates/time-and-materials-ticket`);
+    const downloads = page.locator('.resource-downloads a');
+    await expect(downloads).toHaveCount(5);
+    for (const link of await downloads.all()) {
+      const box = await link.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(667);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
+});
