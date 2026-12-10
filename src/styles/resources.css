@@ -173,7 +173,29 @@ section.resource-body {
   outline-offset: 4px;
   border-radius: 3px;
 }
+.tm-formats {
+  margin-bottom: 10px;
+}
 @media (max-width: 600px) {
+  .tm-worksheet .resource-description,
+  .tm-worksheet .resource-dates {
+    margin-top: 8px;
+  }
+  .tm-worksheet .resource-downloads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .tm-worksheet .resource-downloads a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .resource-page {
     padding-top: 20px;
   }
