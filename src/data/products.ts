@@ -957,12 +957,12 @@ export const products = [
       },
       {
         question: [
-          'Is the CSV export a complete backup?',
-          'CSV 导出是完整备份吗？',
+          'How do I back up PressRecipe records and photos on my iPhone?',
+          '如何备份 iPhone 上的 PressRecipe 记录和照片？',
         ],
         answer: [
-          'No. CSV is for reviewing exported test records in a spreadsheet. Use the full backup and restore workflow to move the complete record collection. Keep photos and the original backup file safe; a worksheet downloaded from this website is a separate resource, not an App backup.',
-          '不是。CSV 用于在表格中查看导出的测试记录。迁移完整记录集合应使用完整备份与恢复流程。妥善保管照片与原始备份文件；从本网站下载的工作表是独立资源，不是 App 备份。',
+          'In PressRecipe, open Settings and choose Create Full Backup. Save the .pressrecipe file outside the app. It contains your records and photos. On the destination iPhone, Restore Full Backup validates the file and asks before replacing the records already there. Use CSV when you only need test results in a spreadsheet.',
+          '在 PressRecipe 的 Settings 中选择 Create Full Backup，将包含记录和照片的 .pressrecipe 文件保存在 App 之外。在目标 iPhone 上选择 Restore Full Backup，App 会校验文件，并在替换已有记录前请你确认。只想在表格中查看测试结果时，可导出 CSV。',
         ],
       },
       {
