@@ -760,17 +760,38 @@ const templateList = hub
                   : '打印可选 HTML、Letter 或 A4 PDF，编辑可用 CSV。CSV 文件不含公式。',
               )}
             </li>
-            <li>
-              {c(
-                'Use one clearly identified record per entry. Include units, dates and names where the field asks for them.',
-                '每条记录明确标识，并按字段要求注明单位、日期和姓名。',
-              )}
-            </li>
+            {isTmSheet ? (
+              <>
+                <li>
+                  {c(
+                    'Record labor by person and hours, materials by item and quantity, and equipment by time used.',
+                    '人工按人员和工时填写，材料按品项和数量填写，设备按实际使用时长填写。',
+                  )}
+                </li>
+                <li>
+                  {c(
+                    'Match each photo reference to the work it shows. Before signing, describe what the signer is acknowledging. Record their name, role and the date.',
+                    '注明每张照片对应的工作。签名前写清签认人确认的内容，并记录其姓名、角色和签认日期。',
+                  )}
+                </li>
+              </>
+            ) : (
+              <li>
+                {c(
+                  'Use one clearly identified record per entry. Include units, dates and names where the field asks for them.',
+                  '每条记录明确标识，并按字段要求注明单位、日期和姓名。',
+                )}
+              </li>
+            )}
             <li>{d(sheet.note)}</li>
             <li>
               {c(
-                'Check the completed record before sharing it and keep a separate saved copy.',
-                '分享前核对填好的记录，另外保留已保存副本。',
+                isTmSheet
+                  ? 'Check the completed ticket and keep a copy with your invoice records.'
+                  : 'Check the completed record before sharing it and keep a separate saved copy.',
+                isTmSheet
+                  ? '核对填好的工单，并将副本与开票记录一同保存。'
+                  : '分享前核对填好的记录，另外保留已保存副本。',
               )}
             </li>
           </ol>

@@ -103,3 +103,48 @@ test('narrow T&M worksheet exposes every download on the first screen in both la
     ).toBe(320);
   }
 });
+
+for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'en'} worksheet explains entries and acknowledgment within the instructions`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 667 });
+    await page.goto(`${prefix}/templates/time-and-materials-ticket`);
+    const steps = page
+      .locator('section')
+      .filter({
+        has: page.getByRole('heading', {
+          name: prefix ? '如何使用' : 'How to use the sheet',
+          exact: true,
+        }),
+      })
+      .locator(':scope > ol');
+    for (const text of prefix
+      ? [
+          '人工按人员和工时',
+          '材料按品项和数量',
+          '设备按实际使用时长',
+          '照片对应的工作',
+          '姓名、角色和签认日期',
+          '与开票记录一同保存',
+        ]
+      : [
+          'labor by person and hours',
+          'materials by item and quantity',
+          'equipment by time used',
+          'photo reference',
+          'name, role and the date',
+          'with your invoice records',
+        ]) {
+      await expect(steps).toContainText(text);
+    }
+    await expect(steps).toContainText(
+      prefix ? '不是合同或付款保证' : 'guarantee of payment',
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  });
+}
