@@ -16,6 +16,27 @@ DOWNLOADS = ROOT / "public/downloads"
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
+def check_pdf_return_links():
+    templates = json.loads((ROOT / "src/data/templates.json").read_text())
+    slugs = [item["slug"] for item in templates]
+    count = 0
+    pdfs = sorted(DOWNLOADS.glob("*.pdf"))
+    assert pdfs, "Missing worksheet PDFs"
+    for path in pdfs:
+        slug, = [slug for slug in slugs if path.stem == slug or path.stem.startswith(slug + "-")]
+        address = "hailinklabs.com/templates/" + slug
+        for page in PdfReader(path).pages:
+            annotations = [ref.get_object() for ref in page.get("/Annots", [])]
+            link, = [a for a in annotations if a.get("/Subtype") == "/Link"
+                     and a.get("/A", {}).get("/URI") == "https://" + address]
+            left, bottom, right, top = map(float, link["/Rect"])
+            assert 0 <= left <= 40 < right < float(page.mediabox.width) - 100, path
+            assert 0 < bottom < 24 < top < 42, path
+            assert address in page.extract_text(), path
+            count += 1
+    print(f"Checked printed return addresses and clickable footer links on {count} pages of {len(pdfs)} PDFs.")
+
+
 def check_csvs():
     templates = json.loads((ROOT / "src/data/templates.json").read_text())
     for template in templates:
@@ -115,6 +136,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--soffice", default="soffice", help="path to LibreOffice executable")
     args = parser.parse_args()
+    check_pdf_return_links()
     check_csvs()
     with tempfile.TemporaryDirectory() as temp:
         check_invoices(args.soffice, Path(temp))

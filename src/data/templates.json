@@ -4,11 +4,11 @@
     "app": "tmproof",
     "title": ["Time and Materials Ticket Template", "工时与材料工单模板"],
     "description": [
-      "A printable T&M ticket with labor, materials, equipment and on-site acknowledgment, plus a spreadsheet-ready CSV.",
-      "可打印的工时与材料工单，涵盖人工、材料、设备及现场签认，并提供可导入电子表格的 CSV。"
+      "Print a blank T&M ticket on Letter or A4, edit the CSV, or open a filled example showing labor hours, materials, equipment time and site sign-off.",
+      "按 Letter 或 A4 纸张打印空白工单，或下载可编辑的 CSV。填写示例展示如何记录人工、材料、设备和现场签认。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-11",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Date", "日期"],
       ["Project", "项目"],
@@ -145,7 +145,7 @@
       "无需账号或注册，即可记录器材编号、借用人、预计及实际归还时间、状态和交接签认。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-11",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Equipment", "器材"],
       ["Asset ID", "资产编号"],
@@ -250,7 +250,7 @@
       "提供可打印及电子表格格式，记录幼犬标识、日期、体重、喂养与护理备注，方便统一整理每次观察。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-11",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Puppy", "幼犬"],
       ["Identifier", "识别标记"],
@@ -347,7 +347,7 @@
       "在纸面或电子表格中记录产犊季、母牛与犊牛编号、出生详情及观察，便于日后核对和整理。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-11",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Season", "产犊季"],
       ["Dam ID", "母牛编号"],
@@ -434,7 +434,7 @@
       "记录材料、坯件、转印类型、实际参数和水洗测试结果；不提供虚构的通用最佳温度，方便复核自己的试样。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-07",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Material", "材料"],
       ["Blank", "坯件"],
@@ -618,7 +618,7 @@
       "免费回头客发票：Letter/A4 可打印 PDF、可编辑 CSV、含行金额与合计公式的 Excel XLSX 及填写示例，无需注册。"
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-11",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Customer", "客户"],
       ["Service", "服务"],
@@ -728,7 +728,7 @@
       "对照原始借出记录清点机身与附件，保留缺件和损坏问题，无需账号或注册。"
     ],
     "publishedAt": "2026-10-30",
-    "updatedAt": "2026-12-02",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Handoff ID", "交接编号"],
       ["Borrower", "借用人"],
@@ -818,7 +818,7 @@
       "用免费可打印的记录表填写训练条件、实际成绩及调整，核对两次复练是否可比。"
     ],
     "publishedAt": "2026-11-20",
-    "updatedAt": "2026-11-20",
+    "updatedAt": "2026-12-10",
     "fields": [
       ["Date", "日期"],
       ["Plan / reference", "计划／编号"],

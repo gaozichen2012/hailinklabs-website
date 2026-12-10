@@ -50,8 +50,12 @@ def make_pdf(item,suffix,paper,filled=False,sections=None):
         table.setStyle(TableStyle([('GRID',(0,0),(-1,-1),.4,colors.HexColor('#bccbc0')),('VALIGN',(0,0),(-1,-1),'TOP')]))
         story += [table,Spacer(1,12),cell('Acknowledgment scope / signer / role / date / signature: __________________________')]
     def footer(canvas,doc):
+        address='hailinklabs.com/templates/'+item['slug']
+        canvas.setFont('Helvetica',8)
+        end=40+canvas.stringWidth(address,'Helvetica',8)
+        canvas.drawString(40,24,address)
+        canvas.linkURL('https://'+address,(38,18,end+2,36),relative=0,thickness=0)
         canvas.setFont('Helvetica',7)
-        canvas.drawString(40,24,'hailinklabs.com/templates/'+item['slug'])
         canvas.drawRightString(paper[0]-40,24,item['updatedAt']+' / '+str(doc.page))
     SimpleDocTemplate(str(path),pagesize=paper,leftMargin=40,rightMargin=40,topMargin=36,bottomMargin=42,title=item['title'][0],author='Hailink Labs').build(story,onFirstPage=footer,onLaterPages=footer)
     return path

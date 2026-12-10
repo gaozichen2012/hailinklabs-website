@@ -29,7 +29,7 @@ const pageUpdates: Record<string, string> = {
   '/guides/camera-equipment-checkout-sheet': '2026-10-30',
   '/guides/camera-kit-return-checklist': '2026-10-30',
   '/products/gearproof/support': '2026-10-11',
-  '/products/tmproof': '2026-11-24',
+  '/products/tmproof': '2026-12-10',
   '/products/litterround': '2026-11-24',
   '/products/litterround/support': '2026-10-11',
   '/products/calvingpocket': '2026-11-24',

@@ -50,3 +50,35 @@ for (const prefix of ['', '/zh']) {
     ).toBe(true);
   });
 }
+
+for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'en'} T&M worksheet opens directly from the product and downloads without scripts`, async ({
+    page,
+  }) => {
+    await page.goto(`${prefix}/products/tmproof`);
+    const template = `${prefix}/templates/time-and-materials-ticket`;
+    const link = page.locator(`.product-resource-links a[href="${template}"]`);
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(template + '$'));
+    const base = '/downloads/time-and-materials-ticket';
+    for (const suffix of [
+      '.pdf',
+      '-a4.pdf',
+      '-example.pdf',
+      prefix ? '-zh.csv' : '.csv',
+    ]) {
+      const button = page.locator(
+        `.resource-downloads a[href="${base + suffix}"]`,
+      );
+      const pending = page.waitForEvent('download');
+      await button.focus();
+      await page.keyboard.press('Enter');
+      const download = await pending;
+      expect(await download.failure()).toBeNull();
+      expect(download.suggestedFilename()).toBe(
+        'time-and-materials-ticket' + suffix,
+      );
+    }
+  });
+}

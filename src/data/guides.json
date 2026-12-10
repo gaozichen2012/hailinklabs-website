@@ -189,8 +189,8 @@
       "如何填写工时与材料工单"
     ],
     "description": [
-      "A field-by-field T&M ticket tutorial: identify work, record labor and material units, clarify acknowledgment, and check the record before sharing.",
-      "逐字段填写工时与材料工单：标识工作，记录人工与材料单位，明确签认范围，并在分享前核对记录。"
+      "Fill out a T&M ticket with a worked $186 example. Check labor hours, material quantities and equipment time, then record what the site signer confirmed.",
+      "跟随合计 186 美元的虚构工单，逐项核对人工工时、材料数量和设备用时，再填写现场签认人实际确认的事项。"
     ],
     "answer": [
       "A time and materials ticket records the work performed, labor hours, materials used, equipment time and on-site acknowledgment for a specific job. Start with the project, customer and date, then itemize actual quantities rather than writing one unexplained total. Use the free printable ticket below, keep supporting notes together and clarify what the signer is acknowledging before sharing it.",
@@ -268,7 +268,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-14",
+    "updatedAt": "2026-12-10",
     "comparison": {
       "title": [
         "Choose a record format for your workflow",
