@@ -37,7 +37,7 @@ const pageUpdates: Record<string, string> = {
   '/guides/offline-calving-records': '2026-10-31',
   '/guides/calving-record-book-template': '2026-11-14',
   '/guides/calf-birth-record-sheet': '2026-11-14',
-  '/products/pressrecipe': '2026-11-24',
+  '/products/pressrecipe': '2026-12-10',
   '/products/pressrecipe/support': '2026-10-11',
   '/products/turnmath': '2026-10-11',
   '/guides': '2026-12-02',
