@@ -23,8 +23,14 @@ for (const width of [1440, 390])
       for (const path of paths.slice(start, start + 64)) {
         const response = await page.goto(path);
         expect(response?.status(), path).toBe(200);
-        // Desktop-only QR codes have no mobile layout box. Scroll visible
-        // images to trigger lazy loading, then check every asset below.
+        // Desktop-only QR codes have no mobile layout box. Request hidden
+        // lazy assets explicitly in this test, without changing their layout.
+        await page
+          .locator('img[loading="lazy"]')
+          .filter({ visible: false })
+          .evaluateAll((images) => {
+            for (const image of images) image.setAttribute('loading', 'eager');
+          });
         for (const image of await page.locator('img:visible').all())
           await image.scrollIntoViewIfNeeded();
         await page.locator('footer').scrollIntoViewIfNeeded();
