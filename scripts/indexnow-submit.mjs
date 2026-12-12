@@ -1,16 +1,29 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
-import { changedUrls, validateManifest } from './indexnow-lib.mjs';
+import {
+  notificationPlan,
+  migrateLegacyManifest,
+  validateManifest,
+} from './indexnow-lib.mjs';
 import { prepareBaseline } from './indexnow-baseline.mjs';
 const config = JSON.parse(
   await readFile('src/data/search-config.json', 'utf8'),
 );
 const origin = 'https://hailinklabs.com';
-const baselineFile = 'artifacts/indexnow-baseline.json';
-await mkdir('artifacts', { recursive: true });
+const mode = process.argv[2] ?? 'submit';
+if (
+  !['submit', 'preview', 'snapshot'].includes(mode) ||
+  (mode !== 'preview' && process.argv.length > 3)
+)
+  throw new Error('Expected snapshot, preview [baseline] [dist], or submit');
+const preview = mode === 'preview';
+const baselineFile =
+  (preview && process.argv[3]) || 'artifacts/indexnow-baseline.json';
+const build = (preview && process.argv[4]) || 'dist';
+if (!preview) await mkdir('artifacts', { recursive: true });
 if (!/^[a-zA-Z0-9-]{8,128}$/.test(config.indexNowKey))
   throw new Error('Invalid IndexNow configuration');
-if (process.argv[2] === 'snapshot') {
+if (mode === 'snapshot') {
   let baseline;
   try {
     const r = await fetch(`${origin}/indexnow-manifest.json`, {
@@ -43,10 +56,10 @@ if (process.argv[2] === 'snapshot') {
   );
 } else {
   const local = validateManifest(
-    JSON.parse(await readFile('dist/indexnow-manifest.json', 'utf8')),
+    JSON.parse(await readFile(build + '/indexnow-manifest.json', 'utf8')),
   );
   const baseline = JSON.parse(await readFile(baselineFile, 'utf8'));
-  let urls = [];
+  let plan = { urls: [], dateOnly: [], changed: [] };
   let baselineError = baseline.error;
   if (baseline.available) {
     try {
@@ -54,12 +67,27 @@ if (process.argv[2] === 'snapshot') {
       const previous = local.entries.some((entry) => entry.semanticSha256)
         ? await prepareBaseline(baseline.manifest)
         : validateManifest(baseline.manifest);
-      urls = changedUrls(local.entries, previous.entries);
+      const current = await migrateLegacyManifest(local, (url) => {
+        const path = new URL(url).pathname;
+        return readFile(
+          build + '/' + (path === '/' ? 'index' : path.slice(1)) + '.html',
+          'utf8',
+        );
+      });
+      plan = notificationPlan(current.entries, previous.entries);
     } catch (error) {
       baselineError = error.message;
     }
   }
+  if (preview) {
+    if (!baseline.available || baselineError)
+      throw new Error(baselineError || 'No verified baseline');
+    console.log(JSON.stringify(plan, null, 2));
+    process.exit(0);
+  }
+  const { urls, dateOnly } = plan;
   const receipt = {
+    dateOnly,
     checkedAt: new Date().toISOString(),
     initial: baseline.initial || false,
     urls,

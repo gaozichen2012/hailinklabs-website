@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { resolve, extname } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import lighthouse from 'lighthouse';
+import RobotsTxt from 'lighthouse/core/audits/seo/robots-txt.js';
 import { chromium } from '@playwright/test';
 const production = process.env.QUALITY_PRODUCTION === '1';
 const base = production ? 'https://hailinklabs.com' : 'http://127.0.0.1:4322';
@@ -17,6 +18,10 @@ const mime = {
   '.json': 'application/json',
   '.pdf': 'application/pdf',
   '.csv': 'text/csv',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
 };
 const server = production
   ? undefined
@@ -77,43 +82,95 @@ try {
         '/zh/guides/puppy-weight-log-template',
         '/zh/templates/puppy-weight-log',
       ];
-  for (const path of selectedPaths) {
-    const result = await lighthouse(base + path, {
-      port: 9229,
-      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-      logLevel: 'error',
-      output: ['json', 'html'],
-    });
-    if (result.lhr.runtimeError)
-      throw new Error(result.lhr.runtimeError.message);
-    const scores = Object.fromEntries(
-      Object.entries(result.lhr.categories).map(([key, value]) => [
-        key,
-        Math.round(value.score * 100),
-      ]),
-    );
-    const metrics = {
-      lcp: result.lhr.audits['largest-contentful-paint'].numericValue,
-      cls: result.lhr.audits['cumulative-layout-shift'].numericValue,
-    };
-    const name = path === '/' ? 'home' : path.slice(1).replaceAll('/', '-');
-    await writeFile(`${output}/${name}.json`, result.report[0]);
-    await writeFile(`${output}/${name}.html`, result.report[1]);
-    const failures = Object.values(result.lhr.audits)
-      .filter(
-        (a) =>
-          a.score !== null && a.score < 1 && a.details?.type !== 'opportunity',
-      )
-      .map((a) => ({ id: a.id, title: a.title, score: a.score }));
-    results.push({ path, scores, ...metrics, failures });
-    console.log(path, scores, metrics);
-  }
+  const runs = Number(process.env.QUALITY_RUNS || 1);
+  if (!Number.isInteger(runs) || runs < 1 || runs % 2 === 0)
+    throw new Error('Use an odd positive number of runs for the median');
+  for (let run = 1; run <= runs; run++)
+    for (const path of selectedPaths) {
+      const result = await lighthouse(base + path, {
+        port: 9229,
+        onlyCategories: [
+          'performance',
+          'accessibility',
+          'best-practices',
+          'seo',
+        ],
+        logLevel: 'error',
+        output: ['json', 'html'],
+      });
+      if (result.lhr.runtimeError)
+        throw new Error(result.lhr.runtimeError.message);
+      const scores = Object.fromEntries(
+        Object.entries(result.lhr.categories).map(([key, value]) => [
+          key,
+          Math.round(value.score * 100),
+        ]),
+      );
+      const metrics = {
+        lcp: result.lhr.audits['largest-contentful-paint'].numericValue,
+        cls: result.lhr.audits['cumulative-layout-shift'].numericValue,
+      };
+      const name =
+        (path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')) +
+        (runs > 1 ? '-' + run : '');
+      await writeFile(`${output}/${name}.json`, result.report[0]);
+      await writeFile(`${output}/${name}.html`, result.report[1]);
+      const failures = Object.values(result.lhr.audits)
+        .filter(
+          (a) =>
+            a.score !== null &&
+            a.score < 1 &&
+            a.details?.type !== 'opportunity',
+        )
+        .map((a) => ({ id: a.id, title: a.title, score: a.score }));
+      results.push({
+        run,
+        path,
+        scores,
+        ...metrics,
+        failures,
+        robots: result.lhr.audits['robots-txt'].explanation,
+      });
+      console.log(path, scores, metrics);
+    }
   const sizes = [];
   for (const file of await readdir('dist', { recursive: true })) {
     const s = await stat('dist/' + file);
     if (s.isFile()) sizes.push({ file, bytes: s.size });
   }
+  const medians = selectedPaths.map((path) => {
+    const samples = results.filter((row) => row.path === path);
+    const scores = Object.fromEntries(
+      Object.keys(samples[0].scores).map((key) => [
+        key,
+        samples.map((row) => row.scores[key]).sort((a, b) => a - b)[
+          Math.floor(runs / 2)
+        ],
+      ]),
+    );
+    const belowTarget = Object.keys(scores).filter(
+      (key) => scores[key] < (key === 'performance' ? 90 : 95),
+    );
+    return { path, scores, belowTarget };
+  });
+  console.log({ runs, medians: JSON.stringify(medians) });
+  // CDP may block the gatherer's request under the document CSP. Test
+  // crawler access separately, leaving every original Lighthouse score intact.
+  const response = await fetch(base + '/robots.txt', {
+    redirect: 'error',
+    signal: AbortSignal.timeout(15000),
+  });
+  const content = await response.text();
+  const directRobotsCheck = {
+    status: response.status,
+    matchesBuild: content === (await readFile('dist/robots.txt', 'utf8')),
+    score: RobotsTxt.audit({ RobotsTxt: { status: response.status, content } })
+      .score,
+  };
   const report = {
+    directRobotsCheck,
+    medians,
+    runs,
     checkedAt: new Date().toISOString(),
     mode: production ? 'production' : 'local mobile simulated throttling',
     results,

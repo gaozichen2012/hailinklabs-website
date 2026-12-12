@@ -19,6 +19,7 @@
     "verify:production": "node scripts/verify-production.mjs",
     "seo:check": "node scripts/seo-check.mjs && node --test scripts/search-infrastructure.test.mjs scripts/screenshot-variants.test.mjs",
     "indexnow:snapshot": "node scripts/indexnow-submit.mjs snapshot",
+    "indexnow:preview": "node scripts/indexnow-submit.mjs preview",
     "indexnow:submit": "node scripts/indexnow-submit.mjs",
     "audit:quality": "node scripts/audit-quality.mjs"
   },
@@ -33,6 +34,7 @@
     "eslint": "^10.10.0",
     "eslint-plugin-astro": "^1.7.0",
     "fast-xml-parser": "^5.11.2",
+    "fast-xml-validator": "^1.4.4",
     "lighthouse": "^13.5.0",
     "parse5": "^8.0.1",
     "prettier": "^3.9.6",

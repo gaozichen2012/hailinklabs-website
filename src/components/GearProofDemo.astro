@@ -10,19 +10,28 @@ const { locale, watchPage = false } = Astro.props;
 const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
 ---
 
-<section id="gearproof-demo" aria-labelledby="gearproof-demo-title">
-  <h2 id="gearproof-demo-title" class:list={{ 'watch-heading': watchPage }}>
-    {c(
-      'The camera is back. One battery is not.',
-      '相机回来了，一块电池还没有。',
-    )}
-  </h2>
-  <p>
-    {c(
-      'Follow one interview kit from checkout to return: count the batteries, record a damaged charger and keep the missing item outstanding.',
-      '跟随一套采访器材完成借出与归还：核对电池数量、记录充电器损坏，并保留尚未归还的器材。',
-    )}
-  </p>
+<section
+  id="gearproof-demo"
+  class:list={{ 'watch-player': watchPage }}
+  aria-labelledby={watchPage ? undefined : 'gearproof-demo-title'}
+  aria-label={watchPage ? c('GearProof video', 'GearProof 视频') : undefined}
+>
+  {!watchPage && (
+    <>
+      <h2 id="gearproof-demo-title">
+        {c(
+          'The camera is back. One battery is not.',
+          '相机回来了，一块电池还没有。',
+        )}
+      </h2>
+      <p>
+        {c(
+          'Follow one interview kit from checkout to return: count the batteries, record a damaged charger and keep the missing item outstanding.',
+          '跟随一套采访器材完成借出与归还：核对电池数量、记录充电器损坏，并保留尚未归还的器材。',
+        )}
+      </p>
+    </>
+  )}
   <video
     controls
     playsinline
@@ -54,6 +63,14 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
       {c('Download the demonstration', '下载演示视频')}
     </a>
   </video>
+  {watchPage && (
+    <p>
+      {c(
+        'The camera is back, but one battery is missing. Follow the return, including the damaged charger, in the steps below.',
+        '相机已经归还，还缺一块电池。下方步骤展示如何记录未还电池和损坏的充电器。',
+      )}
+    </p>
+  )}
   <p class="quiet">
     {c(
       'Recorded in GearProof 1.0.0 (1) on an iOS 18 simulator, October 30, 2026. Fictional records; silent, edited demonstration. The App interface is English.',
@@ -91,8 +108,5 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
   }
   .quiet {
     font-size: 0.9rem;
-  }
-  .watch-heading {
-    font-size: 1.2rem;
   }
 </style>

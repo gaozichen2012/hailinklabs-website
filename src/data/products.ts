@@ -18,7 +18,7 @@ export interface ProductData {
   backup: Copy;
   export: Copy;
   faq: Copy;
-  questions?: readonly { question: Copy; answer: Copy }[];
+  questions?: readonly { id?: string; question: Copy; answer: Copy }[];
   privacy: readonly Copy[];
   media: readonly Copy[];
 }
@@ -956,6 +956,7 @@ export const products = [
         ],
       },
       {
+        id: 'backup-restore',
         question: [
           'Can I restore PressRecipe test records and photos from a CSV?',
           '能用 CSV 恢复 PressRecipe 的测试记录和照片吗？',

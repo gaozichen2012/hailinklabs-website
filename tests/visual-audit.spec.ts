@@ -2,9 +2,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { routes } from '../src/data/site';
 
-// Capture when requested on the local or remote runner. The full normal suite still checks all four
+// Capture on request in the local evidence directory. The full normal suite still checks all four
 // Chromium/WebKit projects; this avoids redundant copies of visual evidence.
 // Separate tests give each viewport its own page and the same bounded budget.
+const output = process.env.SITE_VISUAL_OUTPUT || 'artifacts/visual-audit';
 const paths = [...routes, '/404'];
 for (const width of [1440, 390])
   for (let start = 0; start < paths.length; start += 64) {
@@ -16,7 +17,7 @@ for (const width of [1440, 390])
           testInfo.project.name !== 'chromium-desktop',
       );
       test.setTimeout(300_000);
-      await mkdir('artifacts/visual-audit', { recursive: true });
+      await mkdir(output, { recursive: true });
       const results = [];
       await page.setViewportSize({ width, height: 900 });
       for (const path of paths.slice(start, start + 64)) {
@@ -47,14 +48,14 @@ for (const width of [1440, 390])
         ).toBe(true);
         const filename = `${width}-${path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')}.png`;
         await page.screenshot({
-          path: `artifacts/visual-audit/${filename}`,
+          path: `${output}/${filename}`,
           fullPage: true,
           animations: 'disabled',
         });
         results.push({ path, width, filename, status: response?.status() });
       }
       await writeFile(
-        `artifacts/visual-audit/index-${width}-${start / 64 + 1}.json`,
+        `${output}/index-${width}-${start / 64 + 1}.json`,
         JSON.stringify(results, null, 2),
       );
     });

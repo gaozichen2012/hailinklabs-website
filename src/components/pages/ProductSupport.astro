@@ -54,6 +54,16 @@ const href = (suffix: string) =>
     <h2>{c(['Data & backup', '数据与备份'])}</h2>
     <p>{c(p.storage)}</p>
     <p>{c(p.backup)}</p>
+    {p.slug === 'pressrecipe' && (
+      <p>
+        <a href={href('#backup-restore')}>
+          {c([
+            'Can a CSV restore my PressRecipe records and photos?',
+            '能用 CSV 恢复 PressRecipe 的记录和照片吗？',
+          ])}
+        </a>
+      </p>
+    )}
     {p.slug !== 'turnmath' && (
       <p>
         {c([

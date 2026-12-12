@@ -1,4 +1,6 @@
 ---
+import TaskLinks from '../TaskLinks.astro';
+import WorksheetDownloads from '../WorksheetDownloads.astro';
 import Layout from '../../layouts/Layout.astro';
 import ResourceDates from '../ResourceDates.astro';
 import TemplateCards from '../TemplateCards.astro';
@@ -74,6 +76,32 @@ const description = resource
           'Learn how to fill in work records, organize a handoff and check common mistakes. Practical steps and fictional examples for everyday tasks.',
           '学习如何填写工作记录、整理交接与检查常见错误。实用步骤和明确标注的虚构示例帮助你完成具体任务。',
         );
+const worksheetIntros: Record<string, string> = {
+  'time-and-materials-ticket': c(
+    'Record labor, materials, equipment and customer sign-off for extra work.',
+    '用这张工单记录额外施工的人工、材料、设备及客户签认。',
+  ),
+  'equipment-checkout-log': c(
+    'Log the borrower, due date, condition and actual return.',
+    '登记借用人、到期日、物品状态与实际归还情况。',
+  ),
+  'repeat-customer-invoice': c(
+    'Calculate line amounts and totals in Excel, or print a blank invoice.',
+    '用 Excel 自动计算明细和合计，或打印空白发票。',
+  ),
+  'camera-kit-return-checklist': c(
+    'Check the returned kit against the original list. Flag damage and missing items.',
+    '按借出清单核对归还的器材，标明损坏和缺失项。',
+  ),
+  'puppy-weight-log': c(
+    'Record each puppy’s ID, date, weight and unit on every row.',
+    '每行填写幼犬编号、日期、体重和单位。',
+  ),
+  'calving-record-sheet': c(
+    'Record the birth under a stable ID. Add the calf tag to that record later.',
+    '用固定编号记录出生情况，稍后在同一条记录补上耳标。',
+  ),
+};
 const guideList = hub ? guides.filter((g) => g.category === hub.slug) : guides;
 const guideGroups = hub
   ? [{ title: undefined, items: guideList }]
@@ -92,7 +120,7 @@ const templateList = hub
   title={`${title}${sheet ? (sheet.app === 'samejob' ? c(' — Free Excel, PDF & CSV', ' — 免费公式 Excel、PDF 与 CSV') : c(' — Free PDF & CSV', ' — 免费 PDF 与 CSV')) : ''} | Hailink Labs`}
   description={description}
 >
-  <article class:list={['resource-page', { 'tm-worksheet': isTmSheet }]}>
+  <article class:list={['resource-page', { 'worksheet-page': sheet }]}>
     <nav class="resource-breadcrumb" aria-label={c('Breadcrumb', '面包屑导航')}>
       <a href={link('/')}>Hailink Labs</a>
       {(resource || hub) && (
@@ -116,7 +144,7 @@ const templateList = hub
       )}
     </nav>
     <header class="resource-intro">
-      {!isTmSheet && (
+      {!sheet && (
         <p class="eyebrow">
           {c('Practical records. Clear answers.', '实用记录，清楚解答。')}
         </p>
@@ -125,20 +153,18 @@ const templateList = hub
       <p class={guide ? 'quick-answer' : 'resource-description'}>
         {guide
           ? d(guide.answer)
-          : isTmSheet
-            ? c(
-                'Record labor, materials, equipment and customer sign-off for extra work.',
-                '用这张工单记录额外施工的人工、材料、设备及客户签认。',
-              )
+          : sheet
+            ? (worksheetIntros[sheet.slug] ?? description)
             : description}
       </p>
-      {resource && !isTmSheet && (
+      {resource && !sheet && (
         <ResourceDates
           {locale}
           published={resource.publishedAt}
           updated={pageUpdatedAt}
         />
       )}
+      {path === '/guides' && <TaskLinks {locale} />}
     </header>
     {importText && (
       <section
@@ -462,97 +488,12 @@ const templateList = hub
               ? c('Downloads', '下载工单')
               : c('Download or print', '下载或打印')}
           </h2>
-          {isTmSheet && (
-            <p class="tm-formats">
-              {c('PDFs are in English.', 'PDF 为英文。')}
-            </p>
-          )}
-          <div class="resource-downloads">
-            <a class="button" href={`/downloads/${sheet.slug}.pdf`} download>
-              {isTmSheet
-                ? c('Blank Letter PDF', 'Letter 空白 PDF')
-                : c('Download Letter PDF (English)', '下载 Letter PDF（英文）')}
-            </a>
-            <a
-              class="button secondary"
-              href={`/downloads/${sheet.slug}${locale === 'en' ? '' : '-zh'}.csv`}
-              download
-            >
-              {c('Download CSV', '下载中文 CSV')}
-            </a>
-            <a
-              class="text-link"
-              href={`/downloads/${sheet.slug}${locale === 'en' ? '-zh' : ''}.csv`}
-              lang={locale === 'en' ? 'zh-CN' : 'en'}
-              download
-            >
-              {c('中文 CSV', 'English CSV')}
-            </a>
-            <a
-              class="button secondary"
-              href={`/downloads/${sheet.slug}-a4.pdf`}
-              download
-            >
-              {isTmSheet
-                ? c('Blank A4 PDF', 'A4 空白 PDF')
-                : c('Download A4 PDF (English)', '下载 A4 PDF（英文）')}
-            </a>
-            <a
-              class="text-link"
-              href={`/downloads/${sheet.slug}-example.pdf`}
-              download
-            >
-              {isTmSheet
-                ? c('Example PDF', '填写示例 PDF')
-                : c('Filled example PDF (English)', '完整演示 PDF（英文）')}
-            </a>
-            {sheet.app === 'samejob' && (
-              <>
-                <a
-                  class="button secondary"
-                  href="/downloads/repeat-customer-invoice.xlsx"
-                  download
-                >
-                  {c(
-                    'Invoice XLSX with formulas (English)',
-                    '公式发票 XLSX（英文）',
-                  )}
-                </a>
-                <a
-                  class="text-link"
-                  href="/downloads/repeat-customer-invoice-example.xlsx"
-                  download
-                >
-                  {c('Filled example XLSX (English)', '完整演示 XLSX（英文）')}
-                </a>
-              </>
-            )}
-            {sheet.slug === 'equipment-checkout-log' && (
-              <>
-                <a
-                  class="text-link"
-                  href="/downloads/equipment-checkout-log-handoff.pdf"
-                  download
-                >
-                  {c('Single handoff PDF (English)', '单次交接 PDF（英文）')}
-                </a>
-                <a
-                  class="text-link"
-                  href="/downloads/equipment-checkout-log-ledger.pdf"
-                  download
-                >
-                  {c('Continuous ledger PDF (English)', '连续台账 PDF（英文）')}
-                </a>
-              </>
-            )}
-          </div>
-          {isTmSheet && (
-            <ResourceDates
-              {locale}
-              published={sheet.publishedAt}
-              updated={pageUpdatedAt}
-            />
-          )}
+          <WorksheetDownloads {sheet} {locale} />
+          <ResourceDates
+            {locale}
+            published={sheet.publishedAt}
+            updated={pageUpdatedAt}
+          />
           <details class="format-help">
             <summary>
               {c('Which format should I choose?', '应该选哪种格式？')}
@@ -596,6 +537,79 @@ const templateList = hub
         <a class="button secondary" href="#filled-example">
           {c('See how to fill it in', '先看怎么填')}
         </a>
+        {isTmSheet && (
+          <nav
+            class="resource-product-details task-app-shortcut"
+            aria-label={c('Optional iPhone workflow', '可选的 iPhone 记录方式')}
+          >
+            <a class="text-link" href={link('/products/tmproof#app-demo')}>
+              {c(
+                'See a signed T&M ticket and the PDF from TMProof',
+                '查看 TMProof 签认工单和导出的 PDF',
+              )}
+            </a>
+            <p>
+              {c(
+                'TM-000001 uses fictional job details. The free worksheet above is separate from this App export.',
+                'TM-000001 使用虚构施工记录。上方免费工作表与这份 App 导出文件相互独立。',
+              )}
+            </p>
+          </nav>
+        )}
+        {sheet.app === 'gearproof' && (
+          <nav
+            class="resource-product-details task-app-shortcut"
+            aria-label={c('Equipment handoff example', '器材交接示例')}
+          >
+            <p>
+              {sheet.slug === 'equipment-checkout-log'
+                ? c(
+                    'Use the handoff sheet for one loan and the ledger for ongoing checkouts. Leave missing items open until they return.',
+                    '单次借出用交接表，多次借还用连续台账。未归还的物品保持待还状态。',
+                  )
+                : c(
+                    'Match each item to the original checkout. Record damage separately and leave missing accessories outstanding.',
+                    '按原借出记录逐件核对。损坏单独记录，缺失配件保留待还状态。',
+                  )}
+            </p>
+            <a class="text-link" href={link('/products/gearproof/demo')}>
+              {c(
+                'Watch GearProof handle a partial return',
+                '观看 GearProof 如何处理部分归还',
+              )}
+            </a>
+          </nav>
+        )}
+        {sheet.app === 'hybridloop' && (
+          <nav
+            class="resource-product-details task-app-shortcut"
+            aria-label={c('Repeat a workout', '复练同一计划')}
+          >
+            <p>
+              {c(
+                'Keep the original timing rules for comparison. The worksheet CSV is separate from the import text.',
+                '复练时沿用原计时规则，方便比较成绩。工作表 CSV 和导入文本分别使用。',
+              )}
+            </p>
+            <div class="resource-links">
+              <a
+                class="text-link"
+                href={link('/guides/how-to-import-a-workout#sample-plan')}
+              >
+                {c('Copy a sample workout plan', '复制示例训练计划')}
+              </a>
+              <a
+                class="text-link"
+                href={link('/products/hybridloop#hybridloop-demo')}
+              >
+                {c(
+                  'Watch the HybridLoop import and repeat demo',
+                  '查看 HybridLoop 导入与复练演示',
+                )}
+              </a>
+            </div>
+          </nav>
+        )}
         {sheet.slug === 'calving-record-sheet' && (
           <nav
             class="resource-product-details task-app-shortcut"

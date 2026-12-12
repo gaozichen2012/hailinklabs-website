@@ -1,5 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { legacyFingerprint, semanticFingerprint } from './indexnow-lib.mjs';
+import {
+  hasListingDate,
+  listingFingerprint,
+  legacyFingerprint,
+  semanticFingerprint,
+} from './indexnow-lib.mjs';
 const xml = await readFile('dist/sitemap.xml', 'utf8');
 const entries = [];
 for (const match of xml.matchAll(
@@ -15,6 +20,9 @@ for (const match of xml.matchAll(
     lastmod: match[2],
     sha256: legacyFingerprint(html),
     semanticSha256: semanticFingerprint(html),
+    ...(hasListingDate({ url: url.href }) && {
+      listingNeutralSha256: listingFingerprint(html),
+    }),
   });
 }
 if (!entries.length) throw new Error('Empty indexable manifest');

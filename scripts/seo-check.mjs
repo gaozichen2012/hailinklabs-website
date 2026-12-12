@@ -3,7 +3,7 @@ import { readFile, readdir, access, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { URLSearchParams } from 'node:url';
 import { parse } from 'parse5';
-import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import { checkCoverage, sitemapEntries } from './search-checks.mjs';
 const origin = 'https://hailinklabs.com';
 const guides = JSON.parse(await readFile('src/data/guides.json', 'utf8'));
 const templates = JSON.parse(await readFile('src/data/templates.json', 'utf8'));
@@ -40,23 +40,19 @@ const canonicalPath = (path) =>
 const isDate = (value) =>
   /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   new Date(value).toISOString().slice(0, 10) === value;
-assert(guides.length >= 18);
-assert(templates.length >= 6);
-assert(listings.size >= 6);
+const acquisition = JSON.parse(
+  await readFile('dist/acquisition-manifest.json', 'utf8'),
+);
+const verified = acquisition.products.filter((item) => item.listing);
+assert.deepEqual(
+  new Map(verified.map((item) => [item.slug, item.listing.url])),
+  listings,
+);
+assert(listings.size >= 7);
+assert(guides.length >= 23 && templates.length >= 8);
+checkCoverage(listings, guides, templates);
 assert.equal(new Set(guides.map((g) => g.slug)).size, guides.length);
 assert.equal(new Set(guides.map((g) => g.answer[0])).size, guides.length);
-for (const slug of new Set([
-  'samejob',
-  'tmproof',
-  'gearproof',
-  'litterround',
-  'calvingpocket',
-  'pressrecipe',
-  ...guides.map((g) => g.app),
-])) {
-  assert(guides.filter((g) => g.app === slug).length >= 3, slug);
-  assert(templates.filter((t) => t.app === slug).length >= 1, slug);
-}
 for (const g of guides) {
   const words = g.answer[0].split(/\s+/).length;
   assert(words >= 40 && words <= 80, `${g.slug} direct answer length`);
@@ -68,9 +64,7 @@ for (const resource of [...guides, ...templates]) {
   assert(listings.has(resource.app));
 }
 const xml = await readFile('dist/sitemap.xml', 'utf8');
-assert.equal(XMLValidator.validate(xml), true, 'Sitemap must be valid XML');
-const urls = new XMLParser({ ignoreAttributes: false }).parse(xml).urlset.url;
-assert(Array.isArray(urls));
+const urls = sitemapEntries(xml);
 assert.equal(new Set(urls.map((u) => u.loc)).size, urls.length);
 for (const u of urls) {
   assert(isDate(u.lastmod));
@@ -310,7 +304,10 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
       `${path} image geometry/accessibility`,
     );
   }
+  const ids = nodes.map((n) => attr(n, 'id')).filter(Boolean);
+  assert.equal(ids.length, new Set(ids).size, path + ' duplicate IDs');
   pages.set(path, {
+    ids: new Set(ids),
     get,
     graph,
     noindex,
@@ -325,6 +322,15 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
 const titles = new Set();
 for (const [path, p] of pages) {
   assert(p.title.length > 0 && p.title.length <= 70, `${path} title length`);
+  for (const href of p.mainLinks) {
+    const dest = new URL(href, origin + path);
+    if (dest.origin !== origin || !dest.hash || !pages.has(dest.pathname))
+      continue;
+    assert(
+      pages.get(dest.pathname).ids.has(decodeURIComponent(dest.hash.slice(1))),
+      path + ' missing anchor ' + href,
+    );
+  }
   if (p.noindex) continue;
   assert(!titles.has(p.title), `${path} duplicate title`);
   titles.add(p.title);
@@ -363,11 +369,27 @@ assert.equal(
   (await readFile(`dist/${config.indexNowKey}.txt`, 'utf8')).trim(),
   config.indexNowKey,
 );
+const discovery = await readFile('dist/llms.txt', 'utf8');
+assert(discovery.includes('Shenzhen Hailink Technology Co., Ltd.'));
 assert(
-  (await readFile('dist/llms.txt', 'utf8')).includes(
-    'Shenzhen Hailink Technology Co., Ltd.',
+  discovery.includes(
+    'Can I restore PressRecipe test records and photos from a CSV?',
   ),
 );
+assert(discovery.includes('use a .pressrecipe file'));
+const date = discovery.match(/^Last updated: (.+)$/m)?.[1];
+// Pin the reviewed text together with its date. Changes to markup, build
+// time or listing verification dates must not refresh this file.
+assert.equal(date, '2026-12-10', 'Review discovery content date');
+assert.equal(
+  createHash('sha256').update(discovery).digest('hex'),
+  '21e12bd1646ef72ad329bf3eabdd12100e1e6e5a50f2c790937868f3b875ac47',
+  'Review llms.txt changes and the semantic update date together',
+);
+for (const [slug, url] of listings) {
+  assert(discovery.includes(`[Product](${origin}/products/${slug})`));
+  assert(discovery.includes(`[App Store](${url})`));
+}
 assert.equal(
   assets.sourceSha256,
   createHash('sha256')

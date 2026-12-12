@@ -13,7 +13,8 @@ export const GET: APIRoute = () =>
       `Legal entity: ${site.legalName} / ${site.legalNameZh}`,
       `Website: ${site.url}`,
       `Support email: ${site.email}`,
-      'Last updated: 2026-11-20',
+      // Reviewed content date, independent of builds and listing rechecks.
+      'Last updated: 2026-12-10',
       'This discovery file is supplementary; it is not a Google ranking requirement or a guarantee of AI citations.',
       '',
       '## Indexes',

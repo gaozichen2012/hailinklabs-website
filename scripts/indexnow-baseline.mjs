@@ -2,7 +2,11 @@ import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
-import { migrateLegacyManifest, validateManifest } from './indexnow-lib.mjs';
+import {
+  needsPage,
+  migrateLegacyManifest,
+  validateManifest,
+} from './indexnow-lib.mjs';
 
 const run = promisify(execFile);
 const manifestUrl = 'https://hailinklabs.com/indexnow-manifest.json';
@@ -50,7 +54,7 @@ async function previousPackage(manifest) {
 
 export async function prepareBaseline(manifest) {
   validateManifest(manifest);
-  if (manifest.entries.every((entry) => entry.semanticSha256)) return manifest;
+  if (!manifest.entries.some(needsPage)) return manifest;
   const unpack = await previousPackage(manifest);
   if (unpack) return migrateLegacyManifest(manifest, unpack);
   // A saved raw v1 baseline may be opened after deployment. Fetch its pages

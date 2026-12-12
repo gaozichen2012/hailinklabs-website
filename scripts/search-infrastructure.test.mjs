@@ -1,12 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  notificationPlan,
   changedUrls,
   legacyFingerprint,
   semanticFingerprint,
   migrateLegacyManifest,
   validateManifest,
 } from './indexnow-lib.mjs';
+import { checkCoverage, sitemapEntries } from './search-checks.mjs';
 const a = {
   url: 'https://hailinklabs.com/products/tmproof',
   sha256: 'a'.repeat(64),
@@ -196,4 +198,70 @@ test('fixed AI benchmark has independent categories and unbranded discovery ques
         q.question,
       ),
     );
+});
+
+test('new listings need guides and a template from the same app', () => {
+  const listings = new Map([['future', 'listing']]);
+  const sheet = { app: 'future', slug: 'form' };
+  const guides = [1, 2, 3].map((n) => ({
+    ...sheet,
+    slug: 'guide' + n,
+    template: 'form',
+  }));
+  assert.throws(
+    () => checkCoverage(listings, [], [sheet]),
+    /future: missing guides/,
+  );
+  assert.throws(() => checkCoverage(listings, guides, []), /missing templates/);
+  assert.throws(
+    () => checkCoverage(listings, guides, [{ ...sheet, slug: 'other' }]),
+    /unrelated template/,
+  );
+  checkCoverage(listings, guides, [sheet]);
+});
+
+test('reject malformed sitemap XML before parsing the URL list', () => {
+  const xml = '<urlset><url><loc>a</loc></url><url><loc>b</loc></url></urlset>';
+  assert.equal(sitemapEntries(xml).length, 2);
+  assert.throws(
+    () => sitemapEntries(xml.replace('</loc>', '</url>')),
+    /valid XML/,
+  );
+  assert.throws(() => sitemapEntries(xml.slice(0, -9)), /valid XML/);
+});
+
+test('only the verified listing date may be omitted from IndexNow', async () => {
+  for (const label of [
+    'Product facts checked against the public US App Store listing: ',
+    '产品事实已对照公开美区 App Store 核对： ',
+  ]) {
+    const html = page.replace(
+      'Sample ',
+      label +
+        '2026-12-02. <a href="https://apps.apple.com/us/app/gearproof/id1">Official</a> $9 Original ',
+    );
+    const url = 'https://hailinklabs.com/products/gearproof';
+    const make = async (source) =>
+      (
+        await migrateLegacyManifest(
+          { version: 1, entries: [{ ...fingerprintEntry(source), url }] },
+          async () => source,
+        )
+      ).entries;
+    const old = await make(html);
+    const dated = html.replace('12-02', '12-10');
+    assert.deepEqual(notificationPlan(await make(dated), old), {
+      changed: [url],
+      dateOnly: [url],
+      urls: [],
+    });
+    for (const change of [
+      dated.replace('$9', '$10'),
+      dated.replace('id1', 'id2'),
+      dated.replace('Original', 'Changed'),
+      dated.replace('Record', 'Ticket'),
+    ])
+      assert.deepEqual(notificationPlan(await make(change), old).urls, [url]);
+    assert.deepEqual(notificationPlan(await make(dated), []).urls, [url]);
+  }
 });

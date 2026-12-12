@@ -1,0 +1,101 @@
+---
+import { type Template, resourceText } from '../data/resources';
+import type { Locale } from '../data/i18n';
+interface Props {
+  sheet: Template;
+  locale: Locale;
+}
+const { sheet, locale } = Astro.props;
+const en = locale === 'en';
+const c = (english: string, chinese: string) => (en ? english : chinese);
+const invoice = sheet.app === 'samejob';
+const english = c('English', '英文');
+const chinese = c('Chinese', '中文');
+const files = [
+  {
+    suffix: '.pdf',
+    label: c('Blank Letter PDF', '空白 Letter PDF'),
+    language: english,
+  },
+  ...(invoice
+    ? [
+        {
+          suffix: '.xlsx',
+          label: c('Excel with formulas', '公式 Excel'),
+          language: english,
+        },
+      ]
+    : []),
+  {
+    suffix: en ? '.csv' : '-zh.csv',
+    label: c('Download CSV', '下载中文 CSV'),
+    language: en ? english : chinese,
+  },
+  {
+    suffix: en ? '-zh.csv' : '.csv',
+    label: c('中文 CSV', 'English CSV'),
+    language: en ? chinese : english,
+  },
+  {
+    suffix: '-a4.pdf',
+    label: c('Blank A4 PDF', '空白 A4 PDF'),
+    language: english,
+  },
+  {
+    suffix: '-example.pdf',
+    label: c('Example PDF', '填写示例 PDF'),
+    language: english,
+  },
+  ...(invoice
+    ? [
+        {
+          suffix: '-example.xlsx',
+          label: c('Example Excel', '示例 Excel'),
+          language: english,
+        },
+      ]
+    : []),
+  ...(sheet.slug === 'equipment-checkout-log'
+    ? [
+        {
+          suffix: '-handoff.pdf',
+          label: c('Single handoff PDF', '单次交接 PDF'),
+          language: english,
+        },
+        {
+          suffix: '-ledger.pdf',
+          label: c('Continuous ledger PDF', '连续台账 PDF'),
+          language: english,
+        },
+      ]
+    : []),
+];
+---
+
+<p class="file-languages">
+  {invoice
+    ? c(
+        'PDF and Excel files are in English. CSV has no formulas.',
+        'PDF 和 Excel 为英文，CSV 不含公式。',
+      )
+    : c('PDFs are in English.', 'PDF 为英文。')}
+</p>
+<div class="resource-downloads">
+  {files.map(({ suffix, label, language }, i) => (
+    <a
+      class={
+        i === 0
+          ? 'button'
+          : suffix.startsWith('-example') ||
+              suffix === (en ? '-zh.csv' : '.csv')
+            ? 'text-link'
+            : 'button secondary'
+      }
+      href={`/downloads/${sheet.slug}${suffix}`}
+      download
+      aria-label={`${label} · ${language} · ${resourceText(sheet.title, locale)}`}
+    >
+      {label}
+    </a>
+  ))}
+</div>

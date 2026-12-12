@@ -170,7 +170,12 @@ test('direct answers and template downloads work with JavaScript disabled', asyn
       .sections.reduce((n, section) => n + section.blankRows, 0),
   );
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'Download CSV', exact: true }).click();
+  await page
+    .getByRole('link', {
+      name: 'Download CSV · English · Time and Materials Ticket Template',
+      exact: true,
+    })
+    .click();
   expect((await downloadPromise).suggestedFilename()).toBe(
     'time-and-materials-ticket.csv',
   );

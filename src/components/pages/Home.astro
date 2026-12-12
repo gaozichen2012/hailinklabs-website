@@ -1,4 +1,5 @@
 ---
+import TaskLinks from '../TaskLinks.astro';
 import Layout from '../../layouts/Layout.astro';
 import TemplateCards from '../TemplateCards.astro';
 import { templates } from '../../data/resources';
@@ -73,6 +74,7 @@ const captionIndex = locale === 'en' ? 0 : 1;
           <span aria-hidden="true">→</span>
         </a>
       </div>
+      <TaskLinks {locale} />
     </div>
     <figure class="hero-showcase">
       <div class="showcase-heading">

@@ -28,7 +28,7 @@ Production checks cover all English and Chinese pages listed in the built sitema
 
 ### Prepare the local Pages package
 
-Build from the committed website source. From the repository root, snapshot the build that will receive local validation. Keep the snapshot and test logs in an ignored evidence directory.
+Run `npm run build` from the committed website source. The packaging tool rejects modified or untracked website inputs. From the repository root, snapshot the build that will receive local validation. Keep the snapshot and test logs in an ignored evidence directory.
 
 ```sh
 source_commit=$(git rev-parse HEAD)
@@ -37,15 +37,25 @@ mkdir -p "$evidence"
 python3 scripts/prepare-pages-package.py snapshot --source-commit "$source_commit" > "$evidence/candidate.json"
 ```
 
-After the local checks pass, save their actual results in `$evidence/validation.json`. Set `result` to `PASS`, set `contentSourceCommit` to the same full source SHA and include a `validation` object with nonempty text fields named `lint`, `typecheck`, `release`, `build`, `seo`, `browser` and `scope`. Include observed counts, skips and limitations in the appropriate fields. This summary goes into the public manifest. Keep raw logs and private details in local evidence.
+After the local checks pass, save their actual results in `$evidence/validation.json`. Set `result` to `PASS`, set `contentSourceCommit` to the same full source SHA, copy `snapshotSha256` from `candidate.json` and include a `validation` object with nonempty text fields named `lint`, `typecheck`, `release`, `build`, `seo`, `browser` and `scope`. Include observed counts, skips and limitations in the appropriate fields. This summary goes into the public manifest. Keep raw logs and private details in local evidence.
 
 ```sh
 python3 scripts/prepare-pages-package.py package \
-  --source-commit "$(git rev-parse HEAD)" \
+  --source-commit "$source_commit" \
   --snapshot "$evidence/candidate.json" --validation "$evidence/validation.json"
 ```
 
-The command checks the report's source commit and the complete candidate file inventory. It reads the archive back, verifies each file, and writes `.pages-release/site.tar.gz` and `.pages-release/manifest.json`. Use the printed package SHA-256 for the manual dispatch after the package commit reaches main. Use `--output-dir` for a local rehearsal.
+Verify the sealed pair again without writing it. Use the same `--output-dir` on both commands when rehearsing in a local evidence directory.
+
+```sh
+python3 scripts/prepare-pages-package.py verify \
+  --source-commit "$source_commit" \
+  --snapshot "$evidence/candidate.json" --validation "$evidence/validation.json"
+```
+
+Both commands compare the source, file inventory and report digest. Rebuild and repeat validation if any input differs. The package command reads the archive back, verifies each file, and writes `.pages-release/site.tar.gz` and `.pages-release/manifest.json`. Use the printed package SHA-256 for the manual dispatch after the package commit reaches main. Use `--output-dir` for a local rehearsal.
+
+Preview notifications with `npm run --silent indexnow:preview -- artifacts/indexnow-baseline.json dist` against the saved pre-deployment baseline. This only reports changed URLs, verified listing-date-only differences and proposed notifications. Missing historical fingerprints require matching archived or live pages. Never replace an unavailable baseline with an empty list.
 
 ## Privacy publication gate
 

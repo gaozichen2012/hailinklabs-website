@@ -1,0 +1,46 @@
+---
+import { localizedPath, type Locale } from '../data/i18n';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const tasks = [
+  ['time-and-materials-ticket', 'T&M ticket', '打印工单'],
+  ['repeat-customer-invoice', 'Excel invoice', '计算发票金额'],
+  ['equipment-checkout-log', 'Equipment log', '登记器材借还'],
+];
+---
+
+<nav
+  class="task-links"
+  aria-label={locale === 'en' ? 'Common worksheet tasks' : '常用工作表'}
+>
+  {tasks.map(([slug, en, zh]) => (
+    <a href={localizedPath('/templates/' + slug, locale)}>
+      {locale === 'en' ? en : zh}
+    </a>
+  ))}
+</nav>
+<style>
+  .task-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.15rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--green);
+    font-size: 0.94rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  @media print {
+    .task-links {
+      display: none;
+    }
+  }
+</style>

@@ -96,13 +96,22 @@ export async function migrateLegacyManifest(manifest, loadPage) {
     while (next < entries.length) {
       const index = next++;
       const entry = entries[index];
-      if (entry.semanticSha256) continue;
+      if (!needsPage(entry)) continue;
       const html = await loadPage(entry.url);
       if (legacyFingerprint(html) !== entry.sha256)
         throw new Error(
           `HTML does not match the prior IndexNow fingerprint: ${entry.url}`,
         );
-      entries[index] = { ...entry, semanticSha256: semanticFingerprint(html) };
+      const semanticSha256 = semanticFingerprint(html);
+      if (entry.semanticSha256 && entry.semanticSha256 !== semanticSha256)
+        throw new Error('Prior semantic fingerprint mismatch: ' + entry.url);
+      entries[index] = {
+        ...entry,
+        semanticSha256,
+        ...(hasListingDate(entry) && {
+          listingNeutralSha256: listingFingerprint(html),
+        }),
+      };
     }
   }
   await Promise.all(Array.from({ length: 4 }, verifyPages));
@@ -139,10 +148,49 @@ export function validateManifest(manifest) {
       !/^[a-f0-9]{64}$/.test(entry.sha256) ||
       (entry.semanticSha256 !== undefined &&
         !/^[a-f0-9]{64}$/.test(entry.semanticSha256)) ||
+      (entry.listingNeutralSha256 !== undefined &&
+        !/^[a-f0-9]{64}$/.test(entry.listingNeutralSha256)) ||
       urls.has(entry.url)
     )
       throw new Error('Invalid or duplicate IndexNow URL');
     urls.add(entry.url);
   }
   return manifest;
+}
+
+// Only the dated listing attestation is non-editorial. Keep the original
+// semantic hash to verify the exact page, including the date, on migration.
+export function listingFingerprint(html) {
+  return semanticFingerprint(
+    html.replace(
+      /(Product facts checked against the public US App Store listing: |产品事实已对照公开美区 App Store 核对： )\d{4}-\d{2}-\d{2}(?=\. <a href="https:\/\/apps\.apple\.com\/us\/app\/)/g,
+      '$1[checked]',
+    ),
+  );
+}
+export const hasListingDate = (entry) =>
+  /^\/(?:zh\/)?products\/gearproof$/.test(new URL(entry.url).pathname);
+export const needsPage = (entry) =>
+  !entry.semanticSha256 ||
+  (hasListingDate(entry) && !entry.listingNeutralSha256);
+
+export function notificationPlan(current, previous) {
+  const changed = changedUrls(current, previous);
+  const before = new Map(previous.map((entry) => [entry.url, entry]));
+  const after = new Map(current.map((entry) => [entry.url, entry]));
+  const dateOnly = changed.filter((url) => {
+    const prior = before.get(url),
+      next = after.get(url);
+    return (
+      prior &&
+      hasListingDate(next) &&
+      prior.listingNeutralSha256 &&
+      prior.listingNeutralSha256 === next.listingNeutralSha256
+    );
+  });
+  return {
+    changed,
+    dateOnly,
+    urls: changed.filter((url) => !dateOnly.includes(url)),
+  };
 }

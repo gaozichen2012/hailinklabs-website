@@ -1167,3 +1167,18 @@ h1:lang(zh-CN),
     display: none;
   }
 }
+
+/* Keep the entire vertical recording and its controls together on watch pages. */
+.watch-page .breadcrumb {
+  margin-bottom: 0;
+}
+.watch-page .watch-player {
+  margin-top: 1rem;
+}
+.watch-page .watch-player video {
+  width: 100%;
+  height: clamp(280px, min(63svh, 100svh - 270px), 800px);
+  object-fit: contain;
+  background-color: #112d33;
+  margin-bottom: 1rem;
+}

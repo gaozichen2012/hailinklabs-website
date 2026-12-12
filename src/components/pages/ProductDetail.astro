@@ -238,7 +238,7 @@ const href = (suffix: string) =>
     </div>
     <div class="section-body prose">
       {p.questions?.map((item) => (
-        <div class:list={{ 'product-question': searchJourney }}>
+        <div id={item.id} class:list={{ 'product-question': searchJourney }}>
           <h3>{c(item.question)}</h3>
           <p>{c(item.answer)}</p>
         </div>
