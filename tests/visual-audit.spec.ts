@@ -23,7 +23,9 @@ for (const width of [1440, 390])
       for (const path of paths.slice(start, start + 64)) {
         const response = await page.goto(path);
         expect(response?.status(), path).toBe(200);
-        for (const image of await page.locator('img').all())
+        // Desktop-only QR codes have no mobile layout box. Scroll visible
+        // images to trigger lazy loading, then check every asset below.
+        for (const image of await page.locator('img:visible').all())
           await image.scrollIntoViewIfNeeded();
         await page.locator('footer').scrollIntoViewIfNeeded();
         await expect
