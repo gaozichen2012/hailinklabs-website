@@ -7,6 +7,11 @@ process.env.NO_PROXY = [process.env.NO_PROXY, '127.0.0.1', 'localhost']
 process.env.no_proxy = process.env.NO_PROXY;
 
 const production = process.env.PLAYWRIGHT_PRODUCTION === '1';
+// A parallel checkout may already be serving a different candidate on 4321.
+const previewPort = Number(process.env.SITE_PREVIEW_PORT ?? 4321);
+if (!Number.isInteger(previewPort) || previewPort < 1 || previewPort > 65535)
+  throw new Error('Invalid SITE_PREVIEW_PORT');
+const localURL = `http://127.0.0.1:${previewPort}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -15,16 +20,16 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: production ? 'https://hailinklabs.com' : 'http://127.0.0.1:4321',
+    baseURL: production ? 'https://hailinklabs.com' : localURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   webServer: production
     ? undefined
     : {
-        command: 'npm run preview',
-        url: 'http://127.0.0.1:4321',
-        reuseExistingServer: !process.env.CI,
+        command: `astro preview --host 127.0.0.1 --port ${previewPort}`,
+        url: localURL,
+        reuseExistingServer: !process.env.CI && !process.env.SITE_PREVIEW_PORT,
         timeout: 60000,
         env: { ASTRO_PREVIEW_BACKGROUND: '1' },
       },

@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../data/i18n';
+interface Props {
+  locale: Locale;
+  sections: string[][];
+}
+const { locale, sections } = Astro.props;
+---
+
+<nav
+  aria-label={locale === 'en' ? 'Privacy topics' : '隐私主题'}
+  class="policy-topics"
+>
+  {sections
+    .filter((item) => item[4])
+    .map(([en, zh, , , id]) => (
+      <a href={'#' + id}>{locale === 'en' ? en : zh}</a>
+    ))}
+</nav>
+<style>
+  .policy-topics {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.4rem;
+    margin-top: 1rem;
+  }
+  .policy-topics a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

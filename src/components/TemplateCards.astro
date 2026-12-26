@@ -46,7 +46,13 @@ const excelLabel = d(['Excel with formulas', '公式 Excel（英文）']);
           </a>
           <div class="card-downloads">
             {downloads.map(({ href, label }) => (
-              <a href={href} download aria-label={`${label} — ${title}`}>
+              <a
+                href={href}
+                download={
+                  href.endsWith('.xlsx') ? href.split('/').at(-1) : true
+                }
+                aria-label={`${label} — ${title}`}
+              >
                 {label}
               </a>
             ))}

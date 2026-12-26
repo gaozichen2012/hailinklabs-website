@@ -77,6 +77,10 @@ const productsBySlug = new Map(
         ? `All ${catalog.length} products by category`
         : `全部 ${catalog.length} 款产品分类目录`}
     </summary>
+    <a class="text-link category-return" href="#app-jumps">
+      {locale === 'en' ? 'Back to downloadable apps' : '返回可下载 App 索引'}{' '}
+      <span aria-hidden="true">↑</span>
+    </a>
     <nav
       id="product-categories"
       class="category-links"

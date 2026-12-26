@@ -1,5 +1,6 @@
 ---
 import { resourceText, type Template } from '../data/resources';
+import WorksheetReading from './WorksheetReading.astro';
 import type { Locale } from '../data/i18n';
 interface Props {
   sheet: Template;
@@ -27,6 +28,7 @@ const d = (v: readonly string[]) => resourceText(v, locale);
           : '空白工作表'}
   </h2>
   <p>{example ? d(sheet.exampleLabel) : d(sheet.note)}</p>
+  {example && <WorksheetReading {sheet} {locale} />}
   {sheet.sections.map((section) => (
     <section class="worksheet-section">
       <h3>{d(section.title)}</h3>
@@ -87,8 +89,12 @@ const d = (v: readonly string[]) => resourceText(v, locale);
                     return <th scope="row">{label ? d(label) : value}</th>;
                   }
                   return (
-                    <td lang={example && value ? 'en' : undefined}>
-                      {value || <span class="write-line" aria-hidden="true" />}
+                    <td lang={example && value !== '' ? 'en' : undefined}>
+                      {value === '' ? (
+                        <span class="write-line" aria-hidden="true" />
+                      ) : (
+                        value
+                      )}
                     </td>
                   );
                 })}

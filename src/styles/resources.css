@@ -176,7 +176,24 @@ section.resource-body {
 .file-languages {
   margin-bottom: 10px;
 }
+.free-resource .example-link {
+  margin-top: 0.5rem;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: center;
+}
+.resource-dates time {
+  display: inline-block;
+}
 @media (max-width: 600px) {
+  .free-resource .example-link {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-size: 0.9375rem;
+    padding: 6px;
+  }
   .worksheet-page .resource-intro {
     padding-block: 8px 12px;
   }

@@ -8,7 +8,9 @@ for (const prefix of ['', '/zh']) {
     test.setTimeout(120000);
     await page.goto(`${prefix}/guides/offline-calving-records`);
     await page
-      .locator(`a[href="${prefix}/products/calvingpocket/demo"]`)
+      .locator(
+        `.task-app-shortcut a[href="${prefix}/products/calvingpocket/demo"]`,
+      )
       .click();
     await expect(page).toHaveURL(
       new RegExp(`${prefix}/products/calvingpocket/demo$`),

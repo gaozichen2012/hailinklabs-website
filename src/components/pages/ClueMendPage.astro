@@ -1,4 +1,5 @@
 ---
+import PolicyTopics from '../PolicyTopics.astro';
 import Layout from '../../layouts/Layout.astro';
 import PracticeGuide from '../PracticeGuide.astro';
 import { localizedPath, companyName, type Locale } from '../../data/i18n';
@@ -124,12 +125,14 @@ const sections = {
       '麦克风、录音与预录声音',
       'A parent enables microphone access for short clues to a partner. Recordings are stored on the device, are limited to 30 seconds per clip and are not sent to Hailink Labs. ClueMend does not transcribe, analyze or score speech, or send it to a remote voice or AI service. Talk Live works without microphone access. Prerecorded narration is produced offline and bundled with the app; the voice model is not included. Backups and parent-initiated exports may include recordings, so recordings are not guaranteed to stay on one device.',
       '家长可为伙伴短线索启用麦克风。录音保存在本机，每段最长 30 秒，不发送给 Hailink Labs。ClueMend 不转写、分析或评分语音，不将语音发给远程声音或 AI 服务。Talk Live 无需麦克风权限。预录旁白离线制作后内置，语音模型不随 App 分发。备份与家长主动导出可能包含录音，因此不能保证录音永远留在同一设备。',
+      'recordings',
     ],
     [
       'Optional private iCloud',
       '可选私有 iCloud',
       'Progress sync is off by default and can be enabled only in Parents. Apple CloudKit private storage holds completed activity identifiers, mission and content version, outcome, dates, check and clarification counts, deletion flags and experience settings. Recordings, raw target scenes, unfinished games and purchase receipts never enter this app sync. An opaque account-derived value separates iCloud accounts; it is not an advertising identifier. This is not public sharing or cross-account family sync. Apple handles the storage under its policies; Hailink Labs does not receive it on a developer-operated server.',
       '进度同步默认关闭，只能在 Parents 启用。Apple CloudKit 私有存储处理已完成活动标识、任务及内容版本、结果、日期、检查与澄清次数、删除标记和体验设置。录音、原始目标场景、未完成游戏和购买收据不会进入此 App 同步。由账号派生的不透明值用于区分 iCloud 账号，不是广告标识。这不是公开分享或跨账号家庭同步。Apple 按其政策处理存储，Hailink Labs 不通过开发者服务器接收这些资料。',
+      'icloud',
     ],
     [
       'Apple purchases',
@@ -148,6 +151,7 @@ const sections = {
       '保存与删除',
       'Parents can remove recordings, games or the local library. Clearing the local library removes its recordings, staged clues, prepared exports and recovery copies. Previously exported files, system backups, preserved damaged libraries and private iCloud copies require separate management. Turning sync off stops app synchronization; it does not erase prior cloud records. Delete private iCloud progress marks existing activity summaries as deleted to prevent older devices from restoring them. Summary fields and deletion markers can remain in private cloud storage; this action is not a complete erasure of every cloud record. Local recordings and verified purchases are unchanged.',
       '家长可删除录音、游戏或本地库。清空本地库会移除库内录音、待确认线索、预备导出和恢复副本；之前已导出的文件、系统备份、保留的损坏库和私有 iCloud 副本须另行管理。关闭同步会停止 App 同步，不会擦除已有云端记录。Delete private iCloud progress 将现有活动摘要标记为已删除，防止旧设备恢复这些活动；摘要字段与删除标记可能继续留在私有云存储中，该操作并不完整擦除每条云端记录。本地录音与已验证购买权益不变。',
+      'deletion',
     ],
     [
       'Parent controls and no third-party tracking',
@@ -193,6 +197,21 @@ const sections = {
         )}
       </a>
     )}
+    {kind === 'privacy' ? (
+      <PolicyTopics {locale} sections={sections.privacy} />
+    ) : (
+      <p>
+        <a
+          class="text-link"
+          href={localizedPath('/products/cluemend/privacy#recordings', locale)}
+        >
+          {c(
+            'How ClueMend handles voice recordings',
+            '查看 ClueMend 如何处理录音',
+          )}
+        </a>
+      </p>
+    )}
   </section>
   <article class="policy prose">
     {kind === 'privacy' && (
@@ -216,9 +235,11 @@ const sections = {
         )}
       </>
     )}
-    {sections[kind].map(([enTitle, zhTitle, enText, zhText]) => (
+    {sections[kind].map(([enTitle, zhTitle, enText, zhText, topic]) => (
       <>
-        <h2>{c(enTitle, zhTitle)}</h2>
+        <h2 id={topic} tabindex={topic ? -1 : undefined}>
+          {c(enTitle, zhTitle)}
+        </h2>
         <p>{c(enText, zhText)}</p>
       </>
     ))}

@@ -1,4 +1,5 @@
 ---
+import PolicyTopics from '../PolicyTopics.astro';
 import { availability } from '../../data/catalog';
 import { copy } from '../../data/products';
 import Layout from '../../layouts/Layout.astro';
@@ -74,12 +75,14 @@ const sections = {
       '本地学习数据',
       'MinuteSprout is designed for children ages 6–8 and parents. It does not request an app account, real name, email, birthday or school. Automatically named profiles, activity definitions, measurements, predictions, plans and settings are stored locally. Parent-created activity text should not contain personal information. Hailink Labs has no app database server.',
       'MinuteSprout 面向 6–8 岁儿童及家长，不要求 App 账号、真实姓名、邮箱、生日或学校。自动命名的档案、活动定义、实测、预测、计划和设置保存在本地。家长自定义文本请勿包含个人信息。Hailink Labs 不运营 App 数据库服务器。',
+      'learning-data',
     ],
     [
       'Optional private iCloud sync',
       '可选私有 iCloud 同步',
       'Sync is off by default. A parent can enable it to upload profiles, activities, experiments and plans to the private CloudKit database in their Apple iCloud account. It is not a public or cross-account family database. Apple provides this storage; Hailink Labs does not receive these learning records. The app remembers the account association locally to avoid mixing accounts. Device boot identifiers and raw clock anchors are excluded from sync and exported backups.',
       '同步默认关闭。家长可主动开启，将档案、活动、实验和计划上传至其 Apple iCloud 账号的 CloudKit 私有数据库，不是公开或跨账号家庭数据库。存储由 Apple 提供，Hailink Labs 不接收这些学习记录。App 在本地记住账号关联，避免混合账号。设备启动标识和原始计时锚点不进入同步或导出备份。',
+      'icloud',
     ],
     [
       'Permissions and Apple purchases',
@@ -92,6 +95,7 @@ const sections = {
       '导出、恢复与删除',
       'Parents control exports and imports. JSON and CSV files contain learning data, not purchase credentials. Exported files are not password-encrypted by the app; protect or delete your copies in the chosen destination. Deleting a profile removes its experiments and plans. Damaged local records and conflicting sync versions may be retained for recovery. Removing the app removes its local data; exports and Apple backups need separate management. Turning sync off does not delete cloud data. Use Delete cloud data in Parent Area to remove the private cloud zone; other devices with sync enabled may upload their data again, so disable sync there first.',
       '家长控制导出与导入。JSON 和 CSV 包含学习数据，不含购买凭据。App 不为导出文件设置密码加密，请在所选位置保护或删除副本。删除档案会移除其实验和计划。损坏的本地记录及同步冲突版本可能保留用于恢复。移除 App 会移除本地数据；导出和 Apple 备份需单独管理。关闭同步不删除云数据。家长区 Delete cloud data 可移除私有云区域；其他开启同步的设备可能重新上传，请先在其他设备关闭同步。',
+      'deletion',
     ],
     [
       'Parent support and this website',
@@ -140,6 +144,24 @@ const sections = {
     <p class="intro-copy">
       {c('Guess. Do. Discover.', '先猜测，再动手，发现时间。')}
     </p>
+    {kind === 'privacy' ? (
+      <PolicyTopics {locale} sections={sections.privacy} />
+    ) : (
+      <p>
+        <a
+          class="text-link"
+          href={localizedPath(
+            '/products/minutesprout/privacy#learning-data',
+            locale,
+          )}
+        >
+          {c(
+            'Where MinuteSprout stores learning records',
+            '查看 MinuteSprout 的学习记录存在哪里',
+          )}
+        </a>
+      </p>
+    )}
   </section>
   <article
     class:list={[
@@ -168,9 +190,11 @@ const sections = {
         {companyName(locale)}.
       </p>
     )}
-    {sections[kind].map(([enTitle, zhTitle, enText, zhText]) => (
+    {sections[kind].map(([enTitle, zhTitle, enText, zhText, topic]) => (
       <>
-        <h2>{c(enTitle, zhTitle)}</h2>
+        <h2 id={topic} tabindex={topic ? -1 : undefined}>
+          {c(enTitle, zhTitle)}
+        </h2>
         <p>{c(enText, zhText)}</p>
       </>
     ))}

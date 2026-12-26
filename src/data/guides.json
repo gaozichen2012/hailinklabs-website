@@ -216,16 +216,16 @@
     ],
     "steps": [
       [
-        "Identify the job and the specific work before recording line items.",
-        "先确定项目和具体工作，再填写明细。"
+        "Write DEMO-T07, the date and the west entrance on each sheet. Describe the additional conduit supports separately from the original assignment.",
+        "每页写明工单编号 DEMO-T07、日期和西入口位置。把新增导管支架与原任务分开描述。"
       ],
       [
-        "Enter labor, materials and equipment with units; mark unused sections clearly.",
-        "填写人工、材料与设备及单位；未使用的部分明确标注。"
+        "Multiply each quantity by its own rate. Check the labor subtotal of $125, materials of $26 and lift time of $35 against the $186 total.",
+        "各项数量乘以对应单价。核对人工 125 美元、材料 26 美元、升降机 35 美元，合计 186 美元。"
       ],
       [
-        "Review quantities and acknowledgment wording together, then keep a copy.",
-        "一起核对数量和签认措辞，然后保留副本。"
+        "Read the acknowledgment aloud, list exceptions and record the signer’s name, role and date. Keep photos DEMO-P01 and DEMO-P02 with your copy.",
+        "一起读完签认范围，列明异议，记下签认人的姓名、角色和日期。把照片 DEMO-P01、DEMO-P02 与工单副本一起保存。"
       ]
     ],
     "mistakes": [
@@ -268,7 +268,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-26",
     "comparison": {
       "title": [
         "Choose a record format for your workflow",
@@ -405,8 +405,8 @@
       ["Open questions and follow-up owner", "未决问题与后续负责人"]
     ],
     "example": [
-      "Demo T07 at the west entrance: the original scope was conduit inspection. A supervisor requests additional conduit supports. Record that request separately; one technician spends two hours installing three supports. Attach photos T07-before and T07-after, note that the rate and commercial approval remain pending, and share the completed record for acknowledgment. This is fictional recordkeeping, not an approval or payment guarantee.",
-      "演示 T07 位于西入口：原范围是管线检查，主管另要求增加管线支架。单独保存新请求，一名技术人员用两小时安装三个支架，关联 T07-before 与 T07-after 照片；注明单价与商业审批待确认，核对后分享记录用于签认。这是虚构记录示例，不代表批准或付款保证。"
+      "On job EX-12, the original task was an inspection. At 10:15 the site supervisor asks for three extra supports. Record the request and its time. The installer logs two hours and three supports, attaches EX-12-before and EX-12-after, and flags the rate for follow-up. Send the dated record with that question still visible.",
+      "EX-12 的原任务是检查。10:15，现场主管要求加装三个支架。先记录请求和时间。安装人员随后登记两小时人工与三个支架，附上 EX-12-before 和 EX-12-after 两张照片，将单价标为待确认。分享带日期的记录时，保留这个待答问题。"
     ],
     "steps": [
       [
@@ -459,7 +459,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "what-to-include-in-a-tm-ticket",
@@ -499,8 +499,8 @@
       ]
     ],
     "example": [
-      "Illustrative check: “6” in a material row is incomplete. “6 pieces, replacement trim” identifies both the quantity and the item. If the rate is undecided, mark it as pending instead of entering zero.",
-      "核对示例：材料行只有“6”不完整；“替换饰条，6 件”明确了项目和数量。单价未确定时标为待确认，不要填写零。"
+      "A reviewer sees “6” beside conduit on DEMO-T07. Check the delivery note and write “6 ft of conduit” before applying the per-foot rate. Count brackets in pieces on a separate line. If someone disputes the length, keep the measured value, record the exception and specify which quantities the signer saw.",
+      "复核 DEMO-T07 时发现导管旁只写了“6”。核对送货单，补成“导管 6 英尺”，再按每英尺单价计算。支架按件另列。若对长度有异议，保留测量值，注明异议，并写清签认人实际看到的数量。"
     ],
     "steps": [
       [
@@ -550,7 +550,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "equipment-checkout-log-template",
@@ -862,21 +862,21 @@
       ["Care observation, kept separate", "单独记录的护理观察"]
     ],
     "example": [
-      "Illustrative record only: Puppy Blue, October 4 at 09:00, 310 g. A note identifies the scale used. This number is not a target or a statement that the puppy is healthy.",
-      "纯记录示例：Blue 幼犬，10 月 4 日 09:00，310 克；备注写明使用的秤。该数值不是目标，也不说明幼犬健康。"
+      "In litter DEMO-L1, write the identifying mark for L1-A on the sheet before weighing. Enter 350 and g in separate columns at 08:00 on October 7. Add a new row for L1-A at 08:00 on October 8 with 365 g. The 370 g reading between those entries belongs to L1-B. These fictional weights illustrate record keeping only.",
+      "在 DEMO-L1 这一窝里，先在表上写清 L1-A 对应的识别标记。10 月 7 日 08:00 称重后，把 350 和 g 分列填写。10 月 8 日 08:00 另起一行，仍写 L1-A，记录 365 g。中间那笔 370 g 属于 L1-B。以上虚构读数仅演示填表。"
     ],
     "steps": [
       [
-        "Choose an identifier that remains clear across the litter.",
-        "选择在整窝中持续明确的识别标记。"
+        "Match the litter ID and each puppy’s mark to a stable ID. Keep that ID if you change the nickname.",
+        "核对整窝编号和每只幼犬的识别标记，分配固定编号。更改昵称时保留编号。"
       ],
       [
-        "Write the measured number, unit and time immediately.",
-        "及时填写实测数值、单位与时间。"
+        "For each measurement, add a row with the exact time, value, unit and recorder. Keep care notes in their own column.",
+        "每次测量都另起一行，写明实际时间、读数、单位和记录人。护理备注单独填写。"
       ],
       [
-        "Keep the original reading and date any later correction.",
-        "保留原读数，后续更正注明日期。"
+        "Read back the rows for one ID at a time. Date any correction and keep the original reading visible.",
+        "按编号逐只回看。更正时标注日期，并保留原始读数。"
       ]
     ],
     "mistakes": [
@@ -919,7 +919,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-14",
+    "updatedAt": "2026-12-26",
     "comparison": {
       "title": [
         "Choose a record format for your workflow",
@@ -988,21 +988,21 @@
       ["Observed event and follow-up note", "观察事件与后续备注"]
     ],
     "example": [
-      "Illustrative handover: Casey records a measurement for Puppy Green at 10:00. Jordan adds a separate observation at 12:00. Neither entry overwrites the other, and any veterinarian instructions are attributed separately.",
-      "交接示例：Casey 在 10:00 为 Green 幼犬记录测量；Jordan 在 12:00 添加另一条观察。两条互不覆盖，兽医指导另行标明来源。"
+      "Casey weighs L1-A at 08:00, then stops before weighing L1-B. The handover lists L1-B as pending. Jordan checks the ID, records the 08:05 reading under their own name and closes that item. A feeding observation at 09:00 gets its own time and entry.",
+      "Casey 在 08:00 称完 L1-A 后中断了这一轮，交接时把 L1-B 标为待称。Jordan 核对编号，在 08:05 按实际读数另记一行并署名，再划掉待办项。09:00 的一次喂养观察另记时间和内容。"
     ],
     "steps": [
       [
-        "Create the litter and individual identifiers before collecting entries.",
-        "记录前创建整窝与个体标识。"
+        "Give the next carer the litter ID and a list matching puppy IDs to identifying marks.",
+        "交接整窝编号，以及幼犬编号与识别标记的对照表。"
       ],
       [
-        "Log each event with its own date, time and recorder.",
-        "每个事件单独注明日期、时间与记录人。"
+        "Read back the last completed entry and name the next puppy still waiting. Keep an unmeasured weight blank.",
+        "回读最后一条完整记录，说清下一只待称幼犬的编号。尚未测量的体重留空。"
       ],
       [
-        "Share a readable copy at handover and retain a backup.",
-        "交接时分享可读副本并保留备份。"
+        "Record who resumed the round and when. Keep one current log and save a separate backup.",
+        "注明谁在什么时间继续这一轮。共同维护一份当前记录，并另存备份。"
       ]
     ],
     "mistakes": [
@@ -1045,7 +1045,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "puppy-litter-care-record",
@@ -1076,8 +1076,8 @@
       ["Handover note and unresolved item", "交接说明与未决事项"]
     ],
     "example": [
-      "Illustrative entry: a morning note concerns Puppy Yellow; a second note concerns the whole litter’s record handover. Label each scope explicitly so the next carer does not apply the individual note to every puppy.",
-      "示例：晨间一条备注涉及 Yellow 幼犬，另一条涉及整窝的记录交接。明确范围，避免下一名照护者将个体备注套用于所有幼犬。"
+      "At 10:15 Casey notes a new identifying mark for L1-B and keeps the same puppy ID. At 11:00 the whole litter moves to a new sheet. The handover lists DEMO-L1, the last entry for each ID and the page to use next. Only the first note belongs to L1-B.",
+      "10:15，Casey 在 L1-B 名下补记新的识别标记，编号不变。11:00，整窝开始使用新表。交接栏写明整窝编号 DEMO-L1、每只幼犬的最后一条记录和续表页码。只有第一条备注属于 L1-B。"
     ],
     "steps": [
       [
@@ -1133,7 +1133,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "calving-record-book-template",

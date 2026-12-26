@@ -39,6 +39,14 @@ export const searchTitle = (path: string, fallback: string) =>
   searchTitles[path] || fallback;
 
 const searchDescriptions: Record<string, string> = {
+  '/templates/puppy-weight-log':
+    'Download a free puppy weight log in PDF or CSV. Follow two puppies across two mornings with IDs, dates, weights in grams and handover notes. No sign-up.',
+  '/zh/templates/puppy-weight-log':
+    '免费下载幼犬体重记录表，提供中文 CSV 和英文 Letter、A4 PDF。对照同窝两只幼犬连续两天的示例，按编号记录时间、体重、单位和交接备注，无需注册。',
+  '/templates/time-and-materials-ticket':
+    'Print a free time and materials ticket or edit the CSV. Check a $186 example with labor, materials, equipment and sign-off, then see a signed TMProof PDF.',
+  '/zh/templates/time-and-materials-ticket':
+    '免费工时与材料工单，提供英文 Letter、A4 PDF 和中文 CSV。对照 186 美元示例核对人工、材料、设备和签认范围，还可查看 TMProof 用演示记录生成的签名 PDF。',
   '/products/calvingpocket':
     'Record calf births without herd setup. Save an untagged calf, add its tag later and export CSV or PDF. Offline with active access. No subscription.',
   '/products/gearproof':
@@ -202,7 +210,9 @@ export function structuredData(
         {
           '@type': 'WebPage',
           '@id': canonical,
+          url: canonical,
           name: copy(demo.title, locale),
+          description: copy(demo.description, locale),
           inLanguage: locale,
           mainEntity: { '@id': videoId },
           datePublished: demo.publishedAt,
@@ -308,6 +318,7 @@ export function structuredData(
     return { '@context': 'https://schema.org', '@graph': graph };
   }
   const listing = listings[product.slug];
+  const watch = watchVideo(`/products/${product.slug}/demo`);
   const category = categories.find((item) => item.slugs.includes(product.slug));
   const applicationCategory =
     category?.id === 'family'
@@ -333,9 +344,9 @@ export function structuredData(
       identifier: String(listing.appId),
       softwareVersion: listing.version,
       ...(product.slug === 'hybridloop' && { inLanguage: 'en' }),
-      ...(product.slug === 'gearproof' && {
-        inLanguage: 'en',
-        subjectOf: { '@id': `${site.url}/products/gearproof/demo#video` },
+      ...(product.slug === 'gearproof' && { inLanguage: 'en' }),
+      ...(watch && {
+        subjectOf: { '@id': absolute(`${prefix}${watch.path}#video`) },
       }),
       downloadUrl: listing.url,
       sameAs: listing.url,

@@ -93,7 +93,7 @@ const files = [
       }
       id={suffix === '.xlsx' ? 'invoice-excel' : undefined}
       href={`/downloads/${sheet.slug}${suffix}`}
-      download
+      download={suffix.endsWith('.xlsx') ? sheet.slug + suffix : true}
       aria-label={`${label} · ${language} · ${resourceText(sheet.title, locale)}`}
     >
       {label}

@@ -1,6 +1,9 @@
-import { projectProducts, existingProjectProducts } from './project-products';
-import { familyProducts } from './family-products';
-import { products, type ProductData, type Copy } from './products';
+import {
+  projectProducts,
+  existingProjectProducts,
+} from './project-products.ts';
+import { familyProducts } from './family-products.ts';
+import { products, type ProductData, type Copy } from './products.ts';
 export type CatalogProduct = Pick<
   ProductData,
   | 'slug'

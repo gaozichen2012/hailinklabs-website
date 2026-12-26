@@ -38,7 +38,15 @@ for (const prefix of ['', '/zh']) {
     ]) {
       const event = page.waitForEvent('download');
       await page.locator(`a[href="${asset}"]`).click();
-      expect(await (await event).failure()).toBeNull();
+      const download = await event;
+      expect(await download.failure()).toBeNull();
+      // WebKit may otherwise name the workbook after its ZIP container.
+      expect(download.suggestedFilename()).toBe(asset.split('/').at(-1));
+      expect(
+        (await readFile(await download.path())).equals(
+          await readFile(`public${asset}`),
+        ),
+      ).toBe(true);
       const response = await request.get(asset);
       expect(response.ok()).toBe(true);
       expect(

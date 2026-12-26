@@ -9,6 +9,7 @@ for (const prefix of ['', '/zh']) {
     page,
     isMobile,
   }) => {
+    test.setTimeout(90000);
     await page.setViewportSize({ width: 320, height: 667 });
     for (const start of ['', '/guides']) {
       await page.goto(prefix + start || '/');
@@ -40,12 +41,14 @@ for (const prefix of ['', '/zh']) {
     for (const jump of await jumps.all()) {
       const id = await jump.getAttribute('href');
       const card = page.locator(id!);
+      await expect(jump.locator('span')).not.toBeEmpty();
       await expect(jump.locator('small')).not.toBeEmpty();
       if (isMobile) await jump.tap();
       else await jump.press('Enter');
       await expect(card).toBeInViewport();
       for (const target of [
         'h3',
+        '.card-value',
         '.store-download .button',
         '.price-summary',
       ]) {
@@ -56,6 +59,10 @@ for (const prefix of ['', '/zh']) {
       else await back.press('Enter');
       await expect(page.locator('#app-jumps')).toBeInViewport();
     }
+    const directory = page.locator('.full-catalog > a[href="#app-jumps"]');
+    if (isMobile) await directory.tap();
+    else await directory.press('Enter');
+    await expect(page.locator('#app-jumps')).toBeInViewport();
   });
 
   test(`${lang} each guide keeps the worksheet first and points to its own app`, async ({
@@ -195,6 +202,8 @@ for (const prefix of ['', '/zh']) {
         const box = (await a.boundingBox())!;
         expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.x + box.width).toBeLessThanOrEqual(320);
+        expect(box.y, href!).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height, href!).toBeLessThanOrEqual(667);
       }
       if (sheet.app === 'tmproof')
         await expect(all[4]).toBeInViewport({ ratio: 1 });
@@ -250,7 +259,7 @@ for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/templates/time-and-materials-ticket');
     const entry = page.locator('.task-app-shortcut a');
     const box = (await entry.boundingBox())!;
-    expect(box.y + box.height).toBeLessThanOrEqual(1300);
+    expect(box.y + box.height).toBeLessThanOrEqual(844);
     await entry.press('Enter');
     await expect(page.locator('#app-demo h2')).toBeInViewport();
     await expect(page.locator('#app-demo')).toContainText('TM-000001');

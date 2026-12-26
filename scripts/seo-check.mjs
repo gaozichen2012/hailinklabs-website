@@ -3,6 +3,8 @@ import { readFile, readdir, access, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { URLSearchParams } from 'node:url';
 import { parse } from 'parse5';
+import { checkPrivacyReviews } from './privacy-reviews.mjs';
+import privacyReview from '../src/data/privacy-review.json' with { type: 'json' };
 import { validateManifest } from './indexnow-lib.mjs';
 import { checkCoverage, sitemapEntries } from './search-checks.mjs';
 const origin = 'https://hailinklabs.com';
@@ -374,6 +376,8 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
       .filter(Boolean),
   });
 }
+checkPrivacyReviews(privacyReview, acquisition.products, pages.keys());
+
 const titles = new Set();
 for (const [path, p] of pages) {
   assert(p.title.length > 0 && p.title.length <= 70, `${path} title length`);

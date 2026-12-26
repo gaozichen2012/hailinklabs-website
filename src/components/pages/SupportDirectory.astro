@@ -52,6 +52,32 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
       </p>
     </div>
   </section>
+  <section class="section-row" aria-labelledby="parent-privacy">
+    <div class="section-label">
+      <h2 id="parent-privacy">
+        {c('Privacy questions for parents', '家长关心的隐私问题')}
+      </h2>
+    </div>
+    <div class="section-body parent-links">
+      <a href={localizedPath('/products/cluemend/privacy#recordings', locale)}>
+        {c(
+          'Where does ClueMend store voice clues?',
+          'ClueMend 的语音线索保存在哪里？',
+        )}
+      </a>
+      <a
+        href={localizedPath(
+          '/products/minutesprout/privacy#learning-data',
+          locale,
+        )}
+      >
+        {c(
+          'What learning data does MinuteSprout save?',
+          'MinuteSprout 会保存哪些学习数据？',
+        )}
+      </a>
+    </div>
+  </section>
   <section class="section-row">
     <div class="section-label">
       <h2 id="email-support" tabindex="-1">
@@ -71,3 +97,16 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
     </div>
   </section>
 </Layout>
+<style>
+  .parent-links {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+  .parent-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+</style>

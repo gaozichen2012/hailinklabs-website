@@ -1,0 +1,185 @@
+---
+import { localizedPath, type Locale } from '../data/i18n';
+import { resourceText, type Template } from '../data/resources';
+
+interface Props {
+  sheet: Template;
+  locale: Locale;
+}
+const { sheet, locale } = Astro.props;
+const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
+const link = (path: string) => localizedPath(path, locale);
+
+// Use the same rows as the full worksheet and the printable example.
+const puppies =
+  sheet.slug === 'puppy-weight-log'
+    ? Map.groupBy(sheet.sections[1].exampleRows, ([id]) => String(id))
+    : undefined;
+const ticket = sheet.slug === 'time-and-materials-ticket';
+const charges = ticket
+  ? sheet.sections.slice(1, 4).map((section) => ({
+      name: resourceText(section.title, locale),
+      amounts: section.exampleRows.map((row) => Number(row.at(-1))),
+    }))
+  : [];
+const total = (values: number[]) => values.reduce((sum, n) => sum + n, 0);
+---
+
+{puppies && (
+  <section class="reading" aria-labelledby="example-reading">
+    <h3 id="example-reading">
+      {locale === 'en' ? (
+        <>
+          Two mornings with litter <span>DEMO-L1</span>
+        </>
+      ) : (
+        <>
+          同一窝 <span>DEMO-L1</span>，连续两个早晨
+        </>
+      )}
+    </h3>
+    <p>
+      {c(
+        'Keep the same ID beside each puppy’s identifying mark. Read down one puppy’s list to compare weigh-ins.',
+        '先记下每只幼犬的识别标记和固定编号。按编号看同一只幼犬前后两次称重。',
+      )}
+    </p>
+    <div class="puppies">
+      {[...puppies].map(([id, rows]) => (
+        <div>
+          <strong>{id}</strong>
+          <ul>
+            {rows.map(([, when, weight, unit]) => (
+              <li>
+                <time datetime={String(when).replace(' ', 'T')}>{when}</time>
+                {' · '}
+                <b>
+                  {weight} {unit}
+                </b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p>
+      {c(
+        'If you stop after L1-A on the second morning, mark L1-B as pending. Add a new row with the actual time when you weigh L1-B. Leave the previous day’s row intact.',
+        '第二天称完 L1-A 后若被打断，先标记 L1-B 待称。回来称完 L1-B，再按实际时间另起一行，保留前一天的记录。',
+      )}
+    </p>
+    <a href={link('/guides/newborn-puppy-record-keeping#workflow')}>
+      {c('Hand the log to the next carer', '如何把记录交给下一位照护者')}
+    </a>
+  </section>
+)}
+{ticket && (
+  <section class="reading" aria-labelledby="example-reading">
+    <h3 id="example-reading">
+      {locale === 'en' ? (
+        <>
+          Check ticket <span>DEMO-T07</span> before sign-off
+        </>
+      ) : (
+        <>
+          签认前核对工单 <span>DEMO-T07</span>
+        </>
+      )}
+    </h3>
+    <p>
+      {c(
+        'At the west entrance, two people installed extra conduit supports. Check their hours separately, count brackets by piece, measure conduit in feet and log the lift by the hour.',
+        '西入口有两人加装导管支架。分别核对两人的工时，支架按件、导管按英尺、升降机按使用小时计。',
+      )}
+    </p>
+    <dl>
+      {charges.map(({ name, amounts }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>
+            {amounts.map((amount) => '$' + amount).join(' + ')}
+            {amounts.length > 1 && ' = $' + total(amounts)}
+          </dd>
+        </div>
+      ))}
+      <div>
+        <dt>{c('Total (USD)', '合计（美元）')}</dt>
+        <dd>
+          <strong>${total(charges.flatMap(({ amounts }) => amounts))}</strong>
+        </dd>
+      </div>
+    </dl>
+    <p>
+      {c(
+        'Match photos DEMO-P01 and DEMO-P02 to this ticket. Write down the signer’s name, role and date, and list any quantity still in dispute.',
+        '把 DEMO-P01 和 DEMO-P02 两张照片与工单对应起来。写下签认人的姓名、角色和日期，单列仍有异议的数量。',
+      )}
+    </p>
+    <a href={link('/guides/time-and-materials-ticket-template#worked-example')}>
+      {c(
+        'Check the hours, units and rates behind each amount',
+        '逐笔核对工时、单位和单价',
+      )}
+    </a>
+    <p>
+      {c(
+        'For comparison, TMProof generated a signed PDF for a separate fictional job.',
+        '还可对照 TMProof 为另一份虚构工单生成的签名 PDF。',
+      )}{' '}
+      <a href="/products/tmproof/demo-TM-000001.pdf" download>
+        {c(
+          'Download TM-000001 (English, 2 pages)',
+          '下载 TM-000001（英文，2 页）',
+        )}
+      </a>
+    </p>
+  </section>
+)}
+<style>
+  .reading {
+    margin-block: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  .reading h3 {
+    text-wrap: balance;
+  }
+  .reading h3 span {
+    white-space: nowrap;
+  }
+  .puppies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+  .puppies > div {
+    padding-inline-start: 0.8rem;
+    border-inline-start: 3px solid var(--green);
+  }
+  .puppies ul {
+    padding: 0;
+    margin: 0.25rem 0 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+  .reading dl,
+  .puppies {
+    font-variant-numeric: tabular-nums;
+    margin-block: 1rem;
+  }
+  .reading dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.4rem;
+  }
+  .reading dd {
+    margin: 0;
+  }
+  .reading a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+</style>

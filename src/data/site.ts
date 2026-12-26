@@ -1,4 +1,4 @@
-import { resourceRoutes } from './resources';
+import { resourceRoutes } from './resources.ts';
 export const site = {
   name: 'Hailink Labs',
   legalName: 'Shenzhen Hailink Technology Co., Ltd.',

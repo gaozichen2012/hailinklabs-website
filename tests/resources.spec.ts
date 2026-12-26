@@ -27,6 +27,11 @@ for (const prefix of ['', '/zh']) {
         sheet.slug === 'repeat-customer-invoice' ? 1 : 0,
       );
     }
+    const workbook = page.waitForEvent('download');
+    await cards.locator('a[href$=".xlsx"]').click();
+    const file = await workbook;
+    expect(await file.failure()).toBeNull();
+    expect(file.suggestedFilename()).toBe('repeat-customer-invoice.xlsx');
   });
 
   test(`${prefix || 'English'} printing keeps guide content and isolates the blank worksheet`, async ({
