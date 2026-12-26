@@ -1,0 +1,52 @@
+---
+import { copy, type Copy } from '../data/products';
+import type { Locale } from '../data/i18n';
+
+interface Props {
+  locale: Locale;
+  demo: {
+    name: string;
+    slug: string;
+    segments: { time: string; end: number; title: Copy }[];
+  };
+}
+const { demo, locale } = Astro.props;
+const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
+const calving = demo.slug === 'calvingpocket';
+const seconds = Math.round(demo.segments[demo.segments.length - 1].end);
+---
+
+<nav
+  class="watch-actions"
+  aria-label={c('Demo steps and next actions', '演示步骤与后续操作')}
+>
+  <p class="watch-note">
+    {seconds +
+      c(
+        's · Silent · English and Chinese captions',
+        ' 秒 · 无声 · 可选中英文字幕',
+      )}
+  </p>
+  <div class="chapter-list">
+    <p>{c('Jump to a written step', '跳转至文字步骤')}</p>
+    {demo.segments.map((segment, i) => (
+      <a href={'#step-' + (i + 1)}>
+        <span>{segment.time}</span>
+        <span>{copy(segment.title, locale)}</span>
+      </a>
+    ))}
+  </div>
+  <div class="watch-links">
+    <a href="#transcript">
+      {calving
+        ? c('Follow the four steps', '查看四步操作')
+        : c('Follow the five steps', '查看五步操作')}
+    </a>
+    {calving && (
+      <a href="#season-check">{c('Check the export', '核对导出记录')}</a>
+    )}
+    <a href={'#try-' + demo.slug}>
+      {c('Try ' + demo.name + ' on iPhone', '在 iPhone 上试用 ' + demo.name)}
+    </a>
+  </div>
+</nav>

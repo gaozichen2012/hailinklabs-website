@@ -41,9 +41,15 @@ const projectModule = asModule(
 const catalogSource = transpile(
   await readFile(join(root, 'src/data/catalog.ts'), 'utf8'),
 )
-  .replace(/from ['"]\.\/products['"]/g, `from '${productsModule}'`)
-  .replace(/from ['"]\.\/family-products['"]/g, `from '${familyModule}'`)
-  .replace(/from ['"]\.\/project-products['"]/g, `from '${projectModule}'`);
+  .replace(/from ['"]\.\/products(?:\.ts)?['"]/g, `from '${productsModule}'`)
+  .replace(
+    /from ['"]\.\/family-products(?:\.ts)?['"]/g,
+    `from '${familyModule}'`,
+  )
+  .replace(
+    /from ['"]\.\/project-products(?:\.ts)?['"]/g,
+    `from '${projectModule}'`,
+  );
 const { catalog, categories } = await import(asModule(catalogSource));
 
 const brandManifest = JSON.parse(
@@ -187,7 +193,7 @@ await mkdir(output, { recursive: true });
 const selectedSlugs = process.argv.slice(2);
 const resourceOnly = selectedSlugs.includes('--resources');
 for (const slug of selectedSlugs) {
-  if (slug === '--resources') continue;
+  if (slug === '--resources' || slug === '--watch') continue;
   assert(
     cards.some((card) => card.slug === slug),
     `Unknown card: ${slug}`,
@@ -236,6 +242,65 @@ if (!selectedSlugs.length || resourceOnly) {
       );
       await sharp(Buffer.from(svg)).png().toFile(destination);
       console.log(`${destination}: ${width}×${height}`);
+    }
+  }
+}
+
+// Watch cards are page-level link previews. Keep the full portrait poster
+// (not a cropped card) for the player, VideoObject, Open Graph video and sitemap.
+// Run node scripts/generate-social-images.mjs --watch for only these four cards.
+if (!selectedSlugs.length || selectedSlugs.includes('--watch')) {
+  for (const slug of ['gearproof', 'calvingpocket']) {
+    const file = join(root, 'src/data', slug + '-demo.ts');
+    const demo = (
+      await import(asModule(transpile(await readFile(file, 'utf8'))))
+    )[slug + 'Demo'];
+    assert.equal(demo.slug, slug);
+    const frame = await asset('public' + demo.poster, 'image/jpeg');
+    const duration = Math.round(demo.segments.at(-1).end);
+    const rows = demo.segments.slice(slug === 'gearproof' ? 0 : 1).slice(0, 3);
+    assert.equal(rows.length, 3);
+    for (const lang of [0, 1]) {
+      const label = lang ? '操作演示' : 'VIDEO DEMO';
+      const caption = lang
+        ? '中英文字幕 · 英文界面'
+        : 'English &amp; Chinese captions';
+      const titleSize = 78;
+      assert((await measure(demo.name, titleSize, true)) < 690);
+      const textRows = [];
+      for (const [i, row] of rows.entries()) {
+        const y = 362 + 61 * i;
+        assert((await measure(row.title[lang], 30)) < 568);
+        textRows.push(`<text x="64" y="${y}" font-size="23" font-weight="600" fill="#266349">${escape(row.time)}</text>
+              <text x="190" y="${y}" font-size="30">${escape(row.title[lang])}</text>`);
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+        <rect width="1200" height="630" fill="#f6f9f5"/>
+        <rect x="824" width="376" height="630" fill="#103e38"/>
+        <image x="860" y="26" width="304" height="578" href="${frame}" preserveAspectRatio="xMidYMid meet"/>
+        <image x="64" y="52" width="272" height="40" href="${logo}" preserveAspectRatio="xMinYMid meet"/>
+        <g font-family="Arial, PingFang SC, sans-serif" fill="#14241f">
+          <rect x="64" y="153" width="64" height="46" rx="14" fill="#286f51"/>
+          <path d="M90 165 107 176 90 187Z" fill="white"/>
+          <text x="147" y="184" font-size="24" font-weight="600" letter-spacing="1.2" fill="#225e43">${label} · 0:${duration}</text>
+          <text x="61" y="284" font-size="${titleSize}" font-weight="700" letter-spacing="-2">${escape(demo.name)}</text>
+          ${textRows.join('')}
+          <path d="M64 532H750" stroke="#c0d3c7" stroke-width="2"/>
+          <text x="64" y="583" font-size="22" fill="#34564b">${caption}</text>
+          <text x="750" y="583" text-anchor="end" font-size="22" fill="#34564b">hailinklabs.com</text>
+        </g>
+      </svg>`;
+      const destination = join(
+        output,
+        slug + '-demo' + (lang ? '-zh' : '') + '.png',
+      );
+      const info = await sharp(Buffer.from(svg))
+        .png({ compressionLevel: 9 })
+        .toFile(destination);
+      assert.equal(info.width, width);
+      assert.equal(info.height, height);
+      assert(info.size < 500_000);
+      console.log(slug, lang, info.width, info.height, info.size);
     }
   }
 }

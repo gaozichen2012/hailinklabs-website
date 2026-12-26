@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import '../styles/studio.css';
 import '../styles/resources.css';
+import guidePrintCSS from '../styles/guide-print.css?url&no-inline';
+import watchCSS from '../styles/watch.css?url&no-inline';
+import downloadableCSS from '../styles/downloadable.css?url&no-inline';
 import { canonicalPath, isAlias } from '../data/route-policy';
 import { resourceForPath } from '../data/resources';
 import { listings } from '../data/catalog';
@@ -28,12 +31,14 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  printGuide?: boolean;
 }
 const {
   locale = 'en',
   title: requestedTitle,
   description: requestedDescription,
   noindex: requestedNoindex = false,
+  printGuide = false,
 } = Astro.props;
 const path =
   Astro.url.pathname
@@ -120,6 +125,9 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {appSlug && !resource && <link rel="stylesheet" href={downloadableCSS} />}
+    {printGuide && <link rel="stylesheet" media="print" href={guidePrintCSS} />}
+    {watch && <link rel="stylesheet" href={watchCSS} />}
     {hasAlternate && !noindex && (
       <>
         <link

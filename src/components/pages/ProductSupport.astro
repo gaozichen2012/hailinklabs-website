@@ -9,6 +9,7 @@ interface Props {
   product: ProductData;
 }
 const { locale, product: p } = Astro.props;
+const topics = p.questions?.filter((q) => q.id?.startsWith('help-'));
 const c = (value: readonly [string, string]) => copy(value, locale);
 const href = (suffix: string) =>
   localizedPath(`/products/${p.slug}${suffix}`, locale);
@@ -68,6 +69,17 @@ const href = (suffix: string) =>
     )}
     <h2>{c(['Common questions', '常见问题'])}</h2>
     <p>{c(p.faq)}</p>
+    {!!topics?.length && (
+      <ul class="support-topics">
+        {topics.map(({ id, question }) => (
+          <li>
+            <a class="text-link" href={href('#' + id)}>
+              {c(question)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
     <h2>{c(['Data & backup', '数据与备份'])}</h2>
     <p>{c(p.storage)}</p>
     <p>{c(p.backup)}</p>

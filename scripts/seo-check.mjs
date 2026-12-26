@@ -143,6 +143,10 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
     assert.equal(webPage.mainEntity['@id'], recording['@id'], path);
     assert.equal(webPage.dateModified, sitemap.get(origin + path), path);
     assert.equal(video['video:publication_date'], webPage.datePublished, path);
+    assert.match(recording.duration, /^PT\d+(?:\.\d+)?S$/, path);
+    const seconds = Math.round(Number(recording.duration.slice(2, -1)));
+    assert(seconds >= 1 && seconds <= 28800, path);
+    assert.equal(String(video['video:duration']), String(seconds), path);
     assert.equal(video['video:title'], recording.name, path);
     assert.equal(video['video:description'], recording.description, path);
     assert.equal(video['video:content_loc'], recording.contentUrl, path);
@@ -254,6 +258,35 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
     assert.equal(!!software.downloadUrl, !!app, `${path} listing facts`);
     if (app) {
       assert.equal(software.downloadUrl, listings.get(app));
+      if (
+        [
+          'gearproof',
+          'calvingpocket',
+          'samejob',
+          'tmproof',
+          'litterround',
+          'hybridloop',
+        ].includes(app)
+      ) {
+        const intro = get(
+          'p',
+          (n) => attr(n, 'class') === 'product-positioning',
+        );
+        assert.equal(intro.length, 1, path);
+        const heading = path.startsWith('/zh/') ? '主要功能' : 'Main features';
+        const label = get('h2', (n) => text(n).trim() === heading);
+        assert.equal(label.length, 1, path);
+        const features = walk(label[0].parentNode.parentNode)
+          .filter((n) => n.tagName === 'li')
+          .map((item) => text(item).trim());
+        assert(features.length > 0 && features.every(Boolean), path);
+        assert.equal(new Set(features).size, features.length, path);
+        assert.deepEqual(software.featureList, features, path);
+        assert.equal(software.description, text(intro[0]).trim(), path);
+        assert.equal(software.alternateName.toLowerCase(), app, path);
+        assert(software.name.includes(software.alternateName), path);
+        assert(software.description.includes(software.alternateName), path);
+      }
       const record = verified.find((item) => item.slug === app).listing;
       assert.equal(software.softwareVersion, record.version, path);
       assert.equal(software.identifier, String(record.appId), path);
@@ -446,7 +479,7 @@ assert(
 assert.equal(date, '2026-12-26', 'Review discovery content date');
 assert.equal(
   createHash('sha256').update(discovery).digest('hex'),
-  'fe6a1484bb3e2e2d6f35209b5e7841128c5cfb22c0b6aec9119063c056065d1f',
+  'f5d6eef230d6b93126f6487e684f29c60f536dc93e52a153749009ceec2e954d',
   'Review llms.txt changes and the semantic update date together',
 );
 for (const [slug, url] of listings) {

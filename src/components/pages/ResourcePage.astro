@@ -10,7 +10,7 @@ import CalvingDemo from '../CalvingDemo.astro';
 import GearProofChoices from '../GearProofChoices.astro';
 import { guides, templates, hubs, resourceText } from '../../data/resources';
 import { catalog, highlights } from '../../data/catalog';
-import { products, copy } from '../../data/products';
+import { products, copy, type ProductData } from '../../data/products';
 import { localizedPath, type Locale } from '../../data/i18n';
 import { lastModified } from '../../data/freshness';
 interface Props {
@@ -24,6 +24,8 @@ const path =
     .replace(/^\/zh/, '')
     .replace(/\/$/, '') || '/';
 const guide = guides.find((g) => path === `/guides/${g.slug}`);
+// Keep the existing heat-press guide presentation intact.
+const printGuide = Boolean(guide && guide.app !== 'pressrecipe');
 const importText =
   guide && 'importText' in guide ? guide.importText : undefined;
 const sheet = templates.find((t) => path === `/templates/${t.slug}`);
@@ -45,11 +47,35 @@ const relatedTemplates = sheet
     )
   : [];
 const product = resource && catalog.find((p) => p.slug === resource.app);
-const workflowProduct =
+const workflowProduct: ProductData | undefined =
   resource && products.find((p) => p.slug === resource.app);
 const template = guide
   ? templates.find((t) => t.slug === guide.template)
   : sheet;
+// Keep downloads independent. In the optional iPhone section, pick the
+// question a reader would encounter while following this guide or worksheet.
+const topics: Record<string, string> = {
+  'calving-record-sheet': 'help-untagged',
+  'calf-birth-record-sheet': 'help-birth-weight',
+  'offline-calving-records': 'help-offline-births',
+  'repeat-customer-invoice': 'help-repeat-invoice',
+  'estimate-to-invoice-workflow': 'help-free-documents',
+  'time-and-materials-ticket': 'help-unsigned-ticket',
+  'how-to-document-extra-work': 'help-offline-ticket',
+  'equipment-checkout-log': 'help-team-sync',
+  'equipment-checkout-log-template': 'help-partial-returns',
+  'camera-equipment-checkout-sheet': 'help-partial-returns',
+  'camera-kit-return-checklist': 'help-partial-returns',
+  'puppy-weight-log': 'help-resume-round',
+  'puppy-weight-log-template': 'help-weight-units',
+  'repeat-workout-log': 'help-repeat-workout',
+  'for-time-emom-amrap-timer': 'help-timers',
+  'compare-repeat-workouts': 'test-conditions',
+};
+const topicId =
+  resource && (topics[resource.slug] || (template && topics[template.slug]));
+const workflowQuestion =
+  topicId && workflowProduct?.questions?.find(({ id }) => id === topicId);
 const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
 const d = (value: readonly string[]) => resourceText(value, locale);
 const summary = (value: readonly string[]) =>
@@ -57,6 +83,18 @@ const summary = (value: readonly string[]) =>
 const link = (target: string) => localizedPath(target, locale);
 // Explain one decision in each example that a reader could easily miss.
 const exampleTips: Record<string, string> = {
+  'equipment-checkout-log': c(
+    'DEMO-H01 has a return date but still needs follow-up. One of the two batteries is missing. The cable came back with a damaged connector. Keep both issues open. DEMO-H02 has no return date yet.',
+    'DEMO-H01 已填归还日期，仍有两件事要跟进。两块电池只还了一块，线缆已归还，接头却损坏了。把这两件事分开记。DEMO-H02 还没有实际归还日期。',
+  ),
+  'camera-kit-return-checklist': c(
+    'Three batteries went out and two came back, so one is still due. The charger came back with a bent connector. Count it as returned and record the damage separately.',
+    '借出三块电池，还了两块，仍有一块未还。充电器已经归还，但接头弯了。数量记作已还，损坏另记。',
+  ),
+  'repeat-workout-log': c(
+    'Compare DEMO 1 (9:48) with DEMO 2 (9:12). The work and rest stayed the same, so the second session was 36 seconds faster. Keep DEMO 3 (8:55) separate because the row was shorter.',
+    '对比 DEMO 1（9:48）与 DEMO 2（9:12）。训练量和休息时间相同，第二次快了 36 秒。DEMO 3（8:55）缩短了划船距离，应该单独比较。',
+  ),
   'calving-record-sheet': c(
     'Two calves are shown. The two D01 rows show the same birth before and after tagging. Update D01 with CALF-42 and leave the unknown birth time as unknown. D02 is the second calf.',
     '表里有两头犊牛。两行 D01 分别表示同一次出生在打标前后的状态。把 CALF-42 补到 D01，出生时间未知就保留未知。D02 才是第二头。',
@@ -189,6 +227,7 @@ const templateList = hub
 ---
 
 <Layout
+  {printGuide}
   locale={locale}
   title={`${title}${sheet ? (sheet.app === 'samejob' ? c(' — Free Excel, PDF & CSV', ' — 免费公式 Excel、PDF 与 CSV') : c(' — Free PDF & CSV', ' — 免费 PDF 与 CSV')) : ''} | Hailink Labs`}
   description={description}
@@ -216,7 +255,10 @@ const templateList = hub
         </>
       )}
     </nav>
-    <header class="resource-intro">
+    <header
+      class="resource-intro"
+      data-guide={printGuide ? link(path) : undefined}
+    >
       {!sheet && (
         <p class="eyebrow">
           {c('Practical records. Clear answers.', '实用记录，清楚解答。')}
@@ -274,6 +316,9 @@ const templateList = hub
         </a>
         <div class="resource-links">
           <a href="#record-checklist">{c('Record checklist', '记录清单')}</a>
+          {'workedExample' in guide && guide.workedExample && (
+            <a href="#worked-example">{c('Worked example', '本页实例')}</a>
+          )}
           <a href="#workflow">{c('Steps', '操作步骤')}</a>
           <a href="#common-mistakes">{c('Common mistakes', '常见错误')}</a>
         </div>
@@ -338,7 +383,7 @@ const templateList = hub
           <h2>{c('Example', '示例')}</h2>
           <p class="example-note">{d(guide.example)}</p>
           {'workedExample' in guide && guide.workedExample && (
-            <div id="worked-example">
+            <div id="worked-example" tabindex="-1">
               <h3>{d(guide.workedExample.title)}</h3>
               <p>{d(guide.workedExample.scrollHint)}</p>
               <div
@@ -493,7 +538,7 @@ const templateList = hub
             </div>
           ))}
         </section>
-        <section>
+        <section class={printGuide ? 'guide-sources' : undefined}>
           <h2>{c('Sources & scope', '来源与范围')}</h2>
           <p>
             {c(
@@ -944,6 +989,18 @@ const templateList = hub
             </a>
           </p>
         )}
+        {workflowQuestion && (
+          <p class="workflow-answer">
+            <a
+              class="text-link"
+              href={link(
+                '/products/' + product.slug + '#' + workflowQuestion.id,
+              )}
+            >
+              {copy(workflowQuestion.question, locale)}
+            </a>
+          </p>
+        )}
         <AppStoreLink
           locale={locale}
           slug={product.slug}
@@ -953,7 +1010,9 @@ const templateList = hub
       </aside>
     )}
     {guide && (
-      <section class="resource-body">
+      <section
+        class:list={['resource-body', { 'guide-navigation': printGuide }]}
+      >
         <h2>{c('Related Guides', '相关指南')}</h2>
         <ul>
           {guides

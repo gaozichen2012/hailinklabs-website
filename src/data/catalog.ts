@@ -321,8 +321,8 @@ export const highlights: Record<
       '7 天完整试用 · $19.99 终身买断 · 无订阅',
     ],
     data: [
-      'No herd setup. Save without a calf tag, then complete the same record later. Activate access before heading offline.',
-      '无需牛群配置，没有耳标也能保存，再补齐同一条记录。离线出发前先激活访问权限。',
+      'No herd setup. Records stay on your iPhone. Check that your trial or purchase is active before going offline.',
+      '无需先建立牛群，记录保存在你的 iPhone 上。离线前，请联网确认试用或购买权限有效。',
     ],
     seo: [
       'CalvingPocket — Offline Calving and Calf Record App',

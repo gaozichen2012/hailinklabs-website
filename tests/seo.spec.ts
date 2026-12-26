@@ -142,6 +142,22 @@ test('social previews cover every route and resolve to real 1200 × 630 PNGs', a
     const worksheet =
       templates.find((t) => route === '/templates/' + t.slug)?.slug ??
       guides.find((g) => route === '/guides/' + g.slug)?.template;
+    const watch = route.match(/^\/products\/(gearproof|calvingpocket)\/demo$/);
+    if (watch) {
+      expect(image, path).toBe(
+        site.url +
+          '/social/' +
+          watch[1] +
+          '-demo' +
+          (path.startsWith('/zh/') ? '-zh' : '') +
+          '.png',
+      );
+      const alt = html.match(/property="og:image:alt" content="([^"]+)"/)?.[1];
+      expect(alt, path).toContain(
+        path.startsWith('/zh/') ? '章节时间' : 'chapter times',
+      );
+      expect(html).toContain('name="twitter:image:alt" content="' + alt + '"');
+    }
     if (worksheet) {
       const suffix = path.startsWith('/zh/') ? '-zh' : '';
       expect(image, path).toBe(
@@ -150,7 +166,7 @@ test('social previews cover every route and resolve to real 1200 × 630 PNGs', a
     }
     images.add(new URL(image!).pathname);
   }
-  expect(images.size).toBe(catalog.length + 1 + templates.length * 2);
+  expect(images.size).toBe(catalog.length + 1 + templates.length * 2 + 4);
   for (const image of images) {
     const response = await request.get(image);
     expect(response.ok(), image).toBe(true);

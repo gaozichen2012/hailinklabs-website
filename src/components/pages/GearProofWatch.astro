@@ -1,4 +1,5 @@
 ---
+import WatchSteps from '../WatchSteps.astro';
 import Layout from '../../layouts/Layout.astro';
 import GearProofDemo from '../GearProofDemo.astro';
 import AppStoreLink from '../AppStoreLink.astro';
@@ -18,7 +19,7 @@ const link = (path: string) => localizedPath(path, locale);
   title={`${copy(demo.title, locale)} | Hailink Labs`}
   description={copy(demo.description, locale)}
 >
-  <article class="watch-page">
+  <article id="watch-start" class="watch-page" tabindex="-1">
     <GearProofDemo locale={locale} watchPage>
       <div>
         <a class="breadcrumb" href={link('/products/gearproof')}>
@@ -26,22 +27,38 @@ const link = (path: string) => localizedPath(path, locale);
         </a>
         <h1>{copy(demo.title, locale)}</h1>
       </div>
+      <WatchSteps slot="watch-actions" locale={locale} demo={demo} />
     </GearProofDemo>
-    <section id="transcript">
+    <section id="transcript" tabindex="-1">
       <h2>
         {c('Video transcript and visual walkthrough', '视频字幕与画面步骤说明')}
       </h2>
       <p>
         {c(
-          'This is a silent recording. Each heading below reproduces or describes a video chapter; the text explains the visible action. The example is fictional, not a customer testimonial.',
-          '视频无旁白。下方标题对应视频章节，文字说明可见操作。示例为虚构数据，不是客户证言。',
+          'This is a silent recording. Each heading below reproduces or describes a video chapter; the text explains the visible action. The records in the demo are fictional.',
+          '视频无旁白。下方标题对应视频章节，文字说明可见操作。演示使用虚构数据。',
+        )}
+      </p>
+      <p class="clip-note">
+        {c(
+          'Each timestamp opens the silent MP4 separately. Use the player above for captions.',
+          '点击时间会单独打开无声 MP4，如需字幕请用上方播放器。',
         )}
       </p>
       <ol class="transcript">
-        {demo.segments.map((segment) => (
-          <li>
+        {demo.segments.map((segment, i) => (
+          <li id={'step-' + (i + 1)} tabindex="-1">
             <h3>
-              <a href={`${demo.video}#t=${segment.start},${segment.end}`}>
+              <a
+                aria-label={
+                  c('Play clip at ', '播放片段 ') +
+                  segment.time +
+                  ' · ' +
+                  copy(segment.title, locale) +
+                  ' (MP4)'
+                }
+                href={`${demo.video}#t=${segment.start},${segment.end}`}
+              >
                 {segment.time}
               </a>{' '}
               · {copy(segment.title, locale)}
@@ -51,7 +68,10 @@ const link = (path: string) => localizedPath(path, locale);
         ))}
       </ol>
     </section>
-    <section>
+    <a class="replay" href="#watch-start">
+      {c('Back to the video with captions', '回到带字幕的视频')}
+    </a>
+    <section id="try-gearproof" tabindex="-1">
       <h2>
         {c(
           'Use this workflow on one checkout iPhone',

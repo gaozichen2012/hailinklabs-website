@@ -37,23 +37,25 @@ export const products = [
         ],
       },
       {
+        id: 'help-repeat-invoice',
         question: [
           'Can I reuse a previous invoice without changing the original?',
           '可以复用历史发票而不改动原件吗？',
         ],
         answer: [
-          'Use Invoice Again to start a new invoice from a previous job. Check the customer, service, date, quantities and rates before finalizing the new document. Keep the earlier invoice as the record of the earlier work.',
-          '使用 Invoice Again 从历史工作创建新发票。确认前核对客户、服务、日期、数量与单价；旧发票继续作为上次工作的记录。',
+          'Yes. When a customer books another visit, open the previous invoice in SameJob and choose Invoice Again. Check the customer, date, services, quantities and rates before you finalize the new invoice. The original stays intact. Visits can be weeks or months apart.',
+          '可以。客户再次预约时，在 SameJob 打开上次的发票，选择 Invoice Again。核对客户、日期、服务、数量和单价，再确认新发票。原发票保持不变，两次上门可以相隔几周或几个月。',
         ],
       },
       {
+        id: 'help-free-documents',
         question: [
-          'What counts toward the five free invoices and estimates?',
-          '每月五张免费额度如何计算？',
+          'How many invoices and estimates can I make on SameJob Free?',
+          'SameJob 免费版每月能开几张发票和估价单？',
         ],
         answer: [
-          'Free includes five finalized invoices and estimates combined per calendar month. Drafts do not count. An estimate and a later finalized invoice are two documents in that combined allowance; it is not five of each type.',
-          'Free 每自然月可免费确认合计五张发票与估价单，草稿不计入。估价单与之后确认的发票是两张文档，不是每种各五张。',
+          'SameJob Free includes five finalized invoices and estimates combined per calendar month. Drafts do not count. For example, if you have finalized three invoices, then finalize an estimate and its invoice in the same month, you have used all five.',
+          'SameJob 免费版每个自然月可确认的发票和估价单合计五张，草稿不占额度。例如，这个月已确认三张发票，再确认一张估价单和由它生成的一张发票，五张额度就用完了。',
         ],
       },
       {
@@ -106,8 +108,8 @@ export const products = [
     subtitle: ['Repeat Invoices in Seconds', '快速重复开票'],
     value: ['Less work on the next invoice.', '让下一张发票更省事。'],
     description: [
-      'Reuse familiar jobs to create invoices for your small service business. Built for solo operators with repeat customers.',
-      '为小型服务业务复用历史工作内容、创建新发票，适合经常服务老客户的独立经营者。',
+      'Use SameJob for repeat customers who book as needed. Start with the last invoice, check the new charges and export a PDF.',
+      '用 SameJob 在 iPhone 上给回头客开票。沿用上次的客户和服务信息，核对本次费用，另存一份新 PDF。',
     ],
     problem: [
       'The same customer, service and price should not mean typing the same invoice again.',
@@ -182,16 +184,18 @@ export const products = [
         ],
       },
       {
+        id: 'help-unsigned-ticket',
         question: [
           'Can I finish a ticket when nobody can sign?',
           '无人签字时可以完成工单吗？',
         ],
         answer: [
-          'Yes. A ticket can be completed unsigned, with that status made explicit. If someone signs, record their name and acknowledgment on the same ticket. A signature does not guarantee payment or replace the project’s change-order process.',
-          '可以。工单可明确以未签字状态完成。有人签认时，将姓名与签认保存在同一工单；签字不保证付款，也不能替代项目的变更单流程。',
+          'Yes. TMProof lets you finish a time-and-materials ticket as unsigned. If someone can sign, record their name and signature on that ticket. A signature documents on-site acknowledgment. It does not guarantee payment or replace the project’s change-order process.',
+          '可以。在 TMProof 中可将工时与材料工单标为未签字并完成。有人签认时，把姓名和签名记在这张工单上。签名用于现场确认，不保证付款，也不能替代项目的变更单流程。',
         ],
       },
       {
+        id: 'help-offline-ticket',
         question: [
           'Can I prepare tickets and PDFs without a signal?',
           '没有网络信号时能制作工单和 PDF 吗？',
@@ -244,8 +248,8 @@ export const products = [
       '在争议发生前，记录额外工作。',
     ],
     description: [
-      'Record extra work, labor, materials, equipment, photos and on-site acknowledgment for small contractors and subcontractors.',
-      '为小型承包商和分包商记录额外工作、人工、材料、设备、照片及现场签认。',
+      'TMProof puts labor, materials, equipment and photos on one T&M ticket. Share a signed or unsigned PDF before leaving the jobsite.',
+      '用 TMProof 把人工、材料、设备和照片记在同一张工单上。离开现场前，可分享已签认或注明未签字的 PDF。',
     ],
     problem: [
       'Extra work is harder to explain after everyone has left the site. Keep the work and its evidence together while the details are fresh.',
@@ -320,6 +324,7 @@ export const products = [
     slug: 'litterround',
     questions: [
       {
+        id: 'help-resume-round',
         question: [
           'How do I keep track of every puppy during a round?',
           '每轮如何确认整窝幼犬的记录进度？',
@@ -330,13 +335,14 @@ export const products = [
         ],
       },
       {
+        id: 'help-weight-units',
         question: [
           'Which weight units and puppy details can I record?',
           '支持哪些体重单位和幼犬资料？',
         ],
         answer: [
-          'Record weights in ounces, pounds plus ounces, or grams. Keep each puppy’s identifier, optional photos, weight history, feeding and other care records together. Preserve the unit and observation time when comparing entries.',
-          '体重可用盎司、磅加盎司或克记录。每只幼犬的标识、可选照片、体重历史、喂养和其他护理记录放在一起；比较时保留单位与观察时间。',
+          'LitterRound records puppy weights in ounces, pounds plus ounces, or grams. For a handoff, match each puppy’s ID with the time, value and unit of its last weigh-in. Each puppy’s history can also include photos, feeding and other care records.',
+          'LitterRound 支持盎司、磅加盎司或克。交接时，逐只核对幼犬编号、上次称重的时间、数值和单位。每只幼犬的历史还可包含照片、喂养和其他护理记录。',
         ],
       },
       {
@@ -345,8 +351,8 @@ export const products = [
           'LitterRound 会诊断低体重或推荐喂养量吗？',
         ],
         answer: [
-          'No. It records breeder-maintained weights and care observations. Charts and notes are records, not a diagnosis, medication plan or feeding recommendation. Share the relevant history with your veterinarian when you need health interpretation.',
-          '不会。它记录繁育者维护的体重和护理观察。图表与备注属于记录，不是诊断、用药方案或喂养量建议；需要健康解释时，将相关历史提供给兽医。',
+          'No. LitterRound: Puppy Tracker helps you record each puppy’s weight and care from birth to handoff. It does not diagnose illness or suggest medication or feeding amounts. Share a puppy’s history with your veterinarian for advice.',
+          '不会。LitterRound: Puppy Tracker 用于记录每只幼犬从出生到交接的体重和护理情况，不诊断疾病，也不提供用药或喂养量建议。如需建议，可把这只幼犬的记录交给兽医。',
         ],
       },
       {
@@ -395,8 +401,8 @@ export const products = [
       '用简单的日常记录照看整窝幼犬。',
     ],
     description: [
-      'For breeders and foster carers. Pause a weight round, see which puppies are left and follow each puppy’s weight and care history from birth to handoff.',
-      '适合繁育者和寄养家庭。称重中途可以暂停，回来后查看还有哪几只没称。从出生到交接，逐只查看体重变化和护理历史。',
+      'LitterRound helps breeders and foster families log puppy weights and care on iPhone. Pause a round and see which puppies still need weighing.',
+      '繁育者和寄养家庭可以用 LitterRound 在 iPhone 上记录幼犬体重和护理。称重中途暂停，回来就能看到还有哪几只没称。',
     ],
     problem: [
       'During the first 8–12 weeks, a break between puppies can make it hard to remember where you stopped. Check the round for missing entries and open an individual puppy’s history to compare its own weights.',
@@ -471,13 +477,25 @@ export const products = [
     slug: 'calvingpocket',
     questions: [
       {
+        id: 'help-untagged',
         question: [
           'Can I save a calf birth before adding its ear tag?',
           '还没有耳标时，可以保存犊牛出生记录吗？',
         ],
         answer: [
-          'Yes. Enter the dam ID and sex; the birth time defaults to now. Leave Calf ID empty to save an Untagged record. Later, edit that same record to add the permanent tag without creating a duplicate calf.',
-          '可以。填写母牛标识与性别，出生时间默认为当前时间。犊牛标识留空时，会保存为 Untagged 临时记录。之后编辑同一条记录补齐永久耳标，无需重复创建犊牛。',
+          'Yes. In CalvingPocket, enter the dam’s ID and the calf’s sex. The birth time defaults to now. Leave Calf ID blank and save. When you apply the tag, find the Untagged record using the dam and birth time, then add the tag there to avoid a duplicate.',
+          '可以。在 CalvingPocket 填写母牛编号和犊牛性别，出生时间默认为当前时间。将 Calf ID 留空并保存。打好耳标后，按母牛编号和出生时间核对原来的 Untagged 记录，在那里补上耳标，避免重复登记。',
+        ],
+      },
+      {
+        id: 'help-birth-weight',
+        question: [
+          'What if I did not weigh a newborn calf?',
+          '新生犊牛没称重，应该怎么填？',
+        ],
+        answer: [
+          'Birth weight is optional in CalvingPocket. Leave it blank if you did not weigh the calf. A zero would look like a measurement. If you wrote down the birth weight elsewhere, check the calf, value and unit before adding it to this record.',
+          'CalvingPocket 的出生体重可以留空。没称过就留空，填零会让人误以为量过。如果出生时已在别处记下体重，先核对犊牛、数值和单位，再补到这条记录。',
         ],
       },
       {
@@ -491,6 +509,7 @@ export const products = [
         ],
       },
       {
+        id: 'help-offline-births',
         question: ['Can I record calves offline?', '可以离线记录犊牛吗？'],
         answer: [
           'Yes, with active access. Before leaving mobile coverage, connect to the internet and activate the seven-day trial through the App Store, or restore your existing purchase in Settings. Check your access before heading out. Birth records are stored on your iPhone.',
@@ -547,8 +566,8 @@ export const products = [
     subtitle: ['Fast Offline Calving Book', '快速离线产犊记录本'],
     value: ['Record now. Complete later.', '当场记录，稍后补全。'],
     description: [
-      'A pocket calving book for small family-operated cow-calf ranches. Capture essential birth details while you are still in the field.',
-      '为家庭经营的小型母牛—犊牛牧场打造的口袋产犊本，在现场立即记录关键出生信息。',
+      'No ear tag yet? Save the birth in CalvingPocket with the dam’s ID and the calf’s sex. Add the tag to the same record later.',
+      '犊牛还没打耳标？在 CalvingPocket 填好母牛编号和犊牛性别，就能保存出生记录。之后把耳标补到原来那一条就行。',
     ],
     problem: [
       'A newborn calf should not have to wait for herd setup or an ear tag before it has a record. Capture the birth first and complete the details later.',
@@ -563,7 +582,7 @@ export const products = [
         ],
       ],
       [
-        ['Enter Dam ID and sex.', '填写母牛标识与性别。'],
+        ['Enter Dam ID and the calf’s sex.', '填写母牛编号和犊牛性别。'],
         [
           'The birth time defaults to now. Save without a permanent Calf ID.',
           '出生时间默认为当前时间，无需永久犊牛标识即可保存。',
@@ -642,6 +661,7 @@ export const products = [
         ],
       },
       {
+        id: 'help-partial-returns',
         question: [
           'Can GearProof track a partially returned camera kit?',
           '可以记录只归还一部分的相机套装吗？',
@@ -662,6 +682,7 @@ export const products = [
         ],
       },
       {
+        id: 'help-team-sync',
         question: [
           'Does GearProof automatically sync across team phones?',
           'GearProof 会自动同步团队的多台手机吗？',
@@ -691,8 +712,8 @@ export const products = [
       '记录共享器材借出，逐件核对归还。',
     ],
     description: [
-      'Track camera kits from checkout to return. Record missing accessories and damage on one iPhone, for small video and media teams.',
-      '用一台 iPhone 记录相机套装从借出到归还的全过程，核对缺失附件与损坏情况，适合小型视频与媒体团队。',
+      'With GearProof, one coordinator can check out camera kits on one iPhone. Track partial returns, missing batteries and damaged gear.',
+      '一名负责人用一台 iPhone 就能在 GearProof 登记相机套装的借还。分次归还时，记下还缺几块电池、哪件器材有损坏。',
     ],
     problem: [
       'The camera is back. Is every battery back too? Compare the returned kit with the original handoff, keep missing items outstanding and record damage separately.',
@@ -777,8 +798,8 @@ export const products = [
       '从比赛分段开始单练，或给整套训练计时，再对比复测表现。',
     ],
     description: [
-      'Import a race photo, practice one split or time a full workout on iPhone. Compare results with the same setup.',
-      '从比赛成绩照片选一段练习，或用 iPhone 给整套训练计时。复测时对比相同条件下的成绩。',
+      'Import a race photo or paste a workout into HybridLoop on iPhone. Practice a split or repeat a saved workout and compare times.',
+      '在 iPhone 上把比赛成绩照片导入 HybridLoop，挑一个分段单练。也可以粘贴训练计划，多次练习同一套动作，对比用时。',
     ],
     problem: [
       'A finish time tells you how the whole race went. Pick a run or station from your splits to work on one part at a time.',
@@ -873,16 +894,18 @@ export const products = [
         ],
       },
       {
+        id: 'help-repeat-workout',
         question: [
-          'Can I import my own workout?',
-          '可以导入自己的训练计划吗？',
+          'Can I paste a workout into HybridLoop and run it again?',
+          '可以把训练计划粘贴到 HybridLoop，以后再练吗？',
         ],
         answer: [
-          'Yes. On Train, choose Import → Paste workout or Workout photo. Check the draft on your iPhone, including any unclear lines, movement order, units, rounds and timing. Choose Save Only or Save & Start. For race results, use Race photo instead.',
-          '可以。在 Train 打开 Import，选 Paste workout 或 Workout photo。在 iPhone 核对草稿里的歧义行、动作顺序、单位、轮数和计时规则，再选 Save Only 或 Save & Start。成绩图片请用 Race photo。',
+          'Yes. On Train, choose Import → Paste workout or Workout photo. Check unclear lines, movement order, units, rounds and timing on your iPhone. Choose Save Only or Save & Start. Open the saved workout to repeat it. Use Race photo for race results.',
+          '可以。在 Train 打开 Import，选 Paste workout 或 Workout photo。在 iPhone 核对歧义行、动作顺序、单位、轮数和计时规则，再选 Save Only 或 Save & Start。下次打开已保存的计划就能再练。导入比赛成绩请用 Race photo。',
         ],
       },
       {
+        id: 'help-timers',
         question: [
           'Which workout timers are included?',
           '有哪些训练计时模式？',

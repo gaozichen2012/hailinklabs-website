@@ -1,6 +1,6 @@
 import { catalog, categories, highlights, listings } from './catalog';
 import type { Locale } from './i18n';
-import { copy } from './products';
+import { copy, products } from './products';
 import { guides, templates, hubs, resourceText } from './resources';
 import { site } from './site';
 import { gearproofDemo } from './gearproof-demo';
@@ -70,6 +70,25 @@ export const searchDescription = (path: string, fallback: string) =>
   searchDescriptions[path] || fallback;
 
 export function socialImage(englishPath: string, locale: Locale) {
+  const demo = watchVideo(englishPath);
+  if (demo) {
+    return {
+      url: absolute(
+        '/social/' +
+          demo.slug +
+          '-demo' +
+          (locale === 'en' ? '' : '-zh') +
+          '.png',
+      ),
+      width: 1200,
+      height: 630,
+      alt:
+        copy(demo.title, locale) +
+        (locale === 'en'
+          ? '. Preview with chapter times and an English-language app screen.'
+          : '。含章节时间与英文 App 画面。'),
+    };
+  }
   const guide = guides.find((item) => englishPath === `/guides/${item.slug}`);
   const sheet = templates.find(
     (item) =>
@@ -328,12 +347,32 @@ export function structuredData(
         : category?.id === 'fitness'
           ? 'SportsApplication'
           : 'BusinessApplication';
+  // Mirror only the localized feature bullets that a visitor can read
+  // on these six product pages. Leave other listings and experiments intact.
+  const detail =
+    listings[product.slug] &&
+    products.find(
+      (item) =>
+        item.slug === product.slug &&
+        [
+          'samejob',
+          'tmproof',
+          'litterround',
+          'calvingpocket',
+          'gearproof',
+          'hybridloop',
+        ].includes(item.slug),
+    );
   const application = {
     '@type': 'SoftwareApplication',
     '@id': linkedApplications.includes(product.slug)
       ? `${site.url}/products/${product.slug}#software`
       : `${canonical}#software`,
     name: product.storeName,
+    ...(detail && {
+      alternateName: detail.name,
+      featureList: detail.features.map((feature) => copy(feature, locale)),
+    }),
     description: copy(product.description, locale),
     url: canonical,
     applicationCategory,

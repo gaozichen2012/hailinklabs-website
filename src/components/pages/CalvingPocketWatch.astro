@@ -1,4 +1,5 @@
 ---
+import WatchSteps from '../WatchSteps.astro';
 import Layout from '../../layouts/Layout.astro';
 import CalvingDemo from '../CalvingDemo.astro';
 import AppStoreLink from '../AppStoreLink.astro';
@@ -18,7 +19,7 @@ const link = (path: string) => localizedPath(path, locale);
   title={`${copy(demo.title, locale)} | Hailink Labs`}
   description={copy(demo.description, locale)}
 >
-  <article class="watch-page">
+  <article id="watch-start" class="watch-page" tabindex="-1">
     <CalvingDemo locale={locale} watchPage>
       <div>
         <a class="breadcrumb" href={link('/products/calvingpocket')}>
@@ -26,32 +27,38 @@ const link = (path: string) => localizedPath(path, locale);
         </a>
         <h1>{copy(demo.title, locale)}</h1>
       </div>
+      <WatchSteps slot="watch-actions" locale={locale} demo={demo} />
     </CalvingDemo>
-    <nav
-      class="watch-links"
-      aria-label={c('After the demo', '演示后可选的操作')}
-    >
-      <a href="#transcript">{c('Follow the four steps', '查看四步操作')}</a>
-      <a href="#season-check">{c('Check the export', '核对导出记录')}</a>
-      <a href="#try-calvingpocket">
-        {c('Try CalvingPocket on iPhone', '在 iPhone 上试用 CalvingPocket')}
-      </a>
-    </nav>
-    <section id="transcript">
+    <section id="transcript" tabindex="-1">
       <h2>
         {c('Video transcript and visual walkthrough', '视频字幕与画面步骤说明')}
       </h2>
       <p>
         {c(
-          'In this fictional example, a heifer is born on October 30 at 4:50 pm. The tag will come later. Select a time to replay that part of the silent video.',
-          '虚构示例中，一头母犊在 10 月 30 日下午 4 点 50 分出生，耳标稍后才有。选择下方时间可重放对应的无声片段。',
+          'In this fictional example, a heifer is born on October 30 at 4:50 pm. The tag will come later.',
+          '虚构示例中，一头母犊在 10 月 30 日下午 4 点 50 分出生，耳标稍后才有。',
+        )}
+      </p>
+      <p class="clip-note">
+        {c(
+          'Each timestamp opens the silent MP4 separately. Use the player above for captions.',
+          '点击时间会单独打开无声 MP4，如需字幕请用上方播放器。',
         )}
       </p>
       <ol class="transcript">
-        {demo.segments.map((segment) => (
-          <li>
+        {demo.segments.map((segment, i) => (
+          <li id={'step-' + (i + 1)} tabindex="-1">
             <h3>
-              <a href={`${demo.video}#t=${segment.start},${segment.end}`}>
+              <a
+                aria-label={
+                  c('Play clip at ', '播放片段 ') +
+                  segment.time +
+                  ' · ' +
+                  copy(segment.title, locale) +
+                  ' (MP4)'
+                }
+                href={`${demo.video}#t=${segment.start},${segment.end}`}
+              >
                 {segment.time}
               </a>{' '}
               · {copy(segment.title, locale)}
@@ -61,6 +68,9 @@ const link = (path: string) => localizedPath(path, locale);
         ))}
       </ol>
     </section>
+    <a class="replay" href="#watch-start">
+      {c('Back to the video with captions', '回到带字幕的视频')}
+    </a>
     <section id="season-check" tabindex="-1">
       <h2>
         {c(
@@ -147,17 +157,6 @@ const link = (path: string) => localizedPath(path, locale);
   }
   section {
     margin-block: 2.5rem;
-  }
-  .watch-links {
-    display: flex;
-    gap: 0.25rem 1.25rem;
-    flex-wrap: wrap;
-  }
-  .watch-links a,
-  .transcript a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
   }
   dt {
     font-weight: 700;

@@ -65,6 +65,7 @@ const c = (en: string, zh: string) => (locale === 'en' ? en : zh);
         {c('Download the demonstration', '下载演示视频')}
       </a>
     </video>
+    <slot name="watch-actions" />
   </div>
   {watchPage && (
     <p>

@@ -469,6 +469,12 @@
       "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-09-repeat.png",
       "sourceSha256": "6095f3634ea28c01570b869d02d9cded3112489ad08c3a412bf8ac2d6eae9c20",
       "sha256": "c3b5547e92ca8f112ec3a83adb31d8f83a183221320441dd891457840264edb9"
+    },
+    {
+      "file": "public/products/calvingpocket/demo-poster.jpg",
+      "source": "public/products/calvingpocket/record-now-tag-later.mp4 at 00:10.000 (original frame, JPEG)",
+      "sourceSha256": "0a9b882662b412a58d167862e9feed9197ba0fbf7bcf1ce6b6bca29ab7c19b05",
+      "sha256": "5d7139d87aea4ff4520c9f3d91010b4d1e112be80e166c87e81fed2fb4e4f6ef"
     }
   ]
 }

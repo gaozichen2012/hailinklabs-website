@@ -9,8 +9,8 @@
       "小型摄制团队的相机器材借出清单"
     ],
     "description": [
-      "Record a camera kit, borrower, due date and outgoing condition with a free checkout sheet. Keep batteries and accessories on the same handoff.",
-      "使用免费清单记录相机套装、借用人、归还日期及借出状况，把电池与附件保留在同一次交接中。"
+      "Use a free camera checkout sheet to match a kit list to what actually leaves. Log lens swaps, battery counts and existing marks before a shoot.",
+      "用免费相机器材借出清单，对照套装配置核实现场实际交接的物品。出发前记下替换的镜头、借出的电池数量和机身已有的划痕。"
     ],
     "answer": [
       "A camera equipment checkout sheet records one handoff: the borrower, expected return, identifiable camera and lens, and the accessories that leave with them. Count batteries, chargers and cables before the kit leaves. Keep the outgoing condition beside the item list so the coordinator can compare the actual return with the original handoff, including anything that is still outstanding.",
@@ -31,8 +31,8 @@
       ["Outgoing condition and optional acknowledgment", "借出状况与可选签认"]
     ],
     "example": [
-      "Fictional example: Alex takes CAM-01, LENS-01 and TRI-01, with three batteries and one charger. Record the existing scratch on the camera body before checkout. If only two batteries return, keep the third outstanding instead of marking the entire kit returned.",
-      "虚构示例：Alex 借走 CAM-01、LENS-01、TRI-01，另带三块电池和一个充电器。借出前记录机身已有划痕。若只归还两块电池，第三块仍记未归还，不能将整套标为全部归还。"
+      "Alex is taking the interview kit. The usual lens is being cleaned, one battery is still on charge and the camera body already has a scratch. Here is what the coordinator writes down with Alex before they leave.",
+      "Alex 来领采访套装。常用镜头正在清洁，一块电池还在充电，机身上原本就有一道划痕。出发前，器材负责人和 Alex 一起核对了以下内容。"
     ],
     "steps": [
       [
@@ -82,10 +82,65 @@
           "When one coordinator uses one main iPhone to record handoffs and check returns. It provides local records, not shared reservations or automatic team sync.",
           "适合由一位负责人用一台主要 iPhone 记录交接并核对归还；提供本地记录，不提供共享预约或自动团队同步。"
         ]
+      },
+      {
+        "question": [
+          "Can I reuse a saved camera kit after a lens swap?",
+          "临时换了镜头，还能沿用之前的套装清单吗？"
+        ],
+        "answer": [
+          "Use the saved list as a starting point. Record the substitute lens ID on this handoff and check it against the label before the bag leaves. Review any permanent change to the standard kit separately.",
+          "可以把原清单当作起点。这次交接要记下替换镜头的编号，出门前再与镜头标签核对。如果以后要长期更换套装配置，另行确认。"
+        ]
       }
     ],
     "publishedAt": "2026-10-30",
-    "updatedAt": "2026-10-30"
+    "updatedAt": "2026-12-26",
+    "workedExample": {
+      "title": [
+        "When the bag differs from the packing list",
+        "包里的东西和配置单不一致时"
+      ],
+      "columns": [
+        ["Item", "物品"],
+        ["Usual kit", "常规配置"],
+        ["What Alex took", "实际借出"]
+      ],
+      "rows": [
+        [
+          ["Camera body", "机身"],
+          ["CAM-01", "CAM-01"],
+          ["CAM-01, scratch by the strap mount", "CAM-01，肩带扣旁已有划痕"]
+        ],
+        [
+          ["Lens", "镜头"],
+          ["LENS-01", "LENS-01"],
+          ["LENS-03 in its place", "换成 LENS-03"]
+        ],
+        [
+          ["Power", "电源"],
+          ["4 batteries, 1 charger", "4 块电池、1 个充电器"],
+          ["3 batteries, 1 charger", "3 块电池、1 个充电器"]
+        ],
+        [
+          ["Tripod", "三脚架"],
+          ["TRI-01", "TRI-01"],
+          ["TRI-01 with quick-release plate", "TRI-01，含快装板"]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "Example C-17 · Alex · due back at 17:00 on October 9",
+        "示例 C-17 · Alex · 10 月 9 日 17:00 前归还"
+      ],
+      "note": [
+        "When the bag comes back, look for LENS-03 and three batteries. Keep the note about the scratch for comparison. The fourth battery stayed in the room. It should never appear on Alex’s missing list.",
+        "归还时要找的是 LENS-03 和三块电池。保留机身划痕的原始说明以便对照。第四块电池一直留在器材间，不应记在 Alex 的待还清单上。"
+      ]
+    }
   },
   {
     "slug": "camera-kit-return-checklist",
@@ -97,8 +152,8 @@
       "相机套装归还核对：电池、损坏与缺件"
     ],
     "description": [
-      "Check a returned camera kit against its original handoff. Count accessories, record changed condition and keep missing items open with a free checklist.",
-      "对照原始交接核对归还的相机套装，清点附件、记录状况变化，并用免费清单保留未归还项。"
+      "Reconcile a camera kit across two returns. Count the last missing battery once, keep a damaged charger on file and download a free return checklist.",
+      "用免费相机套装归还清单，核对分两次送回的电池。最后一块电池只记一次，充电器的损坏记录仍要保留。"
     ],
     "answer": [
       "Check a returned camera kit against the original checkout, not memory. Count the camera, lens, tripod, batteries and charger separately. Record what physically returned and compare its condition with the outgoing notes. Keep missing items outstanding, and record damage separately from quantity: a returned charger can still have an unresolved damage issue.",
@@ -122,8 +177,8 @@
       ["Unresolved issue and next action", "未解决问题与后续处理"]
     ],
     "example": [
-      "Fictional example: three batteries went out and two came back. One battery stays outstanding. The charger came back with a bent connector: count it as returned, record the condition change and keep the damage issue open. These are two separate exceptions in one handoff.",
-      "虚构示例：借出三块电池，只归还两块，一块保持未归还。充电器归还时接口弯曲：数量记已归还，记录状况变化并保留损坏问题。同一交接中有两项独立异常。"
+      "The filled checklist shows the first return. Three batteries went out and two came back. The charger came back with a bent connector. Suppose the borrower brings the last battery back the following morning. Here is how to update the count.",
+      "填写示例展示了第一次归还。借出三块电池，收到两块。充电器已还，接头弯了。假设借用人第二天早上送回最后一块电池，下面演示如何更新数量。"
     ],
     "steps": [
       [
@@ -174,10 +229,57 @@
           "No. It records counts and condition observations. Rental payments, deposits and agreements are separate.",
           "不是。它记录数量和状况观察；租赁付款、押金及协议另行处理。"
         ]
+      },
+      {
+        "question": [
+          "Do I enter one or three when the last battery comes back?",
+          "最后一块送回时，到底填一块还是三块？"
+        ],
+        "answer": [
+          "If you keep a dated entry for each return, add one for the second visit. If you maintain a single returned total, update two to three and preserve the dates in your notes. Adding three to the earlier two would double-count the first visit.",
+          "按日期逐次登记时，第二次收到一块就写一块。表中只有累计归还数量时，把两块改成三块，在备注中保留两次日期。把三块再加到原来的两块上会重复计数。"
+        ]
       }
     ],
     "publishedAt": "2026-10-30",
-    "updatedAt": "2026-10-30"
+    "updatedAt": "2026-12-26",
+    "workedExample": {
+      "title": ["Two returns against one checkout", "同一次借出，分两次归还"],
+      "columns": [
+        ["Handoff stage", "交接阶段"],
+        ["Received this time", "本次收到"],
+        ["Still due", "仍待归还"]
+      ],
+      "rows": [
+        [
+          ["Checkout", "借出"],
+          ["None yet", "尚未归还"],
+          ["3 batteries", "3 块"]
+        ],
+        [
+          ["First return", "第一次归还"],
+          ["2 batteries", "2 块"],
+          ["3 − 2 = 1", "3 − 2 = 1 块"]
+        ],
+        [
+          ["Next morning", "第二天早上"],
+          ["1 battery", "1 块"],
+          ["3 − (2 + 1) = 0", "3 − (2 + 1) = 0 块"]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "Battery count · illustrative follow-up to the filled checklist",
+        "电池数量 · 根据清单示例续写的跟进记录"
+      ],
+      "note": [
+        "The third battery settles the count. Keep the charger marked as returned and leave the bent connector on the damage list until someone checks it. A return note cannot tell you who caused the damage.",
+        "最后一块电池归还后，数量对齐了。充电器记作已还，接头弯曲仍留在损坏清单里，等人复查。单凭归还记录不能判断损坏责任。"
+      ]
+    }
   },
   {
     "slug": "time-and-materials-ticket-template",
@@ -566,8 +668,8 @@
       "按资产编号核对借出与归还数量，分别保留缺件与损坏记录。结合填写示例使用免费 PDF 与 CSV 借出记录表。"
     ],
     "answer": [
-      "For a partial return, match the original checkout by asset ID and record only the quantity actually received. Keep missing items marked as outstanding and leave the checkout open. Count a damaged item as returned if you received it, then record its condition separately. For example, if one of two batteries comes back, one battery stays outstanding even if the camera body is back.",
-      "器材只归还一部分时，按资产编号找到原借出记录，只登记实际收到的数量。缺件继续标为待归还，借出记录暂不结清。已收到但有损坏的物品计入归还数量，另记损坏状况。例如，借出两块电池、只收到一块，即使机身已归还，也还有一块电池待归还。"
+      "An equipment checkout log connects each loan to an asset ID, a borrower and a due date. Start a new entry each time the equipment leaves. On return, record only the quantity actually received. Keep missing items outstanding. If a cable comes back damaged, count it as returned and record its condition separately. Keep the original checkout for comparison.",
+      "器材借出登记表把每次借用与资产编号、借用人和到期日对应起来。每次借出都新建一条，归还时只登记实际收到的数量，缺件保留待还。线缆有损坏但已收到，计入归还数量，另记损坏状况。保留原借出记录供核对。"
     ],
     "definition": [
       "A checkout log is a transaction history for equipment, not merely a list of what a team owns.",
@@ -629,10 +731,20 @@
           "Yes, with consistent IDs and a clear process for checkout and return updates.",
           "可以，需要一致编号和明确的借出、归还更新流程。"
         ]
+      },
+      {
+        "question": [
+          "Why is DEMO-H01 still open if it has a return date?",
+          "DEMO-H01 已经填了归还日期，为什么还没结清？"
+        ],
+        "answer": [
+          "The date shows when the coordinator received part of the loan. CAM-01 is back, one battery is still due and the cable needs a condition review. Use the handoff sheet to check the quantities and the ledger to find open follow-ups. DEMO-H02 is a separate loan.",
+          "日期表示负责人收到部分器材的时间。CAM-01 已还，仍缺一块电池，线缆的损坏也有待复查。用交接单核实数量，用连续登记表找出待办事项。DEMO-H02 是另一笔借用。"
+        ]
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-24",
+    "updatedAt": "2026-12-26",
     "workedExample": {
       "title": [
         "Reconcile the filled checkout worksheet",
@@ -706,8 +818,8 @@
       ["Outgoing and incoming sign-off", "借出与归还签认"]
     ],
     "example": [
-      "Illustrative entry: saw SAW-03, two blades and a case handed to Morgan for Job B. The sign-off describes those items. A later return entry records that one blade was not returned, rather than silently closing the row.",
-      "示例：锯 SAW-03、两片锯片和工具箱交给 Morgan 用于项目 B。签认说明这些物品；归还时发现一片锯片未归还，应记录，而不是直接关闭该行。"
+      "On Friday morning Morgan signs out SAW-03 with two spare blades and a case for Job B. At 14:00 the tool changes hands. The new borrower receives the saw, case and one blade. Both people can check a short transfer note before leaving.",
+      "周五上午，Morgan 为 B 项目领走 SAW-03、两片备用锯片和一个箱子。14:00 工具转交他人，新借用人收到锯、箱子和一片锯片。两人可以在离开前核对一条简短的转交记录。"
     ],
     "steps": [
       [
@@ -750,7 +862,53 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-30"
+    "updatedAt": "2026-12-26",
+    "workedExample": {
+      "title": [
+        "Record the transfer without losing the first sign-out",
+        "转交工具时保留第一次领用记录"
+      ],
+      "columns": [
+        ["Record", "记录"],
+        ["Items confirmed", "已核对物品"],
+        ["Follow-up", "下一步"]
+      ],
+      "rows": [
+        [
+          ["S-31 · Morgan", "S-31 · Morgan"],
+          [
+            "SAW-03, case, 2 spare blades out",
+            "借出 SAW-03、箱子和 2 片备用锯片"
+          ],
+          ["Keep the original sign-out", "保留原领用记录"]
+        ],
+        [
+          ["14:00 check", "14:00 清点"],
+          ["Saw, case and 1 blade present", "现场有锯、箱子和 1 片锯片"],
+          ["Leave the other blade open on S-31", "另一片锯片在 S-31 上保留待查"]
+        ],
+        [
+          ["S-32 · Casey", "S-32 · Casey"],
+          ["Saw, case and 1 blade received", "收到锯、箱子和 1 片锯片"],
+          [
+            "Link to S-31 and confirm the new due time",
+            "关联 S-31，确认新的归还时间"
+          ]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "Two linked entries for SAW-03 · fictional shift change",
+        "SAW-03 的两条关联记录 · 虚构交班示例"
+      ],
+      "note": [
+        "Casey signs for the items received at 14:00. Keep the missing blade on the earlier record while the coordinator checks where it went. This example uses a paper log and assumes that your team permits transfers.",
+        "Casey 只签收 14:00 实际拿到的物品。待查锯片留在上一条，由负责人跟进。此例使用纸质登记表，前提是团队允许转交。"
+      ]
+    }
   },
   {
     "slug": "how-to-track-borrowed-tools",
@@ -762,8 +920,8 @@
       "如何追踪员工借用的工具"
     ],
     "description": [
-      "Track borrowed tools with stable asset IDs, dated handovers, named borrowers and return checks. Keep missing or damaged items traceable.",
-      "追踪员工借用工具时，使用固定资产编号、实名借用人，并为每次借用建立未关闭记录。写明预计归还日期，仅在实际检查归还后关闭。定期查看未归还清单，通过团队已有流程联系借用人。附件缺失或损坏等异常应保持可见，不要把每次归还都视为完整。"
+      "Review open tool loans with a free log. Follow three examples covering a future due date, an agreed extension and an overdue drill with no recorded return.",
+      "用免费登记表复查工具借用记录。对照三条实例，区分尚未到期、已确认延期和逾期未见归还记录的工具。"
     ],
     "answer": [
       "Track borrowed tools with stable asset IDs, named borrowers and an open checkout record for each loan. Record the due date and close the record only when the tool is checked back in. Review outstanding loans at a predictable interval and contact the borrower using your team’s existing process. Keep exceptions visible, including missing accessories or damage, instead of treating every return as complete.",
@@ -784,8 +942,8 @@
       ["Exception and follow-up note", "异常与跟进说明"]
     ],
     "example": [
-      "Illustrative review: three open loans are listed. One is still within its expected return date, one has a changed due date with a note, and one is overdue. Follow up the overdue loan without changing its original checkout date.",
-      "核对示例：三条未关闭借用，一条未到期、一条有备注的延期、一条逾期。跟进逾期项时保留原借出日期。"
+      "The custodian checks the open log on October 9 at 16:00. All three tools are out. Only one needs a late-return follow-up today.",
+      "10 月 9 日 16:00，保管员核对未结清的记录。三件工具都在外，今天只有一件需要跟进逾期。"
     ],
     "steps": [
       [
@@ -831,7 +989,59 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-30"
+    "updatedAt": "2026-12-26",
+    "workedExample": {
+      "title": [
+        "Which borrower needs a follow-up today?",
+        "今天该跟进哪一条借用？"
+      ],
+      "columns": [
+        ["Asset and holder", "工具与借用人"],
+        ["Due time and changes", "归还时间与变动"],
+        ["Next check", "下一步"]
+      ],
+      "rows": [
+        [
+          ["Saw S-08 · Jo", "锯 S-08 · Jo"],
+          ["October 9 at 17:00", "10 月 9 日 17:00"],
+          ["One hour left. Check again at 17:00.", "还有一小时，17:00 再查。"]
+        ],
+        [
+          ["Level L-03 · Sam", "水平尺 L-03 · Sam"],
+          [
+            "October 8, extended to October 10 at 12:00",
+            "原定 10 月 8 日，已确认延期至 10 月 10 日 12:00"
+          ],
+          [
+            "Keep the dated extension and the original due date.",
+            "保留注明日期的延期记录和原到期日。"
+          ]
+        ],
+        [
+          ["Drill D-11 · Lee", "电钻 D-11 · Lee"],
+          [
+            "October 9 at 14:00, no recorded return",
+            "10 月 9 日 14:00，未见归还记录"
+          ],
+          [
+            "Check the return desk, then follow up with Lee if still open.",
+            "先查归还点，仍未结清再向 Lee 确认。"
+          ]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "Open loans at 16:00 on October 9 · fictional entries, local time",
+        "10 月 9 日 16:00 未结借用 · 虚构记录，采用当地时间"
+      ],
+      "note": [
+        "An overdue entry may reflect a late return or a missing check-in. Record what you verified. If the drill is on the shelf but the actual return time is unknown, note when you found it and keep the return time unknown.",
+        "逾期可能是晚还，也可能是漏登记。只记核实过的情况。如果电钻已在架上却不知道何时送回，就注明发现时间，实际归还时间仍留作未知。"
+      ]
+    }
   },
   {
     "slug": "puppy-weight-log-template",
@@ -1228,7 +1438,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-14",
+    "updatedAt": "2026-12-26",
     "workedExample": {
       "title": [
         "One birth, two stages of the same record",
@@ -1368,10 +1578,20 @@
           "On paper, assign a stable temporary reference. CalvingPocket supplies an Untagged number when Calf ID is blank. Add the tag to the existing record later so one birth remains one record.",
           "纸面记录可使用固定临时编号；CalvingPocket 在 Calf ID 留空时提供 Untagged 编号。之后在原记录补齐耳标，保持一次出生对应一条记录。"
         ]
+      },
+      {
+        "question": [
+          "What should I write for a newborn calf’s weight if I never weighed it?",
+          "新生犊牛没称过重，出生体重怎么填？"
+        ],
+        "answer": [
+          "On the sheet, write “Not recorded” for that calf. A zero would look like a measurement. In the filled example D01 still has no weight when the tag is added. The 34 kg entry belongs to D02. In CalvingPocket, leave the optional birth weight blank when it is unknown.",
+          "在表格对应的犊牛一行写“未记录”。填零容易让人误以为称过。已填示例中，D01 补了耳标，体重仍未记录。34 千克是 D02 的体重。使用 CalvingPocket 时，未知的出生体重可以留空。"
+        ]
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-14"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "offline-calving-records",
@@ -1453,7 +1673,7 @@
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-30"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "heat-press-settings-log",
@@ -1776,8 +1996,8 @@
       "重复服务客户发票模板"
     ],
     "description": [
-      "Use a free repeat-customer invoice template to record the current service, quantities, rates and totals. Recheck each visit before issuing an invoice.",
-      "回头客发票模板保留客户与服务结构，但每次日期、编号、数量和单价仍需重新核对。复制结构，不沿用旧发票的假设。下方免费工作表可列出明细与备注，核对金额并为每张发票设置不同编号。它提供实用记录格式，不提供税务或法律建议。"
+      "Download a free service invoice in Excel, PDF or CSV. Follow a $141.75 repeat visit and check the hours, supplies and new invoice number before sending.",
+      "免费下载可供回头客复用的服务发票模板，支持 Excel、PDF 和 CSV。对照 141.75 美元示例，逐行核对工时、耗材和本次发票编号。"
     ],
     "answer": [
       "An invoice template for repeat customers saves the customer and service layout while leaving every new date, invoice number, quantity and rate open for review. Copy the structure, not an old invoice’s assumptions. Use the free worksheet below to list line items and notes, verify amounts and give each issued invoice a distinct identifier. It provides a practical record format, not tax or legal advice.",
@@ -1798,8 +2018,8 @@
       ["New date and invoice number", "新日期与发票编号"]
     ],
     "example": [
-      "Illustrative entry: a return visit has two service units at 50 USD per unit, for a line amount of 100 USD. Recheck that the rate still applies and use a new invoice number. The numbers are an arithmetic example, not recommended prices.",
-      "示例：再次服务数量 2、每单位 50 美元，行金额 100 美元。重新确认单价仍适用，使用新发票编号。这是算术示例，不是建议价格。"
+      "The filled worksheet uses DEMO-104 for work on October 7, invoiced on October 8. The service date and the invoice date differ by one day. The example below uses USD throughout. Start your own invoice with the blank file.",
+      "已填工作表的示例发票编号是 DEMO-104。10 月 7 日提供服务，10 月 8 日开票，两个日期相隔一天。示例全程使用美元。为自己的客户开票时，从空白文件开始。"
     ],
     "steps": [
       [
@@ -1827,10 +2047,13 @@
     ],
     "faq": [
       {
-        "question": ["Does the CSV calculate totals?", "CSV 自动计算总额吗？"],
+        "question": [
+          "Which download calculates the invoice total?",
+          "哪个文件能计算发票合计？"
+        ],
         "answer": [
-          "No. It contains columns for entry; verify arithmetic in your spreadsheet or invoice app.",
-          "不计算。它提供录入列，计算请在电子表格或开票 App 中核对。"
+          "The Excel workbook calculates line amounts and the total. Type the work into the blank workbook and keep a separate copy for each visit. CSV provides columns without formulas. The PDF is for printing.",
+          "Excel 工作簿能计算每行金额和合计。在空白工作簿填写本次服务，每次回访单独保存。CSV 提供列名，不带公式。PDF 适合打印。"
         ]
       },
       {
@@ -1842,17 +2065,17 @@
       },
       {
         "question": [
-          "What counts toward the five free invoices and estimates?",
-          "每月五张免费额度如何计算？"
+          "Does using the worksheet count toward SameJob’s five free documents?",
+          "使用这张工作表会占用 SameJob 的五张免费额度吗？"
         ],
         "answer": [
-          "Free includes five finalized invoices and estimates combined per calendar month. Drafts do not count. An estimate and a later finalized invoice are two documents in that combined allowance; it is not five of each type.",
-          "Free 每自然月可免费确认合计五张发票与估价单，草稿不计入。估价单与之后确认的发票是两张文档，不是每种各五张。"
+          "No. The download is independent of SameJob. In the iPhone app, the Free plan counts finalized invoices and estimates together, up to five per calendar month. Drafts do not count.",
+          "不会。下载文件独立于 SameJob。在 iPhone App 中，免费版每个自然月可确认的发票和估价单合计五张，草稿不占额度。"
         ]
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31",
+    "updatedAt": "2026-12-26",
     "comparison": {
       "title": [
         "Choose a record format for your workflow",
@@ -1884,6 +2107,54 @@
           ]
         ]
       ]
+    },
+    "workedExample": {
+      "title": [
+        "Where the $141.75 total comes from",
+        "141.75 美元是怎样算出来的"
+      ],
+      "columns": [
+        ["Line and row", "项目与行号"],
+        ["Quantity × price", "数量 × 单价"],
+        ["Amount in column E", "E 列金额"]
+      ],
+      "rows": [
+        [
+          ["Repeat visit · 13", "回访服务 · 第 13 行"],
+          ["2 hours × $45", "2 小时 × 45 美元"],
+          ["$90.00", "90.00 美元"]
+        ],
+        [
+          ["Additional cleanup · 14", "额外清理 · 第 14 行"],
+          ["1.5 hours × $30", "1.5 小时 × 30 美元"],
+          ["$45.00", "45.00 美元"]
+        ],
+        [
+          ["Supplies · 15", "耗材 · 第 15 行"],
+          ["3 items × $2.25", "3 件 × 2.25 美元"],
+          ["$6.75", "6.75 美元"]
+        ],
+        [
+          ["Total · 26", "合计 · 第 26 行"],
+          [
+            "$141.75 subtotal and a $0 adjustment",
+            "小计 141.75 美元，调整额 0 美元"
+          ],
+          ["$141.75", "141.75 美元"]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "DEMO-104 · compare the filled PDF with the Invoice tab in the example workbook",
+        "DEMO-104 · 对照已填 PDF 和示例工作簿的 Invoice 工作表"
+      ],
+      "note": [
+        "Check the three amounts in E13 through E15 before reading E26. If the workbook says “Check qty/rate”, review the quantity in column B and the price in column D. These fictional amounts demonstrate the arithmetic only.",
+        "查看 E26 前，先核对 E13 至 E15 的三笔金额。如果出现“Check qty/rate”，先看 B 列的数量和 D 列的单价。金额为虚构示例，仅用于说明算式。"
+      ]
     }
   },
   {
@@ -1893,8 +2164,8 @@
     "template": "repeat-customer-invoice",
     "title": ["How to Create Repeat Invoices Faster", "如何更快创建重复发票"],
     "description": [
-      "Reuse customer and service details while reviewing each new job, date, quantity and rate. Keep drafts separate from confirmed invoices.",
-      "复用已核对的客户与服务草稿，可以减少重复开票输入，但每次服务会变化的详情仍需检查。确认前更新日期、编号、工作描述、数量、单价和收件人。保留前一张发票，新发票单独保存。复用减少输入，不能省略对实际工作的最终核对。"
+      "Reuse an invoice for a repeat customer without scheduling payments. Compare two visits, check a $32 change and keep the previous paid invoice intact.",
+      "回头客不定期预约时如何复用发票？对照两次上门服务，核算 32 美元差额，保留上次已付款的原件，逐次核对再开票。"
     ],
     "answer": [
       "Create repeat invoices faster by reusing a checked customer and service draft, then reviewing only the details that can change on each visit. Update the date, invoice number, work description, quantity, rate and recipient before confirmation. Keep the previous invoice intact and save the new one as a distinct record. Reuse reduces typing; it should never skip the final review of the actual work.",
@@ -1915,8 +2186,8 @@
       ["Review and confirmation state", "核对与确认状态"]
     ],
     "example": [
-      "Fictional example: Avery cleans the same customer’s studio on two visits. The customer and hourly service remain the same, but the second visit takes an extra half hour and includes agreed supplies. Keep invoice DEMO-104 intact and prepare DEMO-105 as a new draft. The comparison below is a worksheet example, not an actual invoice or an App export.",
-      "虚构示例：Avery 两次为同一客户清洁工作室。客户和按小时计费的服务相同，第二次多用了半小时，并包含已约定的耗材。保留 DEMO-104 原发票，另建 DEMO-105 草稿。下表是工作表示例，不是真实发票或 App 导出。"
+      "Avery cleans a studio whenever the customer calls. The next visit takes an extra half hour and includes agreed supplies. Avery keeps STUDIO-104 as issued and starts a new draft, STUDIO-105. This fictional studio job is separate from the DEMO-104 download.",
+      "Avery 接到老客户的预约才上门清洁工作室。这次多用了半小时，还有约定好的耗材。Avery 保留已开出的 STUDIO-104，另建 STUDIO-105 草稿。这个虚构的工作室案例和下载文件中的 DEMO-104 是两笔不同的业务。"
     ],
     "steps": [
       [
@@ -1999,10 +2270,20 @@
           "Still create a distinct invoice with the current service date, invoice date and number. Recheck the recipient and payment record. Repeated work is a new event even when the line amounts do not change.",
           "仍需使用本次服务日期、开票日期和独立编号创建新发票，并重新核对收件人与付款记录。即使明细金额相同，重复服务也属于新事件。"
         ]
+      },
+      {
+        "question": [
+          "Can I reuse the last invoice if the customer skips a month?",
+          "客户隔了一个月才回来，可以沿用上次发票吗？"
+        ],
+        "answer": [
+          "Yes. Start from the last visit to that customer, check the service location and enter the date the new work actually happened. Check rates and supplies again. A gap between visits does not by itself add a missed visit to the new invoice.",
+          "可以。找到这位客户上次的服务记录，核对地点，填写本次实际服务日期。重新检查单价和耗材。两次服务之间有空档，不能据此在新发票上多算一次服务。"
+        ]
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-11-07",
+    "updatedAt": "2026-12-26",
     "workedExample": {
       "title": [
         "From the previous invoice to this visit",
@@ -2010,8 +2291,8 @@
       ],
       "columns": [
         ["Field", "字段"],
-        ["Previous: DEMO-104", "上次：DEMO-104"],
-        ["New draft: DEMO-105", "新草稿：DEMO-105"]
+        ["Previous: STUDIO-104", "上次：STUDIO-104"],
+        ["New draft: STUDIO-105", "新草稿：STUDIO-105"]
       ],
       "rows": [
         [
@@ -2029,8 +2310,8 @@
         ],
         [
           ["Invoice date / number", "发票日期／编号"],
-          ["2026-10-06 / DEMO-104", "2026-10-06／DEMO-104"],
-          ["2026-11-04 / DEMO-105", "2026-11-04／DEMO-105"]
+          ["2026-10-06 / STUDIO-104", "2026-10-06／STUDIO-104"],
+          ["2026-11-04 / STUDIO-105", "2026-11-04／STUDIO-105"]
         ],
         [
           ["Service line", "服务明细"],
@@ -2063,8 +2344,8 @@
         ]
       ],
       "note": [
-        "The USD 32 difference is USD 20 for the extra half hour plus USD 12 for supplies. These are fictional amounts, not suggested rates. The example shows line arithmetic only; it does not determine taxes, discounts or required invoice wording. Check the current agreement and any applicable amounts separately. A paid status on DEMO-104 does not show that DEMO-105 has been paid.",
-        "32 美元差额由额外半小时的 20 美元和耗材的 12 美元组成。金额均为虚构，不是建议收费；示例仅展示明细计算，不判断税费、折扣或必需的发票措辞。另行核对当前约定及适用金额。DEMO-104 已付款，不代表 DEMO-105 已付款。"
+        "The USD 32 difference is USD 20 for the extra half hour plus USD 12 for supplies. These are fictional amounts, not suggested rates. The example shows line arithmetic only; it does not determine taxes, discounts or required invoice wording. Check the current agreement and any applicable amounts separately. A paid status on STUDIO-104 does not show that STUDIO-105 has been paid.",
+        "32 美元差额由额外半小时的 20 美元和耗材的 12 美元组成。金额均为虚构，不是建议收费；示例仅展示明细计算，不判断税费、折扣或必需的发票措辞。另行核对当前约定及适用金额。STUDIO-104 已付款，不代表 STUDIO-105 已付款。"
       ],
       "caption": ["Fictional figures in USD", "虚构金额（美元）"],
       "scrollHint": [
@@ -2083,8 +2364,8 @@
       "个人服务经营者的估价单转发票流程"
     ],
     "description": [
-      "Move from an identifiable estimate to a distinct invoice. Review supplied work, scope, quantities and rates, and preserve the original estimate.",
-      "估价单转发票流程从拟议工作开始，以已实际提供服务的核对记录结束。保留可识别的估价单，检查范围、数量与单价变化，创建含独立日期和编号的发票。原估价单保留，差异用备注说明。流程用于整理文件，不判断合同效力或税务处理。"
+      "Compare an estimate with the actual job. See which line changes when a task is deferred and how to keep both document numbers on file.",
+      "对照估价单和实际完工内容。查看一项服务延期后应核对哪一行，以及怎样分别保留估价单和发票编号。"
     ],
     "answer": [
       "An estimate-to-invoice workflow starts with proposed work and ends with a reviewed record of what was actually supplied. Keep the estimate identifiable, check changes to scope, quantity and rate, then create a distinct invoice with its own date and number. Preserve the original estimate and explain differences in notes. The workflow organizes documents; it does not decide contract enforceability or tax treatment.",
@@ -2105,8 +2386,8 @@
       ["Distinct invoice date and number", "独立发票日期与编号"]
     ],
     "example": [
-      "Illustrative entry: an estimate described two tasks, but only one was completed. Create the invoice for the reviewed actual work and explain the scope difference, while retaining the estimate instead of rewriting it as if both tasks happened.",
-      "示例：估价单列两项工作，实际只完成一项。按核对后的实际工作开票，注明范围差异，并保留原估价单，不改写成两项都已完成。"
+      "Avery proposed two tasks under EST-17. The customer postponed the second. The first took three hours instead of four. In this example, both parties confirmed the recorded time and agreed to use the hourly rate shown below.",
+      "Avery 在 EST-17 上列了两项服务。客户推迟了第二项，第一项实际用了三小时，原先预计四小时。这个例子里，双方已核对实际工时，并同意按下表的小时单价计费。"
     ],
     "steps": [
       ["Keep the original estimate and its reference.", "保留原估价单与引用。"],
@@ -2159,10 +2440,57 @@
           "No. You review and finalize each new invoice yourself. SameJob does not process or hold customer payments. Add your own payment instructions and mark payment status manually; a Paid status is your record, not independent payment confirmation.",
           "不会。每张新发票由你核对并确认。SameJob 不处理或持有客户付款。你可填写自己的付款说明并手动标记状态；Paid 是你的记录，不是独立付款确认。"
         ]
+      },
+      {
+        "question": [
+          "If I finalize both documents in SameJob, how many do I use?",
+          "在 SameJob 中确认估价单和转换后的发票，要占几张额度？"
+        ],
+        "answer": [
+          "If you finalize an estimate and then its invoice in the same calendar month, they use two of the five documents on SameJob Free. A draft alone does not count.",
+          "同一个自然月内确认一张估价单，再确认由它生成的发票，会占用 SameJob 免费版五张额度中的两张。只存为草稿时不计入。"
+        ]
       }
     ],
     "publishedAt": "2026-10-04",
-    "updatedAt": "2026-10-31"
+    "updatedAt": "2026-12-26",
+    "workedExample": {
+      "title": ["From EST-17 to INV-29", "从估价单 EST-17 到发票 INV-29"],
+      "columns": [
+        ["Work", "服务"],
+        ["Estimate EST-17", "估价单 EST-17"],
+        ["Invoice INV-29", "发票 INV-29"]
+      ],
+      "rows": [
+        [
+          ["Studio cleanup", "工作室清洁"],
+          ["4 hours × $40 = $160", "4 小时 × 40 美元 = 160 美元"],
+          ["3 hours × $40 = $120", "3 小时 × 40 美元 = 120 美元"]
+        ],
+        [
+          ["Storage room", "储物间"],
+          ["1 hour × $40 = $40", "1 小时 × 40 美元 = 40 美元"],
+          ["Deferred, omitted from this invoice", "延期，本次未列入发票"]
+        ],
+        [
+          ["Displayed lines", "所列明细合计"],
+          ["$200 estimated", "预计 200 美元"],
+          ["$120 invoiced", "本次开票 120 美元"]
+        ]
+      ],
+      "scrollHint": [
+        "On a narrow screen, scroll across the table to see all three columns.",
+        "屏幕较窄时，可左右滑动表格查看全部三列。"
+      ],
+      "caption": [
+        "Fictional service visit · scope and hours confirmed before invoicing",
+        "虚构上门服务 · 开票前已核实范围和工时"
+      ],
+      "note": [
+        "Keep the $200 proposal. The $80 difference consists of one hour saved and one hour deferred. Reference EST-17 in the notes for INV-29. This example assumes billing by confirmed hours. Check the terms for your job separately.",
+        "保留原来的 200 美元估价单。80 美元差额中，一小时来自提前完工，另一小时来自延期。可在 INV-29 的备注中写上 EST-17。本例按双方确认的工时计费，实际项目需另行核对约定。"
+      ]
+    }
   },
   {
     "app": "hybridloop",
@@ -2305,8 +2633,8 @@
       ]
     ],
     "example": [
-      "In an illustrative five-minute EMOM, each round starts on the minute. If you confirm work at 0:32, the next round still starts at 1:00. In a five-minute AMRAP, the result might be three rounds plus five reps.",
-      "在虚构的五分钟 EMOM 示例中，每轮整分钟开始。若在 0:32 确认完成，下一轮仍在 1:00 开始。五分钟 AMRAP 的结果可以是三轮加五次。"
+      "Take the same short circuit and change just the clock rule. If you finish one round at 0:32 in an EMOM, you have 28 seconds until the 1:00 start. In an AMRAP, you can begin the next round at 0:32. Write down which rule you used before comparing two results.",
+      "同一套短循环，只改变计时规则。EMOM 第一轮在 0:32 完成，离 1:00 的下一轮开始还有 28 秒。AMRAP 则可以从 0:32 接着做下一轮。对比两次记录前先写清楚用的规则。"
     ],
     "steps": [
       [
@@ -2406,10 +2734,20 @@
           "Set the time cap and the movements that repeat. The number of completed rounds and the last partial round come from what you actually do before the cap.",
           "设置总时限和循环动作即可。完成轮数和最后未完成一轮的结果，取决于时限内实际完成的任务。"
         ]
+      },
+      {
+        "question": [
+          "How do I compare three rounds plus five reps with a finish time?",
+          "三轮加五次，能和一次完赛用时直接比较吗？"
+        ],
+        "answer": [
+          "Keep the results separate. For a five-minute AMRAP, write the time cap, completed rounds and extra reps. For a three-round For Time workout, write the fixed workload and elapsed time. Repeat the same rules and movements before comparing attempts.",
+          "分开记录。五分钟 AMRAP 记时间上限、已完成轮数和额外次数。三轮 For Time 记固定任务量和实际用时。复练后先核对规则与动作，再比较成绩。"
+        ]
       }
     ],
     "publishedAt": "2026-11-20",
-    "updatedAt": "2026-11-20"
+    "updatedAt": "2026-12-26"
   },
   {
     "app": "hybridloop",

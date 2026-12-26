@@ -18,6 +18,8 @@ function videoEntry(path: string) {
     title: copy(watch.title, locale),
     description: copy(watch.description, locale),
     content_loc: new URL(watch.video, site.url).href,
+    // The sitemap takes whole seconds. Keep the exact PT38.3S in VideoObject.
+    duration: String(Math.round(watch.segments[watch.segments.length - 1].end)),
     publication_date: watch.publishedAt,
   };
   return (

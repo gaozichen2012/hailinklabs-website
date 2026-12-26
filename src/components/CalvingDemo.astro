@@ -91,6 +91,7 @@ const ActivationHeading = watchPage ? 'h2' : 'h3';
           {c('Download the demonstration', '下载演示视频')}
         </a>
       </video>
+      <slot name="watch-actions" />
     </div>
   )}
   {watchPage && (
