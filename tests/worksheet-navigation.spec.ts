@@ -136,8 +136,25 @@ for (const prefix of ['', '/zh']) {
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(320);
       if (!isMobile) {
+        // Focusing an offscreen scroll region does not always reveal it in WebKit.
+        await region.scrollIntoViewIfNeeded();
+        await region.focus();
+        await expect(region).toBeFocused();
+        await expect(region).toBeInViewport();
+        // The focus ring must leave the scrolling instructions readable.
+        const gap = await region.evaluate((el) => {
+          const hint = el.previousElementSibling!;
+          const style = getComputedStyle(el);
+          return (
+            el.getBoundingClientRect().top -
+            hint.getBoundingClientRect().bottom -
+            parseFloat(style.outlineOffset) -
+            parseFloat(style.outlineWidth)
+          );
+        });
+        expect(gap).toBeGreaterThan(0);
         // WebKit scrolls on key repeat. Keep the key down for a real scroll step.
-        await region.press('ArrowRight', { delay: 160 });
+        await page.keyboard.press('ArrowRight', { delay: 160 });
         await expect
           .poll(() => region.evaluate((el) => el.scrollLeft))
           .toBeGreaterThan(0);
