@@ -4,6 +4,34 @@ import { readFile } from 'node:fs/promises';
 test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
 for (const prefix of ['', '/zh']) {
   const lang = prefix || 'en';
+  test(`${lang} phone links land directly on the demo and pricing headings with motion enabled`, async ({
+    page,
+    isMobile,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.setViewportSize({ width: 320, height: 667 });
+    for (const [sheet, destination] of [
+      ['time-and-materials-ticket', '/products/tmproof#app-demo'],
+      ['puppy-weight-log', '/products/litterround#pricing'],
+    ]) {
+      await page.goto(prefix + '/templates/' + sheet);
+      const link = page.locator(
+        `.task-app-shortcut a[href="${prefix + destination}"]`,
+      );
+      if (isMobile) await link.tap();
+      else await link.click();
+      await expect(page).toHaveURL(
+        new URL(prefix + destination, page.url()).href,
+      );
+      await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+      await expect(page.locator('main :target h2').first()).toBeInViewport({
+        ratio: 1,
+      });
+    }
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  });
+
   test(`${lang} both puppies keep their own two measurements and lead to handover and pricing`, async ({
     page,
   }) => {
