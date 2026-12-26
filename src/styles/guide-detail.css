@@ -1,3 +1,20 @@
+/* Keep the caption in view as readers pan the three columns. Container
+   units follow the scrollable region, not the width of the full table. */
+@media screen {
+  @supports (width: 1cqi) {
+    #worked-example .record-table-wrap {
+      container-type: inline-size;
+    }
+    #worked-example .record-table caption {
+      position: sticky;
+      inset-inline-start: 0;
+      width: 100cqi;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
 /* The same practical guide should also work on paper, with a typed
    way back to the matching worksheet. Does not style sheet printouts. */
 @media print {

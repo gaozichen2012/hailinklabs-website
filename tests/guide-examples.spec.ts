@@ -81,9 +81,26 @@ for (const prefix of ['', '/zh']) {
               frame = region.getBoundingClientRect();
             return box.left >= frame.left - 1 && box.right <= frame.right + 1;
           };
+          const title = document.createRange();
+          title.selectNodeContents(region.querySelector('caption')!);
+          const captionFits = () => {
+            const frame = region.getBoundingClientRect();
+            const lines = Array.from(title.getClientRects());
+            return (
+              lines.length > 0 &&
+              lines.every(
+                (line) =>
+                  line.left >= frame.left - 1 && line.right <= frame.right + 1,
+              )
+            );
+          };
+          const start = captionFits();
           const first = visible(region.querySelector('thead th')!);
           const localOverflow = region.scrollWidth > region.clientWidth + 1;
+          region.scrollLeft = (region.scrollWidth - region.clientWidth) / 2;
+          const middle = captionFits();
           region.scrollLeft = region.scrollWidth;
+          const end = captionFits();
           const last = visible(
             region.querySelector('tbody tr:last-child td:last-child')!,
           );
@@ -91,6 +108,7 @@ for (const prefix of ['', '/zh']) {
           return {
             first,
             last,
+            readableCaption: start && middle && end,
             localOverflow,
             documentFits: document.documentElement.scrollWidth <= innerWidth,
           };
@@ -98,6 +116,7 @@ for (const prefix of ['', '/zh']) {
         expect(coverage, guide.slug).toEqual({
           first: true,
           last: true,
+          readableCaption: true,
           localOverflow: isMobile,
           documentFits: true,
         });

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import '../styles/studio.css';
 import '../styles/resources.css';
-import guidePrintCSS from '../styles/guide-print.css?url&no-inline';
+import guideDetailCSS from '../styles/guide-detail.css?url&no-inline';
 import watchCSS from '../styles/watch.css?url&no-inline';
 import downloadableCSS from '../styles/downloadable.css?url&no-inline';
 import { canonicalPath, isAlias } from '../data/route-policy';
@@ -126,7 +126,17 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {appSlug && !resource && <link rel="stylesheet" href={downloadableCSS} />}
-    {printGuide && <link rel="stylesheet" media="print" href={guidePrintCSS} />}
+    {printGuide && (
+      <link
+        rel="stylesheet"
+        media={
+          resource && 'workedExample' in resource && resource.workedExample
+            ? 'all'
+            : 'print'
+        }
+        href={guideDetailCSS}
+      />
+    )}
     {watch && <link rel="stylesheet" href={watchCSS} />}
     {hasAlternate && !noindex && (
       <>
