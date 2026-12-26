@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { canonicalPath, isAlias } from '../src/data/route-policy';
 import { routes, site } from '../src/data/site';
 
+const output = process.env.SITE_SMOKE_OUTPUT || 'artifacts/screenshots';
+
 for (const path of routes) {
   const chinese = path === '/zh' || path.startsWith('/zh/');
   const legalName = chinese ? site.legalNameZh : site.legalName;
@@ -69,7 +71,7 @@ for (const path of routes) {
         expect((await request.get(href)).status(), href).toBe(200);
     }
     await page.screenshot({
-      path: `artifacts/screenshots/${testInfo.project.name}-${path.replaceAll('/', '_') || 'home'}.png`,
+      path: `${output}/${testInfo.project.name}-${path.replaceAll('/', '_') || 'home'}.png`,
       fullPage: true,
     });
     const footerLink = page
@@ -77,8 +79,16 @@ for (const path of routes) {
         name: chinese ? '页脚导航' : 'Footer navigation',
       })
       .getByRole('link', { name: chinese ? '联系' : 'Contact' });
-    await footerLink.click();
-    await expect(page).toHaveURL(/\/contact$/);
+    const contact = chinese ? '/zh/contact' : '/contact';
+    const destination = new URL(contact, baseURL!).href;
+    await expect(footerLink).toHaveAttribute('href', contact);
+    await Promise.all([
+      page.waitForURL(destination, {
+        waitUntil: 'domcontentloaded',
+      }),
+      footerLink.click(),
+    ]);
+    await expect(page).toHaveURL(destination);
     await expect(page.locator('main')).toContainText(site.email);
   });
 }

@@ -89,14 +89,28 @@ export function socialImage(englishPath: string, locale: Locale) {
       englishPath.startsWith(`/${item.slug}/`),
   );
   const screenshot = product && ['samejob', 'gearproof'].includes(product.slug);
+  // The cards use the product summary. Keep the alternative text in sync
+  // with the image and add a sentence ending only when one is missing.
+  const caption =
+    product &&
+    copy(
+      linkedApplications.includes(product.slug)
+        ? product.summary
+        : product.subtitle,
+      locale,
+    );
+  const sentence =
+    caption && /[.!?。！？]$/.test(caption)
+      ? caption
+      : `${caption ?? ''}${locale === 'en' ? '.' : '。'}`;
   return {
     url: absolute(`/social/${product?.slug ?? 'hailink-labs'}.png`),
     width: 1200,
     height: 630,
     alt: product
       ? locale === 'en'
-        ? `${product.name} by Hailink Labs — ${product.subtitle[0]}${screenshot ? '. Includes an actual English-language app screenshot.' : '.'}`
-        : `${product.name}，Hailink Labs 出品 — ${product.subtitle[1]}。分享图使用英文${screenshot ? '，含真实 App 界面' : ''}。`
+        ? `${product.name} by Hailink Labs — ${sentence}${screenshot ? ' Includes an actual English-language app screenshot.' : ''}`
+        : `${product.name}，Hailink Labs 出品 — ${sentence}分享图使用英文${screenshot ? '，含真实 App 界面' : ''}。`
       : locale === 'en'
         ? 'Hailink Labs — Small apps. Real-life value.'
         : 'Hailink Labs — 小应用，真实价值。分享图使用英文。',

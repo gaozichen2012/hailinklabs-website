@@ -8,7 +8,11 @@ import {
   migrateLegacyManifest,
   validateManifest,
 } from './indexnow-lib.mjs';
-import { checkCoverage, sitemapEntries } from './search-checks.mjs';
+import {
+  checkCoverage,
+  sitemapEntries,
+  indexablePages,
+} from './search-checks.mjs';
 const a = {
   url: 'https://hailinklabs.com/products/tmproof',
   sha256: 'a'.repeat(64),
@@ -264,4 +268,44 @@ test('only the verified listing date may be omitted from IndexNow', async () => 
       assert.deepEqual(notificationPlan(await make(change), old).urls, [url]);
     assert.deepEqual(notificationPlan(await make(dated), []).urls, [url]);
   }
+});
+
+test('IndexNow includes each watch page without submitting video and poster URLs', () => {
+  const demo = 'https://hailinklabs.com/products/calvingpocket/demo';
+  const entry = (loc, extra = '') =>
+    `<url><loc>${loc}</loc><lastmod>2026-12-26</lastmod>${extra}</url>`;
+  const xml = (body) =>
+    `<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">${body}</urlset>`;
+  const media =
+    '<video:video><video:thumbnail_loc>https://hailinklabs.com/poster.jpg</video:thumbnail_loc><video:content_loc>https://hailinklabs.com/demo.mp4</video:content_loc></video:video>';
+  assert.deepEqual(
+    indexablePages(xml(entry(demo, media) + entry(a.url))).map(
+      ({ url, lastmod }) => [url.href, lastmod],
+    ),
+    [
+      [demo, '2026-12-26'],
+      [a.url, '2026-12-26'],
+    ],
+  );
+  assert.equal(indexablePages(xml(entry(demo, media))).length, 1);
+  assert.throws(
+    () => indexablePages(xml(entry(demo, media) + entry(demo))),
+    /Duplicate/,
+  );
+  assert.throws(
+    () => indexablePages(xml(entry(demo).replace('12-26', '02-30'))),
+    /Invalid sitemap date/,
+  );
+  assert.throws(
+    () =>
+      indexablePages(
+        xml(entry('https://hailinklabs.com.evil.invalid/products')),
+      ),
+    /Invalid sitemap location/,
+  );
+  assert.throws(
+    () => indexablePages(xml(entry('https://hailinklabs.com/../config'))),
+    /Invalid sitemap location/,
+  );
+  assert.throws(() => indexablePages(xml('')), /Missing sitemap/);
 });

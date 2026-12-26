@@ -6,6 +6,7 @@ const slugs = [
   'pressrecipe',
   'litterround',
   'calvingpocket',
+  'hybridloop',
 ];
 for (const prefix of ['', '/zh']) {
   for (const slug of slugs) {
@@ -54,6 +55,11 @@ test('GEO discovery and compatible handoff facts', async ({ request }) => {
     );
     expect(product.listing.appId).toBeGreaterThan(0);
     expect(product.listing.version).toBeTruthy();
+    if (slug === 'hybridloop') {
+      expect(product.listing.version).toBe('1.0.2');
+      expect(product.listing.appId).toBe(6815237954);
+      expect(product.listing.verified >= '2026-12-26').toBe(true);
+    }
     expect(manifest.updatedAt >= product.listing.verified).toBe(true);
     expect(product.fitAndLimits).toHaveLength(2);
     expect(product.templates.length).toBeGreaterThanOrEqual(1);

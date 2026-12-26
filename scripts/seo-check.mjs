@@ -3,6 +3,7 @@ import { readFile, readdir, access, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { URLSearchParams } from 'node:url';
 import { parse } from 'parse5';
+import { validateManifest } from './indexnow-lib.mjs';
 import { checkCoverage, sitemapEntries } from './search-checks.mjs';
 const origin = 'https://hailinklabs.com';
 const guides = JSON.parse(await readFile('src/data/guides.json', 'utf8'));
@@ -72,6 +73,14 @@ for (const u of urls) {
   assert.equal(new URL(u.loc).pathname, canonicalPath(new URL(u.loc).pathname));
 }
 const sitemap = new Map(urls.map((u) => [u.loc, u.lastmod]));
+const searchManifest = validateManifest(
+  JSON.parse(await readFile('dist/indexnow-manifest.json', 'utf8')),
+);
+assert.deepEqual(
+  new Map(searchManifest.entries.map((entry) => [entry.url, entry.lastmod])),
+  sitemap,
+  'IndexNow and the sitemap must cover exactly the same pages and dates',
+);
 const videos = new Map(
   urls.filter((u) => u['video:video']).map((u) => [u.loc, u['video:video']]),
 );
@@ -243,6 +252,9 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
     assert.equal(!!software.downloadUrl, !!app, `${path} listing facts`);
     if (app) {
       assert.equal(software.downloadUrl, listings.get(app));
+      const record = verified.find((item) => item.slug === app).listing;
+      assert.equal(software.softwareVersion, record.version, path);
+      assert.equal(software.identifier, String(record.appId), path);
       assert.equal(software.offers.price, '0');
       assert.equal(software.offers.priceCurrency, 'USD');
     }

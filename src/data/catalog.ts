@@ -195,7 +195,7 @@ export const listings: Record<
   samejob: {
     url: 'https://apps.apple.com/us/app/invoice-maker-samejob/id6814700434',
     ios: 17,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6814700434,
     storeName: 'Invoice Maker: SameJob',
     version: '1.0',
@@ -205,7 +205,7 @@ export const listings: Record<
   gearproof: {
     url: 'https://apps.apple.com/us/app/gearproof-equipment-checkout/id6814847023',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6814847023,
     storeName: 'GearProof: Equipment Checkout',
     version: '1.0.1',
@@ -215,7 +215,7 @@ export const listings: Record<
   litterround: {
     url: 'https://apps.apple.com/us/app/litterround-puppy-tracker/id6814862263',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6814862263,
     storeName: 'LitterRound: Puppy Tracker',
     version: '1.0',
@@ -225,7 +225,7 @@ export const listings: Record<
   tmproof: {
     url: 'https://apps.apple.com/us/app/tmproof-t-m-tickets/id6814884804',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6814884804,
     storeName: 'TMProof: T&M Tickets',
     version: '1.0',
@@ -235,7 +235,7 @@ export const listings: Record<
   pressrecipe: {
     url: 'https://apps.apple.com/us/app/pressrecipe-heat-press-log/id6816618604',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6816618604,
     storeName: 'PressRecipe: Heat Press Log',
     version: '1.0.0',
@@ -245,7 +245,7 @@ export const listings: Record<
   calvingpocket: {
     url: 'https://apps.apple.com/us/app/calvingpocket-calf-records/id6815103146',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6815103146,
     storeName: 'CalvingPocket: Calf Records',
     version: '1.1',
@@ -255,10 +255,10 @@ export const listings: Record<
   hybridloop: {
     url: 'https://apps.apple.com/us/app/hybridloop-workout-timer/id6815237954',
     ios: 18,
-    verified: '2026-12-10',
+    verified: '2026-12-26',
     appId: 6815237954,
     storeName: 'HybridLoop: Workout Timer',
-    version: '1.0.1',
+    version: '1.0.2',
     source: 'https://itunes.apple.com/lookup?id=6815237954&country=us',
     priceRegion: 'US; lookup confirms free download only, not IAP pricing',
   },

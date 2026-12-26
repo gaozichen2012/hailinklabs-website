@@ -10,7 +10,7 @@ export function GET() {
       {
         schemaVersion: 1,
         updatedAt: [
-          '2026-11-20', // Last change to the handoff content outside listing verification.
+          '2026-12-26', // Last change to the handoff content outside listing verification.
           ...Object.values(listings).map((listing) => listing.verified),
         ]
           .sort()
@@ -20,7 +20,7 @@ export function GET() {
         metrics:
           'Private platform observations are intentionally excluded. Missing metrics must remain null with an availability reason.',
         cadence:
-          'Existing manually triggered Growth Hub daily run; no new scheduling.',
+          'Reviewed with website releases. Growth reports are collected separately.',
         products: catalog.map((product) => ({
           slug: product.slug,
           name: product.name,

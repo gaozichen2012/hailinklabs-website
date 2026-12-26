@@ -62,11 +62,22 @@ for (const prefix of ['', '/zh']) {
     }
   });
 
-  test(`${prefix || 'English'} product schema describes real facts without reviews`, async ({
-    page,
-  }) => {
-    for (const product of catalog) {
-      await page.goto(`${prefix}/products/${product.slug}`);
+  for (const product of catalog) {
+    test(`${prefix || 'English'} ${product.slug} product schema describes real facts without reviews`, async ({
+      page,
+    }) => {
+      await page.goto(`${prefix}/products/${product.slug}`, {
+        waitUntil: 'domcontentloaded',
+      });
+      const alt = await page
+        .locator('meta[property="og:image:alt"]')
+        .getAttribute('content');
+      expect(alt).not.toMatch(/\.\.|。。/);
+      if (listings[product.slug])
+        expect(alt).toContain(product.summary[prefix ? 1 : 0]);
+      await expect(
+        page.locator('meta[name="twitter:image:alt"]'),
+      ).toHaveAttribute('content', alt!);
       const schema = JSON.parse(
         await page.locator('script[type="application/ld+json"]').innerText(),
       );
@@ -86,6 +97,8 @@ for (const prefix of ['', '/zh']) {
       expect(app).not.toHaveProperty('review');
       if (listings[product.slug]) {
         expect(app.downloadUrl).toBe(listings[product.slug].url);
+        expect(app.softwareVersion).toBe(listings[product.slug].version);
+        expect(app.identifier).toBe(String(listings[product.slug].appId));
         expect(app.offers.price).toBe('0');
         expect(app.offers.priceCurrency).toBe('USD');
         expect(app.offers.description).toContain(
@@ -103,8 +116,8 @@ for (const prefix of ['', '/zh']) {
         expect(app).not.toHaveProperty('downloadUrl');
         expect(app).not.toHaveProperty('offers');
       }
-    }
-  });
+    });
+  }
 }
 
 test('social previews cover every route and resolve to real 1200 × 630 PNGs', async ({
