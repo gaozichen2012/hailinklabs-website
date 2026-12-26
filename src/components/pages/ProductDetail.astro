@@ -21,6 +21,7 @@ interface Props {
 const { locale, product: p } = Astro.props;
 const isHybridLoop = p.slug === 'hybridloop';
 const highlight = highlights[p.slug];
+const hasDownload = Boolean(listings[p.slug]);
 const searchJourney = [
   'samejob',
   'tmproof',
@@ -48,7 +49,7 @@ const href = (suffix: string) =>
       class:list={[
         'page-intro',
         'product-intro',
-        { 'hybridloop-intro': isHybridLoop },
+        { 'downloadable-intro': hasDownload },
       ]}
     >
       <a class="breadcrumb" href={localizedPath('/products', locale)}>
@@ -69,14 +70,9 @@ const href = (suffix: string) =>
       </h1>
       {!isHybridLoop && <p class="intro-copy">{c(p.subtitle)}</p>}
       <p class="product-positioning">{c(p.description)}</p>
-      {isHybridLoop && <AppStoreLink locale={locale} slug={p.slug} />}
+      {hasDownload && <AppStoreLink locale={locale} slug={p.slug} />}
       {highlight && <p class="data-summary">{c(highlight.data)}</p>}
-      {!isHybridLoop && (
-        <>
-          <p class="availability">{c(availability(p.slug))}</p>
-          <AppStoreLink locale={locale} slug={p.slug} />
-        </>
-      )}
+      {!hasDownload && <p class="availability">{c(availability(p.slug))}</p>}
       {p.slug === 'pressrecipe' && (
         <p>
           <a href="#app-demo">
@@ -111,7 +107,7 @@ const href = (suffix: string) =>
           </a>
           {' · '}
           <a href="#hybridloop-demo">
-            {c(['Watch the workout walkthrough', '观看训练流程演示'])}
+            {c(['Watch a race split and a workout', '观看分段练习与整套训练'])}
           </a>
         </p>
       )}
@@ -360,8 +356,28 @@ const href = (suffix: string) =>
 
 <style>
   @media (max-width: 760px) {
-    .hybridloop-intro .product-positioning {
-      margin-block: 0.75rem;
+    .product-intro.downloadable-intro {
+      padding-top: 0.5rem;
+    }
+    .downloadable-intro .breadcrumb {
+      margin-bottom: 0.5rem;
+    }
+    .downloadable-intro .matrix-title {
+      margin-top: 0.75rem;
+    }
+    .downloadable-intro .intro-copy {
+      margin-top: 0.75rem;
+      font-size: 1.1875rem;
+      line-height: 1.4;
+    }
+    .downloadable-intro .product-positioning {
+      margin-block: 0.75rem 1rem;
+      line-height: 1.55;
+    }
+    .downloadable-intro :global(.store-download .button) {
+      padding-inline: 1rem;
+      gap: 0.625rem;
+      font-size: 0.9375rem;
     }
   }
 </style>

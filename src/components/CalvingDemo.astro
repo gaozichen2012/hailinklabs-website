@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../data/i18n';
 import { localizedPath } from '../data/i18n';
+import { calvingpocketDemo as demo } from '../data/calvingpocket-demo';
 import { screenshot } from '../data/screenshots';
 interface Props {
   locale: Locale;
@@ -57,40 +58,40 @@ const ActivationHeading = watchPage ? 'h2' : 'h3';
       ))}
     </div>
   ) : (
-    <video
-      controls
-      playsinline
-      width="660"
-      height="1434"
-      preload={watchPage ? 'metadata' : 'none'}
-      poster="/products/calvingpocket/demo-poster.jpg"
-      aria-label={c(
-        'CalvingPocket record now and tag later demonstration',
-        'CalvingPocket 先记录后补耳标演示',
-      )}
-    >
-      <source
-        src="/products/calvingpocket/record-now-tag-later.mp4"
-        type="video/mp4"
-      />
-      <track
-        kind="captions"
-        src="/products/calvingpocket/record-now-tag-later-en.vtt"
-        srclang="en"
-        label="English"
-        default={locale === 'en'}
-      />
-      <track
-        kind="captions"
-        src="/products/calvingpocket/record-now-tag-later-zh.vtt"
-        srclang="zh"
-        label="简体中文"
-        default={locale !== 'en'}
-      />
-      <a href="/products/calvingpocket/record-now-tag-later.mp4">
-        {c('Download the demonstration', '下载演示视频')}
-      </a>
-    </video>
+    <div class="demo-frame">
+      <slot />
+      <video
+        controls
+        playsinline
+        width={demo.width}
+        height={demo.height}
+        preload={watchPage ? 'metadata' : 'none'}
+        poster={demo.poster}
+        aria-label={c(
+          'CalvingPocket record now and tag later demonstration',
+          'CalvingPocket 先记录后补耳标演示',
+        )}
+      >
+        <source src={demo.video} type="video/mp4" />
+        <track
+          kind="captions"
+          src="/products/calvingpocket/record-now-tag-later-en.vtt"
+          srclang="en"
+          label="English"
+          default={locale === 'en'}
+        />
+        <track
+          kind="captions"
+          src="/products/calvingpocket/record-now-tag-later-zh.vtt"
+          srclang="zh"
+          label="简体中文"
+          default={locale !== 'en'}
+        />
+        <a href={demo.video}>
+          {c('Download the demonstration', '下载演示视频')}
+        </a>
+      </video>
+    </div>
   )}
   {watchPage && (
     <p>

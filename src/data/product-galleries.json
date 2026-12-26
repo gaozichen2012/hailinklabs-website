@@ -235,46 +235,66 @@
   ],
   "hybridloop": [
     {
-      "file": "preview-01-time-workout-blocks",
+      "file": "hl12-01-timer",
       "caption": [
-        "Time a workout block and see the next move",
-        "给当前训练环节计时并查看下一项动作"
+        "Follow a 400 m run with a 250 m row",
+        "给 400 米跑步计时，下一项为 250 米划船"
       ]
     },
     {
-      "file": "preview-02-build-a-circuit",
-      "caption": ["Build a run and row circuit", "编排跑步与划船组合"]
-    },
-    {
-      "file": "preview-03-compare-repeat-workouts",
+      "file": "hl12-02-race-photo",
       "caption": [
-        "Compare times across comparable workouts",
-        "比较条件相同的复练用时"
+        "Check the race date and splits read from a photo",
+        "核对从照片识别的比赛日期与分段"
       ]
     },
     {
-      "file": "build8-01-train",
-      "caption": ["Import or choose a workout", "导入或选择训练"]
-    },
-    {
-      "file": "build8-03-manual-workout",
+      "file": "hl12-03-practice",
       "caption": [
-        "Time your workout and see what’s next",
-        "计时并查看下一项动作"
+        "Practice a 200 m carry with your race time in view",
+        "参考比赛用时，练习 200 米农夫行走"
       ]
     },
     {
-      "file": "build8-05-review-and-repeat",
+      "file": "hl12-04-retest",
       "caption": [
-        "Review the result and repeat the original plan",
-        "回顾成绩并复练原计划"
+        "Compare two carry tests with the same setup",
+        "比较相同条件下的两次农夫行走测试"
       ]
     },
     {
-      "file": "build8-04-compatible-progress",
+      "file": "hl12-05-exercises",
       "caption": [
-        "Compare sessions with matching conditions",
-        "比较条件相同的训练"
+        "Choose a run or one of eight stations",
+        "选择跑步或八个站点中的一项"
+      ]
+    },
+    {
+      "file": "hl12-06-builder",
+      "caption": [
+        "Build a three-round run and row circuit",
+        "编排三轮跑步与划船组合"
+      ]
+    },
+    {
+      "file": "hl12-07-pinned",
+      "caption": [
+        "Pin up to three favorites on Train",
+        "在 Train 置顶最多三项常练内容"
+      ]
+    },
+    {
+      "file": "hl12-08-progress",
+      "caption": [
+        "Check matching results in Log under Trends",
+        "在 Log 的 Trends 对照同条件成绩"
+      ]
+    },
+    {
+      "file": "hl12-09-repeat",
+      "caption": [
+        "Review your splits and repeat the workout",
+        "复盘分段用时并再次训练"
       ]
     }
   ]

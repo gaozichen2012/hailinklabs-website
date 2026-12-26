@@ -217,9 +217,7 @@ if (!selectedSlugs.length || resourceOnly) {
   const sheets = JSON.parse(
     await readFile(join(root, 'src/data/templates.json'), 'utf8'),
   );
-  for (const sheet of sheets.filter((item) =>
-    ['tmproof', 'pressrecipe', 'samejob'].includes(item.app),
-  )) {
+  for (const sheet of sheets) {
     for (const locale of [0, 1]) {
       const title = sheet.title[locale];
       const lines = locale

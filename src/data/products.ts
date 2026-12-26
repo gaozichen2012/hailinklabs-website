@@ -386,18 +386,21 @@ export const products = [
     ],
     name: 'LitterRound',
     storeName: 'LitterRound: Puppy Tracker',
-    subtitle: ['From birth to handoff.', '从出生记录到交接。'],
+    subtitle: [
+      'Weigh the litter, one puppy at a time.',
+      '整窝称重，逐只记录。',
+    ],
     value: [
       'A simple daily record for the whole litter.',
       '用简单的日常记录照看整窝幼犬。',
     ],
     description: [
-      'Track early puppy care through the first 8–12 weeks, for small breeders, hobby breeders and foster litters.',
-      '为小型繁育者、业余繁育者和寄养家庭，记录幼犬出生后约 8–12 周的早期护理。',
+      'For breeders and foster carers. Pause a weight round, see which puppies are left and follow each puppy’s weight and care history from birth to handoff.',
+      '适合繁育者和寄养家庭。称重中途可以暂停，回来后查看还有哪几只没称。从出生到交接，逐只查看体重变化和护理历史。',
     ],
     problem: [
-      'Paper notes and scattered spreadsheets make it easy to lose your place during daily care. Keep each puppy’s record and the whole litter’s progress together.',
-      '日常护理时，纸张和分散的表格容易让人遗漏进度。将每只幼犬的记录与整窝的护理进展放在一起。',
+      'During the first 8–12 weeks, a break between puppies can make it hard to remember where you stopped. Check the round for missing entries and open an individual puppy’s history to compare its own weights.',
+      '出生后约 8–12 周，每天记录可能被打断。用轮次核对还有哪只没记，打开单只幼犬的历史，对照它自己前后两次的体重。',
     ],
     steps: [
       [
@@ -768,62 +771,62 @@ export const products = [
     name: 'HybridLoop',
     storeName: 'HybridLoop: Workout Timer',
     subtitle: ['Voice-Guided Hybrid Training', '语音引导的混合训练'],
-    value: ['Train. Record. Repeat.', '训练、记录，再练一次。'],
+    value: ['Which split would you try again?', '下一次，想把哪一段再练一遍？'],
     summary: [
-      'Execute hybrid workouts and build a history worth repeating.',
-      '执行混合训练，留下可供重复与比较的记录。',
+      'Practice a race split or time a full workout, then compare repeat attempts.',
+      '从比赛分段开始单练，或给整套训练计时，再对比复测表现。',
     ],
     description: [
-      'Import your own hybrid workout, time it on iPhone with touch or optional English voice commands, and save it to repeat.',
-      '导入自己的混合训练计划，用 iPhone 触控或可选英文语音指令计时，保存记录以便下次复练。',
+      'Import a race photo, practice one split or time a full workout on iPhone. Compare results with the same setup.',
+      '从比赛成绩照片选一段练习，或用 iPhone 给整套训练计时。复测时对比相同条件下的成绩。',
     ],
     problem: [
-      'You already know what to train. Keep your attention on the workout, see what comes next and save a useful record for next time.',
-      '你已经知道要练什么。专注当下训练，清楚下一项目，为下次留下有用的记录。',
+      'A finish time tells you how the whole race went. Pick a run or station from your splits to work on one part at a time.',
+      '完赛用时反映整场表现。从分段里选一次跑步或一个站点，下一次就能针对这一项练习。',
     ],
     steps: [
       [
-        ['Choose your workout.', '选择训练。'],
+        ['Check your result.', '核对成绩。'],
         [
-          'Create a workout, review an imported text or image draft, repeat a saved workout, or start an Open Workout.',
-          '创建训练，核对文字或图片导入的草稿，重复已保存的训练，或直接开始 Open Workout。',
+          'On Train, open Import and choose Race photo. Check the date and times, then save the whole race or use Import one split.',
+          '在 Train 打开 Import，选择 Race photo。核对日期和用时，保存整场比赛，或点 Import one split 只留一项。',
         ],
       ],
       [
-        ['Follow the timer.', '跟随计时。'],
+        ['Practice a split.', '选一段练习。'],
         [
-          'Use For Time, Interval, Fixed Cycle / EMOM, AMRAP or Open. Confirm actions with large buttons or optional English voice commands.',
-          '使用 For Time、Interval、Fixed Cycle / EMOM、AMRAP 或 Open 模式，通过大按钮或可选英文语音指令确认操作。',
+          'Open the race in Log → Races and tap a split. Review the distance or reps and equipment. Choose Practice for sets and rest, or Test for one timed effort.',
+          '在 Log → Races 打开比赛，点一个分段。核对距离或次数与器械。选择 Practice 设置组数和休息，或用 Test 做一次连续计时。',
         ],
       ],
       [
-        ['Review and repeat.', '回顾并重复。'],
+        ['Repeat the same setup.', '按相同条件复测。'],
         [
-          'Review recorded results, repeat a workout and compare sessions when their training conditions are comparable.',
-          '回顾实际记录，重复训练，在训练条件可比时比较历史表现。',
+          'Keep the target, setup and timing method consistent. Compare tests in Exercises or check repeat workouts in Log → Trends.',
+          '保持目标、训练条件与计时方式一致。在 Exercises 对比单项测试，或到 Log → Trends 查看整套复练的变化。',
         ],
       ],
     ],
     features: [
       [
-        'Five timing modes for structured and open workouts',
-        '五种计时模式，支持结构化与开放训练',
+        'Practice or test a run or any of eight stations',
+        '跑步和八个站点均可单独练习或测试',
       ],
       [
-        'Audio guidance and optional on-device English voice commands',
-        '语音播报与可选的设备端英文语音指令',
+        'Pin up to three favorites on Train and return to an active timer from any tab',
+        '在 Train 置顶最多三项常练内容，从任一标签页返回正在计时的训练',
       ],
       [
-        'Text and image import with a draft you review before saving',
-        '文字与图片导入，保存前核对草稿',
+        'Time your own plan with For Time, Interval, Fixed Cycle / EMOM, AMRAP or Open',
+        '用 For Time、Interval、Fixed Cycle / EMOM、AMRAP 或 Open 为自己的计划计时',
       ],
       [
-        'Workout history, repeat and condition-based comparison',
-        '训练历史、重复训练与基于可比条件的比较',
+        'Use touch controls, audio cues or optional on-device English voice commands',
+        '支持触控、语音提示和可选的设备端英文语音指令',
       ],
       [
-        'CSV exports, JSON backups and private iCloud sync',
-        'CSV 导出、JSON 备份与私有 iCloud 同步',
+        'Export CSV, preview a JSON restore or sync privately through iCloud',
+        '导出 CSV、预览 JSON 恢复范围，或通过私有 iCloud 同步',
       ],
     ],
     principles: [
@@ -835,26 +838,48 @@ export const products = [
       '训练与模板优先保存在本地，开练无需等待网络。iCloud 可用时，App 可通过你的 Apple 账号私有 CloudKit 数据库同步这些记录。无需 Hailink Labs 账号。',
     ],
     backup: [
-      'In Settings, choose Create JSON Backup and save it outside the app. Restore Backup validates the file and adds missing records without replacing existing records with the same identifiers. Purchase access is not included.',
-      '在 Settings 中选择 Create JSON Backup，将文件保存到 App 之外。Restore Backup 会验证文件并添加缺失记录，不替换相同标识的现有记录。购买权益不包含在备份中。',
+      'Under Backups & export in Settings, choose Create JSON Backup and save the file outside the app. Use Restore Backup to preview changes before confirming. Restoring preferences is optional. Purchase access stays separate.',
+      '在 Settings 的 Backups & export 中选择 Create JSON Backup，将文件保存到 App 之外。选择 Restore Backup 先预览变更，再确认恢复。可自行选择是否恢复偏好设置，购买权益单独管理。',
     ],
     export: [
       'Choose Export CSV in Settings for workout records, or Create JSON Backup for templates, sessions and backup data. CSV uses meters and kilograms and is not a restorable full backup.',
       '在 Settings 中选择 Export CSV 导出训练记录，或选择 Create JSON Backup 保存模板、训练及备份数据。CSV 使用米与千克，不能替代可恢复的完整备份。',
     ],
     faq: [
-      'Voice commands are optional and use English on-device recognition. If permissions or recognition are unavailable, use touch controls. Background audio and voice availability depend on iOS. Review image-import drafts before saving. After the trial, history, corrections, exports, backups and an already started workout remain available; starting a new workout requires Lifetime.',
-      '语音指令可选，使用设备端英文识别。权限或识别不可用时可使用触控。后台音频与语音可用性取决于 iOS。图片导入后请先核对草稿。试用结束后，历史、修正、导出、备份及已开始的训练仍可继续；新训练需要终身解锁。',
+      'Voice commands are optional and use English on-device recognition. If permissions or recognition are unavailable, use touch controls. Background audio and voice availability depend on iOS. Review image-import drafts before saving. After the trial you can still log races, review and correct history, export, back up and finish an active workout. Starting a new workout or adding a new individual exercise result requires Lifetime.',
+      '语音指令可选，使用设备端英文识别。权限或识别不可用时可使用触控。后台音频与语音可用性取决于 iOS。图片导入后请先核对草稿。试用结束后仍可记录比赛、查看与修正历史、导出、备份并完成已开始的训练。开始新训练或新增单项成绩需终身解锁。',
     ],
     questions: [
+      {
+        id: 'race-photo',
+        question: [
+          'Can I keep just one split from a race photo?',
+          '比赛成绩照片可以只保留一段吗？',
+        ],
+        answer: [
+          'Yes. Race photo reads English, Chinese or mixed results on your iPhone. Check the event date and match each time to the correct run or station. Select Import one split to save only that result. Only confirmed fields go into the log. A pace or cumulative checkpoint time is different from a split time.',
+          '可以。Race photo 在 iPhone 上读取英文、中文或中英混排的成绩图。核对比赛日期以及各跑段或站点的用时，点 Import one split 即可只保留一项。日志只保存你确认的字段。注意区分配速、累计用时和分段用时。',
+        ],
+      },
+      {
+        id: 'test-conditions',
+        question: [
+          'Does a race split count as a training best?',
+          '比赛分段计入训练最佳成绩吗？',
+        ],
+        answer: [
+          'No. A race split gives you a reference for practice. For a carry test, match the distance, weight per hand, equipment, course and timing method. A manually entered time and a phone-timed effort belong to different comparisons.',
+          '不计入。比赛分段只作练习参考。以农夫行走测试为例，需核对距离、单手负重、器械、路线和计时方式。手填与手机计时的结果分开比较。',
+        ],
+      },
       {
         question: [
           'Can I import my own workout?',
           '可以导入自己的训练计划吗？',
         ],
         answer: [
-          'Yes. Paste English workout text or choose a screenshot in Import Workout. HybridLoop processes the text on your iPhone and creates a draft. Review the movements, units, rounds and timing rule before choosing Save Only or Save & Start.',
-          '可以。在 Import Workout 粘贴英文训练文本或选择截图。HybridLoop 在 iPhone 上处理文字并生成草稿。核对动作、单位、轮数和计时规则，再选 Save Only 或 Save & Start。',
+          'Yes. On Train, choose Import → Paste workout or Workout photo. Check the draft on your iPhone, including any unclear lines, movement order, units, rounds and timing. Choose Save Only or Save & Start. For race results, use Race photo instead.',
+          '可以。在 Train 打开 Import，选 Paste workout 或 Workout photo。在 iPhone 核对草稿里的歧义行、动作顺序、单位、轮数和计时规则，再选 Save Only 或 Save & Start。成绩图片请用 Race photo。',
         ],
       },
       {
@@ -883,8 +908,8 @@ export const products = [
           '可以比较两次复练的成绩吗？',
         ],
         answer: [
-          'Use Repeat Original Plan to reuse the saved plan. Check the work actually performed before comparing results. A different movement, target, rest rule or recording detail can make results incomparable. Partial sessions and missing records still belong in your history.',
-          '用 Repeat Original Plan 复用已保存的原计划，比较前核对实际完成内容。动作、目标、休息规则或记录粒度不同都可能导致结果不可比。部分完成与缺失记录仍保留在历史中。',
+          'Open a completed workout in Log → Training and choose Repeat workout to reuse the original plan. Check the work actually performed before comparing results. A different movement, target, rest rule or recording detail can make results incomparable. Partial sessions and missing records still belong in your history.',
+          '在 Log → Training 打开已完成的训练，点 Repeat workout 复用原计划，比较前核对实际完成内容。动作、目标、休息规则或记录粒度不同都可能导致结果不可比。部分完成与缺失记录仍保留在历史中。',
         ],
       },
       {
@@ -893,8 +918,8 @@ export const products = [
           '试用结束后还能做什么？',
         ],
         answer: [
-          'The full trial lasts seven days from first launch, with no automatic charge. Afterward, new workouts require the one-time Lifetime unlock. History, corrections, exports, backups and an already started workout remain available.',
-          '从首次运行起完整试用七天，不会自动扣款。到期后开始新训练需一次性购买 Lifetime。历史、修正、导出、备份和已开始的训练仍可使用。',
+          'The full trial lasts seven days from first launch, with no automatic charge. New workouts and new individual exercise results then require Lifetime. You can still log races, review and correct history, export, back up and finish an active workout.',
+          '从首次运行起完整试用七天，不会自动扣款。到期后，新训练与新增单项成绩需一次性购买 Lifetime。仍可记录比赛、回看与修正历史、导出、备份和完成已开始的训练。',
         ],
       },
       {

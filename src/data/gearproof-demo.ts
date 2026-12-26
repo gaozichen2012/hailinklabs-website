@@ -6,6 +6,8 @@ export const gearproofDemo = {
   name: 'GearProof',
   path: '/products/gearproof/demo',
   video: '/products/gearproof/camera-kit-demo.mp4',
+  width: 720,
+  height: 1800,
   poster: '/products/gearproof/demo-poster.jpg',
   publishedAt: '2026-10-30',
   duration: 'PT38.3S',

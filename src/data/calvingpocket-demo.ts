@@ -6,6 +6,8 @@ export const calvingpocketDemo = {
   name: 'CalvingPocket',
   path: '/products/calvingpocket/demo',
   video: '/products/calvingpocket/record-now-tag-later.mp4',
+  width: 660,
+  height: 1434,
   poster: '/products/calvingpocket/demo-poster.jpg',
   publishedAt: '2026-10-31',
   duration: 'PT23S',

@@ -1,6 +1,6 @@
 {
   "checked": "2026-10-30",
-  "note": "Existing release screenshots plus explicitly dated simulator DEMO captures. Screenshots resized only; UI unchanged. App PDF and CSV copied unchanged. English UI; fictional observations; no real purchase or physical material test. Source and published hashes retained. GearProof camera-kit captures dated 2026-10-30 are simulator footage with fictional records; the video is edited and captioned. The November 24 promotional images frame real English app screens with captions and example records. Website JPEGs are resized from the promotional PNG originals.",
+  "note": "Existing release screenshots plus explicitly dated simulator DEMO captures. Screenshots resized only; UI unchanged. App PDF and CSV copied unchanged. English UI; fictional observations; no real purchase or physical material test. Source and published hashes retained. GearProof camera-kit captures dated 2026-10-30 are simulator footage with fictional records; the video is edited and captioned. The November 24 promotional images frame real English app screens with captions and example records. Website JPEGs are resized from the promotional PNG originals. HybridLoop 1.0.2 uses the nine US store images in order. The silent walkthrough uses the same build with fictional race, test and workout examples.",
   "assets": [
     {
       "file": "public/products/samejob/01-repeat-invoices.jpg",
@@ -415,6 +415,60 @@
       "source": "Hailink Labs iPhone promotional artwork, 2026-11-24 / hybridloop-03-compare-repeat-workouts.png",
       "sourceSha256": "82ae1e7e62900df1ca37334ed8b8da1c96d800934e78314be344de60a318e705",
       "sha256": "304195a29e0c58fe7b4964159515cebb03d54daeb5bb15b2f8167784f1aaabc0"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-01-timer.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-01-timer.png",
+      "sourceSha256": "869a7c2564c7b8a748998a0ac641e637a3fc2bb763f4cb4c49986de58b52adf2",
+      "sha256": "0882a89481d7b3ff166217e8e9c062353ed788de168aa47545d26b1d71cfe063"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-02-race-photo.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-02-race-photo.png",
+      "sourceSha256": "d1fc2dafe90aed66d9021c7a82d8e24aae136fbb61eb3fa286cca4d1f5b06ce0",
+      "sha256": "4bed4aa88ba1984f6307ceaa3f95d562d8d3437dc653f24783e55cd777ee9908"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-03-practice.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-03-practice.png",
+      "sourceSha256": "8119b37764e6f4735c2a514977c6446a690798cfb9d2032b67b08516b4f8fb35",
+      "sha256": "0af3e97c41a115df30fd0a4d71ae58c32209f9163e0c2892ab3ef31abe67dfe7"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-04-retest.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-04-retest.png",
+      "sourceSha256": "cd86111746b3c151b4106e6809bf156b7bbf75414f62e6471204f38211d05ca4",
+      "sha256": "1a3f839b014b171430fbc4bc32c2581ca8782640bbca6e7fd30a1f5a1e882968"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-05-exercises.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-05-exercises.png",
+      "sourceSha256": "ad19841913b3dff909d4bbf377ec316ed56b5b6543d2435ce9b48e6f67e88fde",
+      "sha256": "2a224f3e77646e7c228a9cddf13fe7843e4269226afb9c7fc26da101b292d598"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-06-builder.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-06-builder.png",
+      "sourceSha256": "9075859884f985fbcea66584f5dac68b2cb3b3c77d37f0373be33309da44fc85",
+      "sha256": "32ed2d10b4632c6af5efb1b8ac27c36b32c3acf7442202919a32621005552131"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-07-pinned.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-07-pinned.png",
+      "sourceSha256": "67fad1579f4ba7bfc75d4a56fbaa2f4983e3a4ed43b393f249d53171b8cb684d",
+      "sha256": "05e31507bc18acaca7b04dedea19b9b425b86a7ad62942ab4e0a8eba3e69d1e6"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-08-progress.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-08-progress.png",
+      "sourceSha256": "487641bf1bdf4819a718d51ac8c7ad8f9eedfcb78172c61f64f822ea7ff8e4ee",
+      "sha256": "64d2c87fba1a33742d00095f1d0f82b1041b36a02995b20d0abe64230b7de02a"
+    },
+    {
+      "file": "public/products/hybridloop/hl12-09-repeat.jpg",
+      "source": "Hailink Labs, HybridLoop 1.0.2 (12), US App Store / hl12-09-repeat.png",
+      "sourceSha256": "6095f3634ea28c01570b869d02d9cded3112489ad08c3a412bf8ac2d6eae9c20",
+      "sha256": "c3b5547e92ca8f112ec3a83adb31d8f83a183221320441dd891457840264edb9"
     }
   ]
 }

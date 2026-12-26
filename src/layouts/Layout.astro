@@ -10,6 +10,7 @@ import searchConfig from '../data/search-config.json';
 import BrandLogo from '../components/BrandLogo.astro';
 import { englishRoutes, site } from '../data/site';
 import {
+  watchVideo,
   socialImage,
   structuredData,
   serializeStructuredData,
@@ -50,6 +51,7 @@ const canonical = new URL(canonicalPath(path), site.url).href;
 const title = searchTitle(path, requestedTitle);
 const description = searchDescription(path, requestedDescription);
 const resource = resourceForPath(englishPath);
+const watch = watchVideo(englishPath);
 const appSlug =
   resource?.app ||
   Object.keys(listings).find((slug) => englishPath === `/products/${slug}`);
@@ -141,9 +143,28 @@ const nav = [
     <meta
       property="og:type"
       content={
-        englishPath.startsWith('/guides/') && resource ? 'article' : 'website'
+        watch
+          ? 'video.other'
+          : englishPath.startsWith('/guides/') && resource
+            ? 'article'
+            : 'website'
       }
     />
+    {watch && (
+      <>
+        <meta
+          property="og:video"
+          content={new URL(watch.video, site.url).href}
+        />
+        <meta property="og:video:type" content="video/mp4" />
+        <meta property="og:video:width" content={String(watch.width)} />
+        <meta property="og:video:height" content={String(watch.height)} />
+        <meta
+          property="og:video:image"
+          content={new URL(watch.poster, site.url).href}
+        />
+      </>
+    )}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

@@ -1,6 +1,7 @@
 import { buildAppStoreUrl } from '../src/data/app-store';
 import { expect, test } from '@playwright/test';
 import { catalog, listings } from '../src/data/catalog';
+import { guides, templates } from '../src/data/resources';
 import { routes, site } from '../src/data/site';
 import { serializeStructuredData } from '../src/data/seo';
 
@@ -124,9 +125,19 @@ test('social previews cover every route and resolve to real 1200 × 630 PNGs', a
     expect(html).toContain('property="og:image:width" content="1200"');
     expect(html).toContain('property="og:image:height" content="630"');
     expect(html).toMatch(/property="og:image:alt" content="[^"]+"/);
+    const route = path.replace(/^\/zh\//, '/');
+    const worksheet =
+      templates.find((t) => route === '/templates/' + t.slug)?.slug ??
+      guides.find((g) => route === '/guides/' + g.slug)?.template;
+    if (worksheet) {
+      const suffix = path.startsWith('/zh/') ? '-zh' : '';
+      expect(image, path).toBe(
+        `${site.url}/social/template-${worksheet}${suffix}.png`,
+      );
+    }
     images.add(new URL(image!).pathname);
   }
-  expect(images.size).toBe(catalog.length + 1 + 6);
+  expect(images.size).toBe(catalog.length + 1 + templates.length * 2);
   for (const image of images) {
     const response = await request.get(image);
     expect(response.ok(), image).toBe(true);

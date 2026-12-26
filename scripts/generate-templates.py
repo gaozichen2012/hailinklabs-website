@@ -3,6 +3,7 @@ import csv, hashlib, json
 from pathlib import Path
 from xml.sax.saxutils import escape
 from reportlab import rl_config
+from reportlab.pdfbase.pdfdoc import PDFString
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter, A4
 from reportlab.lib.styles import ParagraphStyle
@@ -51,13 +52,37 @@ def make_pdf(item,suffix,paper,filled=False,sections=None):
         story += [table,Spacer(1,12),cell('Acknowledgment scope / signer / role / date / signature: __________________________')]
     def footer(canvas,doc):
         address='hailinklabs.com/templates/'+item['slug']
-        canvas.setFont('Helvetica',8)
-        end=40+canvas.stringWidth(address,'Helvetica',8)
-        canvas.drawString(40,24,address)
-        canvas.linkURL('https://'+address,(38,18,end+2,36),relative=0,thickness=0)
-        canvas.setFont('Helvetica',7)
-        canvas.drawRightString(paper[0]-40,24,item['updatedAt']+' / '+str(doc.page))
-    SimpleDocTemplate(str(path),pagesize=paper,leftMargin=40,rightMargin=40,topMargin=36,bottomMargin=42,title=item['title'][0],author='Hailink Labs').build(story,onFirstPage=footer,onLaterPages=footer)
+        # The printed address stays useful on paper. The label and address
+        # form one target for a touch screen or a PDF reader's links list.
+        canvas.saveState()
+        ink = colors.HexColor('#174c35')
+        canvas.setFillColor(ink)
+        canvas.setStrokeColor(ink)
+        canvas.setFont('Helvetica-Bold', 9)
+        action = 'Example & downloads'
+        canvas.drawString(40, 24, action)
+        start = 40 + canvas.stringWidth(action, 'Helvetica-Bold', 9) + 10
+        canvas.setFont('Helvetica', 9)
+        end = start + canvas.stringWidth(address, 'Helvetica', 9)
+        if end > paper[0] - 135:
+            raise ValueError(f'Footer too long: {address}')
+        canvas.drawString(start, 24, address)
+        canvas.setLineWidth(.45)
+        canvas.line(start, 22, end, 22)
+        canvas.linkURL('https://' + address, (36, 12, end + 4, 40),
+                       relative=0, thickness=0,
+                       Contents=PDFString(item['title'][0] + ' - example and downloads'))
+        canvas.setFont('Helvetica', 8)
+        canvas.drawRightString(paper[0]-40, 24, item['updatedAt'] + ' / ' + str(doc.page))
+        canvas.restoreState()
+    edition = {
+        '': 'Blank, US Letter',
+        '-a4': 'Blank, A4',
+        '-example': 'Filled example, US Letter',
+        '-handoff': 'Single handoff, US Letter',
+        '-ledger': 'Continuous ledger, US Letter',
+    }[suffix]
+    SimpleDocTemplate(str(path),pagesize=paper,leftMargin=40,rightMargin=40,topMargin=36,bottomMargin=42,title=f"{item['title'][0]} - {edition}",lang='en-US',author='Hailink Labs').build(story,onFirstPage=footer,onLaterPages=footer)
     return path
 for item in items:
     generated=[make_pdf(item,'',letter),make_pdf(item,'-a4',A4),make_pdf(item,'-example',letter,True)]

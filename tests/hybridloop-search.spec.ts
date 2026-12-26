@@ -70,9 +70,9 @@ for (const prefix of ['', '/zh']) {
     try {
       const page = await context.newPage();
       await page.goto(prefix + product);
-      await expect(page.locator('#hybridloop-demo ol li')).toHaveCount(4);
-      await expect(page.locator('#hybridloop-demo ol')).toContainText(
-        'Repeat Original Plan',
+      await expect(page.locator('#hybridloop-demo ol li')).toHaveCount(6);
+      await expect(page.locator('#hybridloop-demo ol').last()).toContainText(
+        'Repeat workout',
       );
       const sampleLink = `${prefix}/guides/${guide}#sample-plan`;
       await expect(
@@ -108,5 +108,72 @@ for (const prefix of ['', '/zh']) {
     } finally {
       await context.close();
     }
+  });
+}
+
+for (const prefix of ['', '/zh']) {
+  test(`${prefix || 'en'} race photo, single test and workout are distinct routes`, async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 667 });
+    await page.goto(prefix + product);
+    const shots = page.locator('.product-gallery').last().locator('figure a');
+    const files = [
+      'timer',
+      'race-photo',
+      'practice',
+      'retest',
+      'exercises',
+      'builder',
+      'pinned',
+      'progress',
+      'repeat',
+    ];
+    await expect(shots).toHaveCount(files.length);
+    for (const [index, file] of files.entries()) {
+      await expect(shots.nth(index)).toHaveAttribute(
+        'href',
+        `/products/hybridloop/hl12-0${index + 1}-${file}.jpg`,
+      );
+    }
+    await page.locator('.product-intro a[href="#hybridloop-demo"]').click();
+    const demo = page.locator('#hybridloop-demo');
+    await expect(demo.locator('video')).toBeInViewport();
+    await expect(demo.locator('video')).toHaveAttribute('preload', 'none');
+    await expect(demo.locator('track[default]')).toHaveAttribute(
+      'srclang',
+      prefix ? 'zh' : 'en',
+    );
+    for (const lang of ['en', 'zh']) {
+      const file = await request.get(
+        '/products/hybridloop/workout-walkthrough-' + lang + '.vtt',
+      );
+      expect(file.ok()).toBeTruthy();
+      const text = await file.text();
+      expect(text.match(/-->/g)).toHaveLength(8);
+      expect(text).toContain('00:00:40.000');
+    }
+    await demo.locator('a[href="#test-conditions"]').click();
+    await expect(page.locator('#test-conditions')).toBeInViewport();
+    await expect(page.locator('#race-photo')).toContainText('Import one split');
+    await expect(page.locator('.product-steps')).toContainText('Race photo');
+    await expect(page.locator('main')).not.toContainText(
+      /Repeat Original Plan|Paste Clipboard|Complete · Next/,
+    );
+    await page.goto(prefix + product + '/support');
+    await page.locator('a[href$="/hybridloop#race-photo"]').click();
+    await expect(page.locator('#race-photo')).toBeInViewport();
+    await page.goto(prefix + '/guides/' + guide);
+    await expect(page.locator('main')).toContainText('Paste workout');
+    await expect(page.locator('main')).toContainText('Race photo');
+    await expect(page.locator('main')).not.toContainText(
+      /Repeat Original Plan|Paste Clipboard/,
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBeTruthy();
   });
 }

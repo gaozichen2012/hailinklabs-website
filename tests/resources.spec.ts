@@ -57,8 +57,12 @@ for (const prefix of ['', '/zh']) {
 
     await page.goto(`${prefix}/templates/camera-kit-return-checklist`);
     const returnFields = page.locator(
-      '.print-only .metadata-table tbody td:first-child',
+      '.print-only .metadata-table tbody th[scope="row"]:first-child',
     );
+    await expect(returnFields.first()).toBeVisible();
+    await expect(
+      page.locator('.print-only .metadata-table tbody td .write-line'),
+    ).toHaveCount(3);
     await expect(returnFields).toHaveText(
       prefix
         ? ['交接编号／借用人', '归还核对时间', '原始借出记录']
@@ -220,4 +224,91 @@ test('campaigns retain normal links without a provider and use stable legal-leng
   expect(() =>
     buildAppStoreUrl({ slug: 'samejob', providerToken: 'placeholder' }),
   ).toThrow();
+});
+
+test.describe('Worksheet and demo journeys without scripting', () => {
+  test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  for (const prefix of ['', '/zh']) {
+    test(`${prefix || 'en'} filled examples lead to their own App, not the catalog campaign`, async ({
+      page,
+    }) => {
+      test.setTimeout(90000);
+      await page.setViewportSize({ width: 320, height: 640 });
+      for (const sheet of templates) {
+        await page.goto(prefix + '/templates/' + sheet.slug);
+        await page.locator('a.button[href="#filled-example"]').click();
+        await expect(page.locator('#filled-example')).toBeInViewport();
+        const hint: Record<string, string[]> = {
+          calvingpocket: ['D01', 'CALF-42', 'D02'],
+          litterround: ['L1-A', '350', '365', 'L1-B', '370'],
+          samejob: ['141.75', '1.5'],
+          tmproof: ['DEMO-T07', '186'],
+        };
+        for (const label of hint[sheet.app] || []) {
+          await expect(page.locator('.example-tip')).toContainText(label);
+          await expect(
+            page
+              .locator('.worksheet-example table')
+              .filter({ hasText: label })
+              .first(),
+          ).toBeVisible();
+        }
+        const shortcut = page.locator(
+          '.example-actions a[href="#app-workflow"]',
+        );
+        await expect(shortcut).toBeVisible();
+        expect((await shortcut.boundingBox())!.height).toBeGreaterThanOrEqual(
+          44,
+        );
+        await shortcut.click();
+        await expect(page.locator('#app-workflow h2')).toBeInViewport();
+        await expect(
+          page.locator('#app-workflow .store-download a'),
+        ).toHaveAttribute(
+          'href',
+          buildAppStoreUrl({
+            slug: sheet.app,
+            source: 'template',
+            content: sheet.slug,
+          })!,
+        );
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+      }
+    });
+    test(`${prefix || 'en'} watch pages distinguish demo links and explain the season export`, async ({
+      page,
+    }) => {
+      for (const slug of ['calvingpocket', 'gearproof']) {
+        await page.goto(prefix + '/products/' + slug + '/demo');
+        const store = page.locator('main .store-download a');
+        await expect(store).toHaveAttribute(
+          'href',
+          buildAppStoreUrl({ slug, content: 'demo' })!,
+        );
+        expect(campaignName(slug, 'product', 'demo')).not.toBe(
+          campaignName(slug, 'product'),
+        );
+        if (slug === 'calvingpocket') {
+          await page.locator('a[href="#season-check"]').click();
+          await expect(page.locator('#season-check h2')).toBeInViewport();
+          for (const term of [
+            'DEMO057',
+            'Untagged #1',
+            'DEMO-A101',
+            'Export Current Season CSV',
+            'UTC',
+            'Printable Season Report',
+            'Create Full Backup',
+          ])
+            await expect(page.locator('#season-check')).toContainText(term);
+          await page.locator('a[href="#try-calvingpocket"]').click();
+          await expect(store).toBeInViewport();
+        }
+      }
+    });
+  }
 });

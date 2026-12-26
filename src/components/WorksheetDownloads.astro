@@ -91,6 +91,7 @@ const files = [
             ? 'text-link'
             : 'button secondary'
       }
+      id={suffix === '.xlsx' ? 'invoice-excel' : undefined}
       href={`/downloads/${sheet.slug}${suffix}`}
       download
       aria-label={`${label} · ${language} · ${resourceText(sheet.title, locale)}`}

@@ -11,86 +11,159 @@ const video = '/products/hybridloop/workout-walkthrough.mp4';
 
 <section id="hybridloop-demo" aria-labelledby="hybridloop-demo-title">
   <h2 id="hybridloop-demo-title">
-    {c('Import, time and repeat a workout', '导入、计时与复练')}
-  </h2>
-  {workoutGuidePath && (
-    <p>
-      <a href={workoutGuidePath}>
-        {c(
-          'Follow the first-workout guide and copy the sample plan',
-          '查看首练指南并复制示例计划',
-        )}
-      </a>
-    </p>
-  )}
-  <video
-    controls
-    playsinline
-    width="720"
-    height="1280"
-    preload="none"
-    poster="/products/hybridloop/workout-walkthrough.jpg"
-    aria-label={c('HybridLoop workout walkthrough', 'HybridLoop 训练流程演示')}
-  >
-    <source src={video} type="video/mp4" />
-    <track
-      kind="captions"
-      src="/products/hybridloop/workout-walkthrough-en.vtt"
-      srclang="en"
-      label="English"
-      default={locale === 'en'}
-    />
-    <track
-      kind="captions"
-      src="/products/hybridloop/workout-walkthrough-zh.vtt"
-      srclang="zh"
-      label="简体中文"
-      default={locale !== 'en'}
-    />
-  </video>
-  <p>
     {c(
-      'Silent walkthrough made from existing App Store screenshots with sample data. The App interface is in English.',
-      '无声演示以现有 App Store 截图制作，使用示例数据。App 界面为英文。',
+      'Practice a split or repeat a full workout',
+      '单练一个分段，或复练整套计划',
     )}
-    <a href={video} download>
-      {c('Download the video', '下载视频')}
-    </a>
-  </p>
-  <h3>{c('What the video shows', '演示中的四个步骤')}</h3>
-  <ol>
-    <li>
-      {c(
-        'Import the workout. From Train, open Import Workout to start with your plan.',
-        '导入训练。在 Train 页面打开 Import Workout，从自己的计划开始。',
+  </h2>
+  <div class="walkthrough">
+    <div>
+      <video
+        controls
+        playsinline
+        width="1080"
+        height="1920"
+        preload="none"
+        poster="/products/hybridloop/workout-walkthrough.jpg"
+        aria-label={c(
+          'HybridLoop race and workout walkthrough',
+          'HybridLoop 比赛分段与训练演示',
+        )}
+        aria-describedby="hybridloop-demo-note"
+      >
+        <source src={video} type="video/mp4" />
+        <track
+          kind="captions"
+          src="/products/hybridloop/workout-walkthrough-en.vtt"
+          srclang="en"
+          label="English"
+          default={locale === 'en'}
+        />
+        <track
+          kind="captions"
+          src="/products/hybridloop/workout-walkthrough-zh.vtt"
+          srclang="zh"
+          label="简体中文"
+          default={locale !== 'en'}
+        />
+      </video>
+      <p id="hybridloop-demo-note">
+        {c(
+          '40 seconds. Silent. English app screens with sample data.',
+          '40 秒无声演示，使用英文界面与虚构数据。',
+        )}
+        <a href={video} download>
+          {c('Download video', '下载视频')}
+        </a>
+      </p>
+    </div>
+    <div class="transcript">
+      <h3>
+        {c(
+          '0:00 · From a race photo to practice',
+          '0:00 · 从成绩照片到单项练习',
+        )}
+      </h3>
+      <ol>
+        <li>
+          {c(
+            'Check the Harbor Race result. Keep all splits or use Import one split, then choose Save to Log.',
+            '核对 Harbor Race 的成绩。保留整场或选 Import one split 只留一段，再点 Save to Log。',
+          )}
+        </li>
+        <li>
+          {c(
+            'Open the saved race and choose a split. The Farmers Carry example uses the race time as a reference for a 200 m practice.',
+            '打开比赛记录并选择分段。示例中参考比赛用时，设置 200 米农夫行走练习。',
+          )}
+        </li>
+        <li>
+          {c(
+            'Compare two separate carry tests with the same setup. The second took 1:44, seven seconds less than 1:51.',
+            '另看两次同条件的农夫行走测试。第二次用时 1 分 44 秒，比 1 分 51 秒快 7 秒。',
+          )}
+        </li>
+      </ol>
+      <a href="#test-conditions">
+        {c('Which times can I compare?', '哪些用时可以比较？')}
+      </a>
+      <h3>
+        {c('0:20 · Repeat a run and row circuit', '0:20 · 复练跑步与划船组合')}
+      </h3>
+      <ol>
+        <li>
+          {c(
+            'Build three rounds. Each round has a 400 m run and a 250 m row.',
+            '编排三轮训练，每轮跑步 400 米、划船 250 米。',
+          )}
+        </li>
+        <li>
+          {c(
+            'Follow the timer. Tap Complete exercise after each effort. Check the recorded splits and choose Repeat workout to reuse the plan.',
+            '跟随计时，每完成一项就点 Complete exercise。核对分段，点 Repeat workout 复用原计划。',
+          )}
+        </li>
+        <li>
+          {c(
+            'In Log → Trends, the same circuit took 8:03 this time and 8:21 last time, a difference of 18 seconds.',
+            '在 Log → Trends 对比相同组合，本次 8 分 03 秒，上次 8 分 21 秒，相差 18 秒。',
+          )}
+        </li>
+      </ol>
+      {workoutGuidePath && (
+        <a href={workoutGuidePath}>
+          {c(
+            'Try importing a separate sample plan',
+            '用另一份示例计划试试导入',
+          )}
+        </a>
       )}
-    </li>
-    <li>
-      {c(
-        'Review the draft. On Build Workout, check the rounds, targets and timing rule before saving.',
-        '核对草稿。在 Build Workout 页面检查轮数、目标及计时规则，然后保存。',
-      )}
-    </li>
-    <li>
-      {c(
-        'Follow the timer. The screen shows the current task and what comes next. Use Complete · Next to move on.',
-        '跟随计时。界面显示当前任务和下一项。完成后点 Complete · Next 继续。',
-      )}
-    </li>
-    <li>
-      {c(
-        'Review the result. Workout Review shows the recorded time. Choose Repeat Original Plan to reuse the same plan.',
-        '复盘成绩。在 Workout Review 查看记录用时。下次可点 Repeat Original Plan 复用原计划。',
-      )}
-    </li>
-  </ol>
+    </div>
+  </div>
 </section>
 
 <style>
+  .walkthrough {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: clamp(1.25rem, 5vw, 4rem);
+    align-items: start;
+  }
   video {
     display: block;
-    width: min(100%, 380px);
+    width: min(100%, 360px);
     height: auto;
     border-radius: 18px;
+  }
+  #hybridloop-demo-note {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin: 0.75rem 0 0;
+  }
+  .transcript {
+    overflow-wrap: anywhere;
+    max-width: 58ch;
+  }
+  .transcript ol {
+    padding-inline-start: 1.4em;
+    margin: 0.8em 0;
+  }
+  .transcript li + li {
+    margin-top: 0.6em;
+  }
+  .transcript h3 {
+    margin: 0;
+  }
+  .transcript a + h3 {
+    margin-top: 2rem;
+  }
+  @media (max-width: 52rem) {
+    .walkthrough {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .walkthrough > div:first-child {
+      width: min(100%, 360px);
+      margin-inline: auto;
+    }
   }
 </style>

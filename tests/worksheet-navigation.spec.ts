@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { templates } from '../src/data/resources';
+import { guides, templates } from '../src/data/resources';
 import { listings } from '../src/data/catalog';
 
 test.use({ javaScriptEnabled: false, reducedMotion: 'reduce' });
@@ -37,16 +37,127 @@ for (const prefix of ['', '/zh']) {
     await page.goto(prefix + '/products');
     const jumps = page.locator('#app-jumps a');
     await expect(jumps).toHaveCount(Object.keys(listings).length);
-    const last = jumps.last();
-    const id = await last.getAttribute('href');
-    const card = page.locator(id!);
-    if (isMobile) await last.tap();
-    else await last.press('Enter');
-    await expect(card).toBeInViewport();
-    const back = card.locator('a[href="#app-jumps"]');
-    if (isMobile) await back.tap();
-    else await back.press('Enter');
-    await expect(page.locator('#app-jumps')).toBeInViewport();
+    for (const jump of await jumps.all()) {
+      const id = await jump.getAttribute('href');
+      const card = page.locator(id!);
+      await expect(jump.locator('small')).not.toBeEmpty();
+      if (isMobile) await jump.tap();
+      else await jump.press('Enter');
+      await expect(card).toBeInViewport();
+      for (const target of [
+        'h3',
+        '.store-download .button',
+        '.price-summary',
+      ]) {
+        await expect(card.locator(target)).toBeInViewport({ ratio: 1 });
+      }
+      const back = card.locator('a[href="#app-jumps"]');
+      if (isMobile) await back.tap();
+      else await back.press('Enter');
+      await expect(page.locator('#app-jumps')).toBeInViewport();
+    }
+  });
+
+  test(`${lang} each guide keeps the worksheet first and points to its own app`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.setTimeout(90000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const visited = new Set<string>();
+    for (const guide of guides) {
+      await page.goto(prefix + '/guides/' + guide.slug);
+      const task = page.locator('.task-shortcuts');
+      await expect(task.locator('a').first()).toHaveAttribute(
+        'href',
+        prefix + '/templates/' + guide.template,
+      );
+      const action = task.locator('.task-app-shortcut a');
+      const href = (await action.getAttribute('href'))!;
+      expect(href.split(/[?#]/)[0].replace(/\/demo$/, '')).toBe(
+        prefix + '/products/' + guide.app,
+      );
+      const box = (await action.boundingBox())!;
+      expect(box.y + box.height, guide.slug).toBeLessThan(2 * 844);
+      if (visited.has(href)) continue;
+      visited.add(href);
+      if (isMobile) await action.tap();
+      else await action.press('Enter');
+      await expect(page).toHaveURL(new URL(href, page.url()).href);
+      await expect(
+        page.locator(href.includes('#') ? ':target' : 'h1'),
+      ).toBeInViewport();
+    }
+  });
+
+  test(`${lang} filled examples return to the correct files and wide tables scroll locally`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.setTimeout(90000);
+    await page.setViewportSize({ width: 320, height: 667 });
+    for (const sheet of templates) {
+      await page.goto(prefix + '/templates');
+      const link = page.locator(
+        `a[href="${prefix}/templates/${sheet.slug}#filled-example"]`,
+      );
+      if (isMobile) await link.tap();
+      else await link.press('Enter');
+      await expect(page.locator('#filled-example')).toBeInViewport();
+      const sample = page.locator('.worksheet-example');
+      await expect(sample.locator('td[lang="en"]').first()).toBeVisible();
+      for (const section of sheet.sections.filter(
+        (s) => s.columns.length === 2,
+      )) {
+        for (const label of section.blankLabels)
+          await expect(
+            sample
+              .getByRole('rowheader', {
+                name: label[prefix ? 1 : 0],
+                exact: true,
+              })
+              .first(),
+          ).toBeVisible();
+      }
+      const region = sample
+        .locator('.record-table-wrap:has(table:not(.metadata-table))')
+        .first();
+      expect(
+        await region.evaluate((el) => el.scrollWidth > el.clientWidth),
+      ).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+      if (!isMobile) {
+        // WebKit scrolls on key repeat. Keep the key down for a real scroll step.
+        await region.press('ArrowRight', { delay: 160 });
+        await expect
+          .poll(() => region.evaluate((el) => el.scrollLeft))
+          .toBeGreaterThan(0);
+      }
+      const back = page.locator('.example-actions a[href="#downloads"]');
+      if (isMobile) await back.tap();
+      else await back.press('Enter');
+      await expect(page.locator('#downloads')).toBeInViewport();
+      const download = page.locator('.resource-downloads a').first();
+      await expect(download).toBeInViewport({ ratio: 1 });
+      await expect(download).toHaveAttribute(
+        'href',
+        '/downloads/' + sheet.slug + '.pdf',
+      );
+      if (sheet.app === 'samejob') {
+        await page
+          .locator('.example-actions a[href="#invoice-excel"]')
+          .press('Enter');
+        await expect(page.locator('#invoice-excel')).toBeInViewport({
+          ratio: 1,
+        });
+        await expect(page.locator('#invoice-excel')).toHaveAttribute(
+          'href',
+          '/downloads/' + sheet.slug + '.xlsx',
+        );
+      }
+    }
   });
 
   test(`${lang} every worksheet starts with named downloads and keeps the example printable`, async ({
@@ -210,6 +321,66 @@ for (const prefix of ['', '/zh']) {
         expect
           .soft(result, prefix + path + ' ' + size)
           .toEqual({ excess: 0, outside: [] });
+      }
+    }
+  });
+
+  test(`${lang} phone visitors can read the use case and reach the store on the first screen`, async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 320, height: 568 },
+      { width: 375, height: 667 },
+    ]) {
+      await page.setViewportSize(viewport);
+      for (const slug of Object.keys(listings)) {
+        await page.goto(prefix + '/products/' + slug);
+        const intro = page.locator('.product-intro');
+        await expect(intro.locator('.product-positioning')).toBeInViewport({
+          ratio: 1,
+        });
+        const cta = intro.locator('.store-download a');
+        await expect(cta).toBeInViewport({ ratio: 1 });
+        const box = (await cta.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(
+          await cta.evaluate((el) => {
+            const rect = el.getBoundingClientRect();
+            return el.contains(
+              document.elementFromPoint(
+                rect.x + rect.width / 2,
+                rect.y + rect.height / 2,
+              ),
+            );
+          }),
+        ).toBeTruthy();
+        await expect(intro.locator('.price-summary')).not.toBeEmpty();
+        await expect(intro.locator('.data-summary')).toBeVisible();
+      }
+    }
+  });
+
+  test(`${lang} landscape watch pages keep the controls and heading in view`, async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 568, height: 320 },
+      { width: 667, height: 375 },
+      { width: 844, height: 390 },
+    ]) {
+      await page.setViewportSize(viewport);
+      for (const slug of ['calvingpocket', 'gearproof']) {
+        await page.goto(prefix + '/products/' + slug + '/demo');
+        const video = page.locator('.watch-player video[controls]');
+        await expect(video).toBeInViewport({ ratio: 1 });
+        await expect(page.locator('h1')).toBeInViewport({ ratio: 1 });
+        expect((await video.boundingBox())!.height).toBeGreaterThanOrEqual(180);
+        expect(
+          await video.evaluate((el) => getComputedStyle(el).objectFit),
+        ).toEqual('contain');
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(viewport.width);
       }
     }
   });

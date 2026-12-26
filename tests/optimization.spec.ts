@@ -72,11 +72,16 @@ for (const prefix of ['', '/zh']) {
       const gallery = page.locator(
         '.product-gallery:not(.product-opening .product-gallery) img',
       );
-      await expect(gallery).toHaveCount(7);
-      for (const [index, shot] of productGalleries[slug]
-        .slice(0, 3)
-        .entries()) {
-        expect(shot.file).toMatch(new RegExp(`^preview-0${index + 1}-`));
+      const hybridLoop = slug === 'hybridloop';
+      await expect(gallery).toHaveCount(hybridLoop ? 9 : 7);
+      const shots = productGalleries[slug];
+      expect(shots).toHaveLength(hybridLoop ? 9 : 7);
+      for (const [index, shot] of shots.entries()) {
+        if (hybridLoop || index < 3) {
+          expect(shot.file).toMatch(
+            new RegExp(`^${hybridLoop ? 'hl12' : 'preview'}-0${index + 1}-`),
+          );
+        }
         await expect(gallery.nth(index)).toHaveAttribute(
           'src',
           `/products/${slug}/${shot.file}.jpg`,

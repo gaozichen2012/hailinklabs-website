@@ -157,6 +157,15 @@ export const categories: readonly {
     ],
   },
 ];
+export const appTasks: Record<string, Copy> = {
+  samejob: ['Invoices', '开票'],
+  gearproof: ['Equipment loans', '器材借还'],
+  tmproof: ['T&M tickets', '工时材料工单'],
+  pressrecipe: ['Heat press tests', '热压测试'],
+  litterround: ['Puppy weights', '幼犬体重'],
+  calvingpocket: ['Calf records', '产犊记录'],
+  hybridloop: ['Workout timer', '训练计时'],
+};
 export const featured = [
   'samejob',
   'gearproof',
@@ -277,8 +286,8 @@ export const highlights: Record<
       'HybridLoop — iPhone 混合训练计时器',
     ],
     fit: [
-      'Time and record your own hybrid workouts. Repeat the original plan and compare sessions with matching conditions.',
-      '计时并记录自己的混合训练。按原计划复练，并比较条件相同的训练。',
+      'Use your own race splits to plan practice or bring a workout you already follow. Pin a favorite to get back to it quickly.',
+      '从自己的比赛分段开始单练，也可用已有训练计划。把常练内容置顶，下次更快开始。',
     ],
   },
   tmproof: {

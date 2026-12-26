@@ -49,6 +49,23 @@ const href = (suffix: string) =>
         </li>
       ))}
     </ol>
+    {p.slug === 'hybridloop' && (
+      <p>
+        <a href={href('#race-photo')}>
+          {c([
+            'Check a race photo and save a single split',
+            '核对比赛照片并保存单个分段',
+          ])}
+        </a>
+        {' · '}
+        <a href={href('#test-conditions')}>
+          {c([
+            'Why two test times may be separate',
+            '为什么两次测试没有放在一起比较',
+          ])}
+        </a>
+      </p>
+    )}
     <h2>{c(['Common questions', '常见问题'])}</h2>
     <p>{c(p.faq)}</p>
     <h2>{c(['Data & backup', '数据与备份'])}</h2>

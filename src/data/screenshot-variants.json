@@ -329,157 +329,201 @@
       }
     ]
   },
-  "/products/hybridloop/build8-01-train.jpg": {
-    "width": 660,
-    "height": 1434,
-    "sourceBytes": 82073,
-    "sourceSha256": "42d8b9a4d1b2af287cdc44204925374d0830f007c6525b69ee42d656ebb6f2b0",
-    "variants": [
-      {
-        "file": "/products/hybridloop/build8-01-train-320w.webp",
-        "width": 320,
-        "height": 695,
-        "bytes": 13584,
-        "sha256": "57f67963a75d479b78d21db4341d93ae30e407ad4b5843b261617e65d683db97"
-      },
-      {
-        "file": "/products/hybridloop/build8-01-train-660w.webp",
-        "width": 660,
-        "height": 1434,
-        "bytes": 32496,
-        "sha256": "b73e87399e8bf42d58f3762be613f4c17d1a87f5c180e6512b1ec9b461c9b4a6"
-      }
-    ]
-  },
-  "/products/hybridloop/build8-03-manual-workout.jpg": {
-    "width": 660,
-    "height": 1434,
-    "sourceBytes": 65811,
-    "sourceSha256": "13f51c1ae550ca79182dd08e518cffac3c731b3171a5e1f3878c6d71ad699938",
-    "variants": [
-      {
-        "file": "/products/hybridloop/build8-03-manual-workout-320w.webp",
-        "width": 320,
-        "height": 695,
-        "bytes": 11612,
-        "sha256": "9f4ace358750862a1825f16179f8d64d58fdab7f581f54468bff09164280a6da"
-      },
-      {
-        "file": "/products/hybridloop/build8-03-manual-workout-660w.webp",
-        "width": 660,
-        "height": 1434,
-        "bytes": 26892,
-        "sha256": "69049dde2f1150487ec6c98826b80360f6b49afead270bd5128425c1ad0e670b"
-      }
-    ]
-  },
-  "/products/hybridloop/build8-04-compatible-progress.jpg": {
-    "width": 660,
-    "height": 1434,
-    "sourceBytes": 92011,
-    "sourceSha256": "898f9d8f2cda7aea2554485792362289cd3232067ccc653c32f4207c7ad111df",
-    "variants": [
-      {
-        "file": "/products/hybridloop/build8-04-compatible-progress-320w.webp",
-        "width": 320,
-        "height": 695,
-        "bytes": 14290,
-        "sha256": "3521fed63ec681a5c93dc73623116d2d5732fd4dfe4c4dfe40ac600d8b74193a"
-      },
-      {
-        "file": "/products/hybridloop/build8-04-compatible-progress-660w.webp",
-        "width": 660,
-        "height": 1434,
-        "bytes": 36662,
-        "sha256": "9945b3fc107217b8c3bbeddb378127607bf0505782bfd60f83f980b0d1987383"
-      }
-    ]
-  },
-  "/products/hybridloop/build8-05-review-and-repeat.jpg": {
-    "width": 660,
-    "height": 1434,
-    "sourceBytes": 107675,
-    "sourceSha256": "0c02bba4c660dbb955197071206e22dfbf9a8e4e504db4628d07adc9bfe8d917",
-    "variants": [
-      {
-        "file": "/products/hybridloop/build8-05-review-and-repeat-320w.webp",
-        "width": 320,
-        "height": 695,
-        "bytes": 17990,
-        "sha256": "bc462f82c161493e7eb9b1b75fc69a2bcda544526d7bbe16a40ec1bac900a7be"
-      },
-      {
-        "file": "/products/hybridloop/build8-05-review-and-repeat-660w.webp",
-        "width": 660,
-        "height": 1434,
-        "bytes": 45504,
-        "sha256": "f906029957135fbf9ffdb6dcdd3b96eeadc4e02b2471911fddc60fe45faac3a9"
-      }
-    ]
-  },
-  "/products/hybridloop/preview-01-time-workout-blocks.jpg": {
+  "/products/hybridloop/hl12-01-timer.jpg": {
     "width": 792,
     "height": 1721,
-    "sourceBytes": 122535,
-    "sourceSha256": "acacc8455d183f5774d0f4a523971f075d987d0ab409e7a85146b064c763f6b5",
+    "sourceBytes": 114572,
+    "sourceSha256": "0882a89481d7b3ff166217e8e9c062353ed788de168aa47545d26b1d71cfe063",
     "variants": [
       {
-        "file": "/products/hybridloop/preview-01-time-workout-blocks-320w.webp",
+        "file": "/products/hybridloop/hl12-01-timer-320w.webp",
         "width": 320,
         "height": 695,
-        "bytes": 15550,
-        "sha256": "aabe549d6b91634c65738975c3f6098d92f88bc109ff297382ebcf2047a9daa5"
+        "bytes": 14556,
+        "sha256": "869fbcb815fc8cc0289bcd4aa20d66ebfe2434a3f0c23b65ee4cefc17b232f1b"
       },
       {
-        "file": "/products/hybridloop/preview-01-time-workout-blocks-792w.webp",
+        "file": "/products/hybridloop/hl12-01-timer-792w.webp",
         "width": 792,
         "height": 1721,
-        "bytes": 45824,
-        "sha256": "497a8adfe90ebb2aef087c76c8057d788a89fb5602a39ec592b66d4e32e7e804"
+        "bytes": 42526,
+        "sha256": "9c441b1adb4d78596d72d0074d04eff6d315eea03960a059f06c6e45fffa53d0"
       }
     ]
   },
-  "/products/hybridloop/preview-02-build-a-circuit.jpg": {
+  "/products/hybridloop/hl12-02-race-photo.jpg": {
     "width": 792,
     "height": 1721,
-    "sourceBytes": 143119,
-    "sourceSha256": "0c44279b95810475401e9227e567c01c1d1c6bbe99683fd9ee45a3e24673ec6c",
+    "sourceBytes": 150707,
+    "sourceSha256": "4bed4aa88ba1984f6307ceaa3f95d562d8d3437dc653f24783e55cd777ee9908",
     "variants": [
       {
-        "file": "/products/hybridloop/preview-02-build-a-circuit-320w.webp",
+        "file": "/products/hybridloop/hl12-02-race-photo-320w.webp",
         "width": 320,
         "height": 695,
-        "bytes": 18270,
-        "sha256": "9a54d4982321d83267a6e9a672cabd3473d88303c06ebe2e5a2f6314c2245aa7"
+        "bytes": 19478,
+        "sha256": "c73a6d5e86afd836fcdd4b4da3c5dadb546966b477719f7180d5992b60c22644"
       },
       {
-        "file": "/products/hybridloop/preview-02-build-a-circuit-792w.webp",
+        "file": "/products/hybridloop/hl12-02-race-photo-792w.webp",
         "width": 792,
         "height": 1721,
-        "bytes": 59856,
-        "sha256": "b6ff7ff8b9d4fd9187a21fd2a0b5fdb2f965d8c67fd1521b8216a83feda8d2f9"
+        "bytes": 59332,
+        "sha256": "68e40587fadd54faf6810cb7641295d04961f9564252847e1caf025069f0707f"
       }
     ]
   },
-  "/products/hybridloop/preview-03-compare-repeat-workouts.jpg": {
+  "/products/hybridloop/hl12-03-practice.jpg": {
     "width": 792,
     "height": 1721,
-    "sourceBytes": 144021,
-    "sourceSha256": "304195a29e0c58fe7b4964159515cebb03d54daeb5bb15b2f8167784f1aaabc0",
+    "sourceBytes": 139877,
+    "sourceSha256": "0af3e97c41a115df30fd0a4d71ae58c32209f9163e0c2892ab3ef31abe67dfe7",
     "variants": [
       {
-        "file": "/products/hybridloop/preview-03-compare-repeat-workouts-320w.webp",
+        "file": "/products/hybridloop/hl12-03-practice-320w.webp",
         "width": 320,
         "height": 695,
-        "bytes": 17198,
-        "sha256": "06106a303a5864faacea8deb8b98dbf5e3318cf94bb0f1ea16ab43f181cf1753"
+        "bytes": 18828,
+        "sha256": "804774676f627c77d3b266df9671e2bb12d70f89f8f63627d6dd4997d15c27bb"
       },
       {
-        "file": "/products/hybridloop/preview-03-compare-repeat-workouts-792w.webp",
+        "file": "/products/hybridloop/hl12-03-practice-792w.webp",
         "width": 792,
         "height": 1721,
-        "bytes": 55452,
-        "sha256": "b03efce437350bf0ec028c000ea4bdaed376eb9d84ccd2925d1a6f06fed7dd47"
+        "bytes": 57416,
+        "sha256": "e27e413fc900045888250d16d00408206a8abbec8440d61ab688b4ee22421857"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-04-retest.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 138342,
+    "sourceSha256": "1a3f839b014b171430fbc4bc32c2581ca8782640bbca6e7fd30a1f5a1e882968",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-04-retest-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 17720,
+        "sha256": "b05279035835f884de55ad8da43ffd16dd803da984b1c9b98c24d11076629227"
+      },
+      {
+        "file": "/products/hybridloop/hl12-04-retest-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 55260,
+        "sha256": "d8fc45bb9be1d19ca43cc5cfc49c9b179ae2b54bd50deb55bf50dde74dc31273"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-05-exercises.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 120015,
+    "sourceSha256": "2a224f3e77646e7c228a9cddf13fe7843e4269226afb9c7fc26da101b292d598",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-05-exercises-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 16114,
+        "sha256": "f4ebda4c8ab4075abd9bf9cd08cb9bfd53b2e09ca481ca15b47454fbd639e5c7"
+      },
+      {
+        "file": "/products/hybridloop/hl12-05-exercises-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 50320,
+        "sha256": "c622ee0a828c110cfcb9aa73ad92818fefccacf56ba83f78f94315985e90d36d"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-06-builder.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 126219,
+    "sourceSha256": "32ed2d10b4632c6af5efb1b8ac27c36b32c3acf7442202919a32621005552131",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-06-builder-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 16458,
+        "sha256": "2642a47195e74af9795b30de1efb28a209236d31ec174ee197ee6368b1b79a52"
+      },
+      {
+        "file": "/products/hybridloop/hl12-06-builder-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 50198,
+        "sha256": "580ce7c06ea2c9125244031287cb2760d26aa849070b8b324007cf64e1e4e2a5"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-07-pinned.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 133189,
+    "sourceSha256": "05e31507bc18acaca7b04dedea19b9b425b86a7ad62942ab4e0a8eba3e69d1e6",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-07-pinned-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 17568,
+        "sha256": "46e9434a6c24ec8471b1e593903c6abb606ae0c70121c4bbd788fa1a001c0ccf"
+      },
+      {
+        "file": "/products/hybridloop/hl12-07-pinned-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 53596,
+        "sha256": "2bf6eabc15f4f7807bfcddbaaf90c3ef4ca4933a05bf1b749db073eead5de7ee"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-08-progress.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 133527,
+    "sourceSha256": "64d2c87fba1a33742d00095f1d0f82b1041b36a02995b20d0abe64230b7de02a",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-08-progress-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 18054,
+        "sha256": "23c7ba0acffa80d805bc7ef02de3a4390b807429875f4cad8c50de6b9c1eb06d"
+      },
+      {
+        "file": "/products/hybridloop/hl12-08-progress-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 56150,
+        "sha256": "02b41358f62506e7153b9b26a9c5cf6507b106e3576e4b36a2cebcab5411a240"
+      }
+    ]
+  },
+  "/products/hybridloop/hl12-09-repeat.jpg": {
+    "width": 792,
+    "height": 1721,
+    "sourceBytes": 142895,
+    "sourceSha256": "c3b5547e92ca8f112ec3a83adb31d8f83a183221320441dd891457840264edb9",
+    "variants": [
+      {
+        "file": "/products/hybridloop/hl12-09-repeat-320w.webp",
+        "width": 320,
+        "height": 695,
+        "bytes": 19234,
+        "sha256": "7b17b1e6d49a874371507377b1fd965204b5be3b96369e7f399c1e6c7d132f28"
+      },
+      {
+        "file": "/products/hybridloop/hl12-09-repeat-792w.webp",
+        "width": 792,
+        "height": 1721,
+        "bytes": 58918,
+        "sha256": "de2c8ddd8649646ed9ae63759c0e175ddaa701ecd6ba2103399b95d5bd7e81d2"
       }
     ]
   },

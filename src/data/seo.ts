@@ -9,6 +9,12 @@ import { lastModified } from './freshness';
 import templateAssets from './template-assets.json' with { type: 'json' };
 
 const absolute = (path: string) => new URL(path, site.url).href;
+// Only a dedicated page whose main content is the video belongs in video search.
+export const watchVideo = (path: string) =>
+  [gearproofDemo, calvingpocketDemo].find(
+    (item) => path.replace(/^\/zh\//, '/') === item.path,
+  );
+
 const linkedApplications = [
   'gearproof',
   'calvingpocket',
@@ -38,7 +44,7 @@ const searchDescriptions: Record<string, string> = {
   '/products/gearproof':
     'Track camera kit checkout, partial returns and damaged accessories on one iPhone. Try GearProof free for 7 days, then unlock lifetime access. No subscription.',
   '/products/hybridloop':
-    'Import your own workout, run For Time, EMOM, AMRAP or intervals, then save and repeat the plan. Optional English voice commands. For iPhone.',
+    'Turn a race photo into split practice on iPhone. Time runs, stations or full workouts and compare repeat tests with the same setup.',
   '/guides/contractors':
     'Practical guides and free templates for T&M tickets, extra work and tool handovers. Keep job records separate from equipment movements.',
   '/guides/animal-records':
@@ -56,11 +62,13 @@ export const searchDescription = (path: string, fallback: string) =>
   searchDescriptions[path] || fallback;
 
 export function socialImage(englishPath: string, locale: Locale) {
-  const resource =
-    templates.find((item) => englishPath === `/templates/${item.slug}`) ||
-    guides.find((item) => englishPath === `/guides/${item.slug}`);
-  const sheet = resource && templates.find((item) => item.app === resource.app);
-  if (sheet && ['tmproof', 'pressrecipe', 'samejob'].includes(sheet.app)) {
+  const guide = guides.find((item) => englishPath === `/guides/${item.slug}`);
+  const sheet = templates.find(
+    (item) =>
+      englishPath === `/templates/${item.slug}` ||
+      item.slug === guide?.template,
+  );
+  if (sheet) {
     return {
       url: absolute(
         `/social/template-${sheet.slug}${locale === 'en' ? '' : '-zh'}.png`,
@@ -72,9 +80,9 @@ export function socialImage(englishPath: string, locale: Locale) {
   }
   const product = catalog.find(
     (item) =>
-      (resource &&
-        linkedApplications.includes(resource.app) &&
-        item.slug === resource.app) ||
+      (guide &&
+        linkedApplications.includes(guide.app) &&
+        item.slug === guide.app) ||
       englishPath === `/products/${item.slug}` ||
       englishPath.startsWith(`/products/${item.slug}/`) ||
       englishPath === `/${item.slug}` ||
@@ -170,9 +178,7 @@ export function structuredData(
       ...crumb,
     })),
   };
-  const demo = [gearproofDemo, calvingpocketDemo].find(
-    (item) => englishPath === item.path,
-  );
+  const demo = watchVideo(englishPath);
   if (demo) {
     const videoId = `${canonical}#video`;
     return {
@@ -186,6 +192,7 @@ export function structuredData(
           inLanguage: locale,
           mainEntity: { '@id': videoId },
           datePublished: demo.publishedAt,
+          dateModified: lastModified(englishPath),
           publisher: { '@id': organization['@id'] },
         },
         {

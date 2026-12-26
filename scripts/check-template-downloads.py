@@ -22,17 +22,30 @@ def check_pdf_return_links():
     count = 0
     pdfs = sorted(DOWNLOADS.glob("*.pdf"))
     assert pdfs, "Missing worksheet PDFs"
+    titles = set()
     for path in pdfs:
         slug, = [slug for slug in slugs if path.stem == slug or path.stem.startswith(slug + "-")]
         address = "hailinklabs.com/templates/" + slug
-        for page in PdfReader(path).pages:
+        name = next(t["title"][0] for t in templates if t["slug"] == slug)
+        reader = PdfReader(path)
+        title = reader.metadata.title
+        assert title and title not in titles, (path, title)
+        titles.add(title)
+        assert ('A4' if path.stem.endswith('-a4') else 'US Letter') in title, path
+        assert reader.root_object.get('/Lang') == 'en-US', path
+        for page in reader.pages:
             annotations = [ref.get_object() for ref in page.get("/Annots", [])]
             link, = [a for a in annotations if a.get("/Subtype") == "/Link"
                      and a.get("/A", {}).get("/URI") == "https://" + address]
             left, bottom, right, top = map(float, link["/Rect"])
             assert 0 <= left <= 40 < right < float(page.mediabox.width) - 100, path
             assert 0 < bottom < 24 < top < 42, path
-            assert address in page.extract_text(), path
+            assert top - bottom >= 28, path
+            assert link.get("/Contents") == name + " - example and downloads", path
+            assert [a.get("/A", {}).get("/URI") for a in annotations
+                    if a.get("/Subtype") == "/Link"] == ["https://" + address], path
+            text = page.extract_text()
+            assert "Example & downloads" in text and address in text, path
             count += 1
     print(f"Checked printed return addresses and clickable footer links on {count} pages of {len(pdfs)} PDFs.")
 

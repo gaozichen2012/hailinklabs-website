@@ -54,6 +54,78 @@ const d = (value: readonly string[]) => resourceText(value, locale);
 const summary = (value: readonly string[]) =>
   d(value).split(locale === 'en' ? /(?<=[.!?])\s+/ : /(?<=。)/)[0];
 const link = (target: string) => localizedPath(target, locale);
+// Explain one decision in each example that a reader could easily miss.
+const exampleTips: Record<string, string> = {
+  'calving-record-sheet': c(
+    'Two calves are shown. The two D01 rows show the same birth before and after tagging. Update D01 with CALF-42 and leave the unknown birth time as unknown. D02 is the second calf.',
+    '表里有两头犊牛。两行 D01 分别表示同一次出生在打标前后的状态。把 CALF-42 补到 D01，出生时间未知就保留未知。D02 才是第二头。',
+  ),
+  'puppy-weight-log': c(
+    'Read down the log by puppy ID. L1-A went from 350 g to 365 g. The 370 g entry belongs to L1-B. Check both IDs for each round before handing over the sheet.',
+    '按幼犬编号纵向读表。L1-A 从 350 克变为 365 克，370 克那条属于 L1-B。交班前按轮次核对两个编号是否都已记录。',
+  ),
+  'repeat-customer-invoice': c(
+    'The return visit has its own line items. Recheck the extra 1.5 hours of cleanup before sending the $141.75 invoice. Copying a previous visit never authorizes a charge.',
+    '这次上门要单独核对项目。发送 141.75 美元的发票前，确认本次确实有 1.5 小时的额外清理。复用旧记录不会发起扣款。',
+  ),
+  'time-and-materials-ticket': c(
+    'Read the acknowledgment before signing. In DEMO-T07 the supervisor confirms the work and quantities observed. The $186 total is a record of the work. Payment approval is a separate decision.',
+    '签名前先看签认范围。DEMO-T07 中，现场负责人确认所见的工作和数量。186 美元是工单记录的合计金额，付款需要另行确认。',
+  ),
+};
+// Keep the worksheet first. A second route shows the relevant iPhone workflow.
+const guideActions: Record<string, { path: string; label: string }> = {
+  samejob: {
+    path: '/products/samejob',
+    label: c(
+      'See how SameJob reuses past invoices, plus pricing and limits',
+      '查看 SameJob 如何复用历史发票，以及价格与限制',
+    ),
+  },
+  tmproof: {
+    path: '/products/tmproof',
+    label: c(
+      'See TMProof ticket signing, PDF export and pricing',
+      '查看 TMProof 工单签认、PDF 导出与价格',
+    ),
+  },
+  gearproof: {
+    path: '/products/gearproof/demo',
+    label: c(
+      'Watch GearProof handle a partial kit return',
+      '观看 GearProof 如何核对部分归还的器材',
+    ),
+  },
+  pressrecipe: {
+    path: '/products/pressrecipe#app-demo',
+    label: c(
+      'Compare two wash tests and the CSV from PressRecipe',
+      '对照 PressRecipe 两次水洗结果和导出的 CSV',
+    ),
+  },
+  litterround: {
+    path: '/products/litterround#gallery-title',
+    label: c(
+      'See how LitterRound tracks each puppy in a litter',
+      '查看 LitterRound 如何分别记录同窝幼犬',
+    ),
+  },
+  calvingpocket: {
+    path: '/products/calvingpocket#calving-demo',
+    label: c(
+      'Watch CalvingPocket record a birth before tagging',
+      '观看 CalvingPocket 如何先记录出生、后补耳标',
+    ),
+  },
+  hybridloop: {
+    path: '/products/hybridloop#hybridloop-demo',
+    label: c(
+      'Watch a race split and a repeat workout',
+      '观看 HybridLoop 的分段练习与复练演示',
+    ),
+  },
+};
+const guideAction = guide && guideActions[guide.app];
 const pageUpdatedAt = lastModified(link(path));
 const isTemplates = path.startsWith('/templates');
 const title = resource
@@ -178,8 +250,8 @@ const templateList = hub
         <pre lang="en">{importText}</pre>
         <p>
           {c(
-            'Select and copy the English text, then use Paste Clipboard in Import Workout. Adjust the sample to your usual training before starting.',
-            '选中并复制英文文本，在 Import Workout 选择 Paste Clipboard。开始前可按平时的训练内容调整示例。',
+            'Copy the sample. On Train, choose Import → Paste workout and paste the text. Review the draft and adjust the plan before starting.',
+            '复制示例。在 Train 选择 Import → Paste workout，粘贴文本。开始前核对草稿，按自己的计划调整。',
           )}
         </p>
         <a href="#workflow">{c('Follow the import steps', '查看导入步骤')}</a>
@@ -204,23 +276,10 @@ const templateList = hub
           <a href="#workflow">{c('Steps', '操作步骤')}</a>
           <a href="#common-mistakes">{c('Common mistakes', '常见错误')}</a>
         </div>
-        {guide.slug === 'repeat-invoice-workflow' && (
+        {guideAction && (
           <p class="resource-product-details task-app-shortcut">
-            <a class="text-link" href={link('/products/samejob')}>
-              {c(
-                'Prefer an iPhone workflow? See Invoice Again in SameJob, with pricing and limits',
-                '想在 iPhone 上完成？查看 SameJob 的 Invoice Again 流程、价格与限制',
-              )}
-            </a>
-          </p>
-        )}
-        {guide.slug === 'time-and-materials-ticket-template' && (
-          <p class="resource-product-details task-app-shortcut">
-            <a class="text-link" href={link('/products/tmproof')}>
-              {c(
-                'Prefer an iPhone workflow? See TMProof ticket signing, PDF export and pricing',
-                '想在 iPhone 上完成？查看 TMProof 工单签认、PDF 导出与价格',
-              )}
+            <a class="text-link" href={link(guideAction.path)}>
+              {guideAction.label}
             </a>
           </p>
         )}
@@ -386,28 +445,8 @@ const templateList = hub
         {guide.slug === 'equipment-checkout-log-template' && (
           <GearProofChoices locale={locale} />
         )}
-        {guide.app === 'gearproof' && (
-          <p>
-            <a href={link('/products/gearproof/demo')}>
-              {c(
-                'Watch GearProof reconcile a partial camera kit return',
-                '观看 GearProof 核对相机套装部分归还',
-              )}
-            </a>
-          </p>
-        )}
         {guide.app === 'calvingpocket' && (
           <CalvingDemo locale={locale} compact />
-        )}
-        {guide.app === 'hybridloop' && (
-          <p>
-            <a href={link('/products/hybridloop#hybridloop-demo')}>
-              {c(
-                'Watch the HybridLoop workout walkthrough',
-                '观看 HybridLoop 训练流程演示',
-              )}
-            </a>
-          </p>
         )}
         <section>
           <h2 id="common-mistakes">{c('Common mistakes', '常见错误')}</h2>
@@ -483,7 +522,7 @@ const templateList = hub
     {sheet && (
       <div class="resource-body">
         <section class="free-resource">
-          <h2 id="downloads">
+          <h2 id="downloads" tabindex="-1">
             {isTmSheet
               ? c('Downloads', '下载工单')
               : c('Download or print', '下载或打印')}
@@ -603,8 +642,8 @@ const templateList = hub
                 href={link('/products/hybridloop#hybridloop-demo')}
               >
                 {c(
-                  'Watch the HybridLoop import and repeat demo',
-                  '查看 HybridLoop 导入与复练演示',
+                  'Watch a split and a full workout in HybridLoop',
+                  '查看 HybridLoop 分段练习与整套训练演示',
                 )}
               </a>
             </div>
@@ -617,8 +656,8 @@ const templateList = hub
           >
             <p>
               {c(
-                'Prefer recording births on an iPhone? The worksheet stays free; CalvingPocket is a separate option.',
-                '想用 iPhone 记录出生？工作表仍可免费使用，CalvingPocket 是独立的可选 App。',
+                'No calf tag yet? On paper, keep a temporary ID with the dam and birth date. On iPhone, CalvingPocket can save an untagged calf and export the updated season.',
+                '还没有耳标？纸上先记临时编号、母牛和出生日期。iPhone 上可用 CalvingPocket 先保存未打标的犊牛，补录后再导出当季记录。',
               )}
             </p>
             <div class="resource-links">
@@ -674,8 +713,8 @@ const templateList = hub
           >
             <p>
               {c(
-                'Prefer recording the whole litter on an iPhone? The worksheet stays free; LitterRound is a separate option.',
-                '想用 iPhone 记录整窝幼犬？工作表仍可免费使用，LitterRound 是独立的可选 App。',
+                'Interrupted halfway through weighing a litter? LitterRound helps you resume the round and check each puppy’s weight history on your iPhone.',
+                '整窝称重做到一半被打断？回到 iPhone 上的 LitterRound 继续这一轮，再逐只核对体重历史。',
               )}
             </p>
             <div class="resource-links">
@@ -701,8 +740,8 @@ const templateList = hub
           >
             <p>
               {c(
-                'Prefer reusing customer details on an iPhone? The worksheet stays free; SameJob is a separate option.',
-                '想在 iPhone 上复用客户资料？工作表仍可免费使用，SameJob 是独立的可选 App。',
+                'Returning to the same customer? Use Invoice Again in SameJob, check this visit’s hours and send a new PDF. You mark payments manually.',
+                '又为同一位客户服务？在 SameJob 中用 Invoice Again 复用旧发票，核对本次工时后发送新的 PDF。收款状态由你手动记录。',
               )}
             </p>
             <div class="resource-links">
@@ -736,6 +775,27 @@ const templateList = hub
             )}
           </summary>
           <WorksheetPreview sheet={sheet} locale={locale} example />
+          {exampleTips[sheet.slug] && (
+            <p class="example-tip">{exampleTips[sheet.slug]}</p>
+          )}
+          <div class="example-actions">
+            <a class="button" href="#downloads">
+              {c('Choose a blank download', '返回下载区选取空白表')}
+            </a>
+            {product && (
+              <a class="text-link" href="#app-workflow">
+                {c(
+                  `See ${product.name} steps and pricing`,
+                  `查看 ${product.name} 的步骤与价格`,
+                )}
+              </a>
+            )}
+            {sheet.app === 'samejob' && (
+              <a class="text-link" href="#invoice-excel">
+                {c('Go to Excel with formulas', '跳到公式 Excel 下载入口')}
+              </a>
+            )}
+          </div>
         </details>
         {'walkthrough' in sheet && sheet.walkthrough && (
           <section id="record-walkthrough">
@@ -837,7 +897,7 @@ const templateList = hub
       </div>
     )}
     {product && resource && (
-      <aside class="related-app resource-body">
+      <aside id="app-workflow" tabindex="-1" class="related-app resource-body">
         <h2>
           {c(
             `Continue this task with ${product.name}`,

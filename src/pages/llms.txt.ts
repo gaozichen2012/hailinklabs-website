@@ -14,7 +14,7 @@ export const GET: APIRoute = () =>
       `Website: ${site.url}`,
       `Support email: ${site.email}`,
       // Reviewed content date, independent of builds and listing rechecks.
-      'Last updated: 2026-12-10',
+      'Last updated: 2026-12-26',
       'This discovery file is supplementary; it is not a Google ranking requirement or a guarantee of AI citations.',
       '',
       '## Indexes',
@@ -50,7 +50,7 @@ export const GET: APIRoute = () =>
                 : []),
               ...(item.slug === 'hybridloop'
                 ? [
-                    `- [Workout walkthrough using App Store screenshots](${site.url}/products/hybridloop#hybridloop-demo)`,
+                    `- [Race splits, practice and repeat workouts on iPhone](${site.url}/products/hybridloop#hybridloop-demo)`,
                   ]
                 : []),
             ]),

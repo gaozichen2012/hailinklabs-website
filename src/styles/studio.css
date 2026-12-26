@@ -1072,3 +1072,33 @@ h1 {
     min-height: 8em;
   }
 }
+
+/* Keep the screenshot complete and leave room for trial terms after a jump. */
+@media screen and (max-width: 600px) {
+  .matrix-card.has-screen {
+    gap: 10px;
+    padding: 16px;
+  }
+  .has-screen .card-art {
+    width: calc(100% + 32px);
+    height: clamp(144px, 42vw, 220px);
+    margin: -16px -16px 4px;
+    padding: 8px;
+  }
+  .has-screen .card-art img {
+    height: calc(clamp(144px, 42vw, 220px) - 16px);
+  }
+  .matrix-card.has-screen .card-value {
+    font-size: 1rem;
+  }
+  .matrix-card.has-screen > .text-link {
+    padding-block: 8px;
+    min-height: 44px;
+  }
+  .matrix-card .store-download .button {
+    width: 100%;
+    padding-inline: 10px;
+    gap: 6px;
+    text-align: center;
+  }
+}

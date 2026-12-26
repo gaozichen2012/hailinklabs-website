@@ -2178,12 +2178,12 @@
       "将示例计划粘贴到 HybridLoop，核对轮数、距离和休息，完成首次计时并保存原计划以便复练。"
     ],
     "answer": [
-      "To run your first workout in HybridLoop, open Import Workout and paste a short English plan with one movement per line. Tap Parse Draft, then check the rounds, units and timing rule. Choose Save & Start when you are ready, confirm each completed task, and review the saved result. Use Repeat Original Plan in History to run the same plan again.",
-      "首次使用 HybridLoop 时，打开 Import Workout，粘贴每行一个动作的英文计划。点击 Parse Draft，检查轮数、单位和计时规则。准备好后选择 Save & Start，逐项确认实际完成内容并查看保存的结果。下次在 History 选择 Repeat Original Plan，按同一计划复练。"
+      "On Train, choose Import → Paste workout. Paste one movement per line, then check the draft for rounds, units and timing. If you entered the text manually, tap Parse Draft. Choose Save & Start to begin. To import a race result, choose Race photo instead.",
+      "在 Train 选择 Import → Paste workout，粘贴每行一个动作的计划，核对草稿里的轮数、单位和计时方式。若手动输入文本，点 Parse Draft。选 Save & Start 开始。导入比赛成绩请另选 Race photo。"
     ],
     "definition": [
-      "An imported draft is an editable version of your plan. HybridLoop recognizes English workout text and can extract text from an image on your iPhone.",
-      "导入草稿是计划的可编辑版本。HybridLoop 能读取英文训练文本，也能在 iPhone 上识别图片文字。"
+      "A workout draft lets you correct the plan before saving. HybridLoop can read English, Chinese and mixed workout text. Use Workout photo for a plan in an image.",
+      "训练草稿可在保存前修正计划。HybridLoop 支持英文、中文和中英混排的训练文本。图片形式的训练计划请选择 Workout photo。"
     ],
     "audience": [
       "People bringing an existing plan from notes, a coach or a whiteboard to the iPhone timer.",
@@ -2208,20 +2208,20 @@
     "importText": "3 rounds\nRun 800 m\nRow 500 m\nWall Ball 20 reps\nRest 60 s",
     "steps": [
       [
-        "Copy the sample text. On the Train screen, open Import Workout, tap Paste Clipboard, then Parse Draft.",
-        "复制示例文本。在 Train 打开 Import Workout，点 Paste Clipboard，再点 Parse Draft。"
+        "Copy the sample. From Train, choose Import → Paste workout. Use the paste button to read the clipboard, or enter the text and choose Parse Draft.",
+        "复制示例。在 Train 选择 Import → Paste workout。用粘贴按钮读取剪贴板，或输入文本后选择 Parse Draft。"
       ],
       [
         "Choose Review and Edit Draft. Verify For Time, three rounds, the order of movements and the rest duration. Correct any import warnings.",
         "选择 Review and Edit Draft，核对 For Time、三轮、动作顺序和休息时长，并处理导入警告。"
       ],
       [
-        "Choose Save & Start. Use the touch controls to confirm work when completed. If you finish early, use Finish and confirm Finish Workout. Review what was recorded before leaving.",
-        "选择 Save & Start。完成任务时用触控按钮确认；提前结束时用 Finish 并确认 Finish Workout。离开前检查实际记录。"
+        "Choose Save & Start when ready. Follow the timer and confirm each exercise as you finish it. Review the recorded result, including anything you skipped.",
+        "准备好后选 Save & Start。按计时提示逐项完成并确认，再核对训练记录和跳过的项目。"
       ],
       [
-        "Open the saved session in History and choose Repeat Original Plan when you want to run it again.",
-        "在 History 打开已保存的训练，需要按原计划再练时选择 Repeat Original Plan。"
+        "Open the completed session in Log → Training. Choose Repeat workout to reuse the plan.",
+        "在 Log → Training 打开已完成的训练，选择 Repeat workout 复用计划。"
       ]
     ],
     "mistakes": [
@@ -2241,8 +2241,8 @@
           "粘贴后会立即开始计时吗？"
         ],
         "answer": [
-          "No. Paste Clipboard fills the text field. Parse Draft and Review and Edit Draft let you check the plan before you choose Save & Start.",
-          "不会。Paste Clipboard 只填入文本。你可用 Parse Draft 和 Review and Edit Draft 核对计划，之后自行选择 Save & Start。"
+          "No. Pasting creates a draft. Check any warnings and choose Review and Edit Draft. Save Only keeps the plan for later. Save & Start begins the workout.",
+          "不会。粘贴后生成草稿。核对提示，选择 Review and Edit Draft。Save Only 只保存计划，Save & Start 开始训练。"
         ]
       },
       {
@@ -2251,13 +2251,23 @@
           "需要使用英文语音指令吗？"
         ],
         "answer": [
-          "No. The import sample stays in English for the parser. Touch controls are available for the workout.",
-          "不用。导入示例使用英文供解析器处理，训练时可以全程用触控。"
+          "No. The sample is in English. The app also reads Chinese workout text. Voice commands are optional and use English. You can use touch controls throughout.",
+          "不用。这里是英文示例，也可以导入中文训练文本。语音指令可选且使用英文，可以全程用触控。"
+        ]
+      },
+      {
+        "question": [
+          "What if the photo shows results instead of a plan?",
+          "如果照片是比赛成绩，应该怎么导入？"
+        ],
+        "answer": [
+          "Choose Import → Race photo. Verify each split and the race date. Save the full result or just one split. Open the race in Log → Races and tap a split to practice it.",
+          "在 Import 选择 Race photo。核对分段和比赛日期，保存整场成绩或单个分段。在 Log → Races 打开比赛，点相应分段即可单练。"
         ]
       }
     ],
     "publishedAt": "2026-11-20",
-    "updatedAt": "2026-11-20"
+    "updatedAt": "2026-12-26"
   },
   {
     "app": "hybridloop",
@@ -2446,8 +2456,8 @@
     ],
     "steps": [
       [
-        "Open your previous completed session and choose Repeat Original Plan in HybridLoop.",
-        "在 HybridLoop 打开上一次完成的训练，选择 Repeat Original Plan。"
+        "In HybridLoop, open Log → Training, select a completed session and choose Repeat workout.",
+        "在 HybridLoop 打开 Log → Training，选择一次已完成的训练并点 Repeat workout。"
       ],
       [
         "Record what actually happened in the new session. Check its result and timing conditions before comparing.",
@@ -2458,8 +2468,8 @@
         "在记录表注明替换动作、缩短距离或提前结束。未知结果标记为未记录。"
       ],
       [
-        "If you want to keep a variation, use Review & Repeat to review the recorded tasks as a new plan.",
-        "如果想保留变式，使用 Review & Repeat 核对实际任务并另存为新计划。"
+        "To keep a variation, review the recorded exercises and make a separate plan. Leave the original benchmark intact.",
+        "需要保留变式时，核对实际完成的动作，另存一份计划，保留原来的对照基准。"
       ]
     ],
     "mistakes": [
@@ -2492,10 +2502,20 @@
           "The PDF and CSV are independent logs for review. Use the text or image workflow to import a plan, and a HybridLoop JSON backup to restore previously saved app records.",
           "PDF 和 CSV 是独立记录表。用文本或图片流程导入计划，用 HybridLoop JSON 备份恢复此前的 App 记录。"
         ]
+      },
+      {
+        "question": [
+          "Can I use a single race split as a test result?",
+          "能把比赛分段当作单项测试成绩吗？"
+        ],
+        "answer": [
+          "Use it as a reference. A 200 m carry during a race and a 200 m standalone test are separate records. Match the weight per hand, equipment, course and timing method when comparing two tests.",
+          "比赛分段可作为参考。比赛中的 200 米农夫行走和独立 200 米测试分别记录。比较两次测试时，核对单手负重、器械、路线和计时方式。"
+        ]
       }
     ],
     "publishedAt": "2026-11-20",
-    "updatedAt": "2026-11-24",
+    "updatedAt": "2026-12-26",
     "workedExample": {
       "title": [
         "Compare two repeats and one variation",

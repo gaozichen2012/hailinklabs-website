@@ -72,15 +72,24 @@ for (const chinese of [false, true]) {
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toBeFocused();
     await page.keyboard.press(tabKey);
-    const workout = page.getByRole('link', {
-      name: chinese ? 'HybridLoop 为训练计时' : 'HybridLoop workout timer',
-    });
-    await expect(workout).toBeFocused();
-    await expect(workout).toHaveAttribute(
-      'href',
-      `${chinese ? '/zh' : ''}/products/hybridloop`,
-    );
-    await page.keyboard.press(tabKey);
+    const tasks = [
+      ['samejob', chinese ? '开票' : 'invoicing'],
+      ['gearproof', chinese ? '登记器材借还' : 'equipment loans'],
+      ['tmproof', chinese ? '填写现场工单' : 'field tickets'],
+      ['hybridloop', chinese ? 'HybridLoop 为训练计时' : 'HybridLoop'],
+    ];
+    for (const [slug, name] of tasks) {
+      const task = page
+        .locator('.hero-bottom')
+        .getByRole('link', { name, exact: true });
+      await expect(task).toBeFocused();
+      await expect(task).toBeInViewport();
+      await expect(task).toHaveAttribute(
+        'href',
+        `${chinese ? '/zh' : ''}/products/${slug}`,
+      );
+      await page.keyboard.press(tabKey);
+    }
     const products = page.getByRole('link', {
       name: chinese ? /浏览 \d+ 款 iPhone App/ : /Browse \d+ iPhone apps/,
     });

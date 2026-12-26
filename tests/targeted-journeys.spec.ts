@@ -78,7 +78,7 @@ for (const prefix of ['', '/zh']) {
     await video.evaluate((v: HTMLVideoElement) => v.pause());
     await expect(page.locator('.store-download a')).toHaveAttribute(
       'href',
-      buildAppStoreUrl({ slug: 'calvingpocket' })!,
+      buildAppStoreUrl({ slug: 'calvingpocket', content: 'demo' })!,
     );
     await page.locator('.language-switch').click();
     await expect(page).toHaveURL(

@@ -19,11 +19,14 @@ const link = (path: string) => localizedPath(path, locale);
   description={copy(demo.description, locale)}
 >
   <article class="watch-page">
-    <a class="breadcrumb" href={link('/products/gearproof')}>
-      GearProof · {c('Product information', '产品介绍')}
-    </a>
-    <h1>{copy(demo.title, locale)}</h1>
-    <GearProofDemo locale={locale} watchPage />
+    <GearProofDemo locale={locale} watchPage>
+      <div>
+        <a class="breadcrumb" href={link('/products/gearproof')}>
+          GearProof · {c('Product information', '产品介绍')}
+        </a>
+        <h1>{copy(demo.title, locale)}</h1>
+      </div>
+    </GearProofDemo>
     <section id="transcript">
       <h2>
         {c('Video transcript and visual walkthrough', '视频字幕与画面步骤说明')}
@@ -61,7 +64,7 @@ const link = (path: string) => localizedPath(path, locale);
           'GearProof 面向一名负责人记录共享器材。演示覆盖借出与归还核对，不展示多手机同步、预约或真实购买。试用、终身权益与备份详情见产品页。',
         )}
       </p>
-      <AppStoreLink locale={locale} slug="gearproof" />
+      <AppStoreLink locale={locale} slug="gearproof" content="demo" />
       <ul>
         <li>
           <a href={link('/products/gearproof')}>

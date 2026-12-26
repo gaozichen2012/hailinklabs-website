@@ -49,16 +49,18 @@ const captionIndex = locale === 'en' ? 0 : 1;
         <p>
           {locale === 'en' ? (
             <>
-              Practical iPhone apps for invoicing, equipment handoffs and field
-              records. For training, try the{' '}
-              <a href={href('/products/hybridloop')}>
-                HybridLoop workout timer
-              </a>
-              .
+              Use your iPhone for{' '}
+              <a href={href('/products/samejob')}>invoicing</a>,{' '}
+              <a href={href('/products/gearproof')}>equipment loans</a> and{' '}
+              <a href={href('/products/tmproof')}>field tickets</a>. Time
+              workouts with{' '}
+              <a href={href('/products/hybridloop')}>HybridLoop</a>.
             </>
           ) : (
             <>
-              用 iPhone App 开票、交接器材和记录现场工作，也可以用
+              用 iPhone <a href={href('/products/samejob')}>开票</a>、
+              <a href={href('/products/gearproof')}>登记器材借还</a>、
+              <a href={href('/products/tmproof')}>填写现场工单</a>，或用
               <a href={href('/products/hybridloop')}>HybridLoop 为训练计时</a>。
             </>
           )}

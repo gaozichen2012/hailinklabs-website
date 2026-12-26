@@ -72,6 +72,10 @@ for (const u of urls) {
   assert.equal(new URL(u.loc).pathname, canonicalPath(new URL(u.loc).pathname));
 }
 const sitemap = new Map(urls.map((u) => [u.loc, u.lastmod]));
+const videos = new Map(
+  urls.filter((u) => u['video:video']).map((u) => [u.loc, u['video:video']]),
+);
+assert.equal(videos.size, 4, 'Two dedicated watch pages in both languages');
 const pages = new Map();
 const names = await readdir('dist', { recursive: true });
 for (const name of names.filter((name) => name.endsWith('.html'))) {
@@ -111,6 +115,45 @@ for (const name of names.filter((name) => name.endsWith('.html'))) {
     origin + canonicalPath(path),
   );
   const schemas = get('script').map((n) => JSON.parse(text(n)));
+  const video = videos.get(origin + path);
+  const videoMeta = (key) =>
+    attr(get('meta', (n) => attr(n, 'property') === key)[0] || {}, 'content');
+  const watchPage = /^\/(zh\/)?products\/(gearproof|calvingpocket)\/demo$/.test(
+    path,
+  );
+  assert.equal(Boolean(video), watchPage, path);
+  assert.equal(videoMeta('og:type') === 'video.other', watchPage, path);
+  if (video) {
+    const nodes = schemas.flatMap((s) => s['@graph'] || []);
+    const webPage = nodes.find((n) => n['@type'] === 'WebPage');
+    const recording = nodes.find((n) => n['@type'] === 'VideoObject');
+    const players = get('video');
+    assert.equal(players.length, 1, path);
+    assert.equal(webPage.mainEntity['@id'], recording['@id'], path);
+    assert.equal(webPage.dateModified, sitemap.get(origin + path), path);
+    assert.equal(video['video:publication_date'], webPage.datePublished, path);
+    assert.equal(video['video:title'], recording.name, path);
+    assert.equal(video['video:description'], recording.description, path);
+    assert.equal(video['video:content_loc'], recording.contentUrl, path);
+    assert.equal(videoMeta('og:video'), recording.contentUrl, path);
+    assert.equal(videoMeta('og:video:type'), 'video/mp4', path);
+    assert.equal(
+      origin + attr(get('source')[0], 'src'),
+      recording.contentUrl,
+      path,
+    );
+    const poster = origin + attr(players[0], 'poster');
+    assert.equal(video['video:thumbnail_loc'], poster, path);
+    assert.equal(videoMeta('og:video:image'), poster, path);
+    assert.deepEqual(recording.thumbnailUrl, [poster], path);
+    for (const dimension of ['width', 'height']) {
+      assert.equal(
+        videoMeta('og:video:' + dimension),
+        attr(players[0], dimension),
+        path,
+      );
+    }
+  }
   for (const schema of schemas) {
     assert.equal(schema['@context'], 'https://schema.org');
     assert(
@@ -380,10 +423,14 @@ assert(discovery.includes('use a .pressrecipe file'));
 const date = discovery.match(/^Last updated: (.+)$/m)?.[1];
 // Pin the reviewed text together with its date. Changes to markup, build
 // time or listing verification dates must not refresh this file.
-assert.equal(date, '2026-12-10', 'Review discovery content date');
+assert(discovery.includes('Can I keep just one split from a race photo?'));
+assert(
+  discovery.includes('Race photo reads English, Chinese or mixed results'),
+);
+assert.equal(date, '2026-12-26', 'Review discovery content date');
 assert.equal(
   createHash('sha256').update(discovery).digest('hex'),
-  '21e12bd1646ef72ad329bf3eabdd12100e1e6e5a50f2c790937868f3b875ac47',
+  'fe6a1484bb3e2e2d6f35209b5e7841128c5cfb22c0b6aec9119063c056065d1f',
   'Review llms.txt changes and the semantic update date together',
 );
 for (const [slug, url] of listings) {

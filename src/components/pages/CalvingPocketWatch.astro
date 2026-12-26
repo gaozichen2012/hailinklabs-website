@@ -19,19 +19,32 @@ const link = (path: string) => localizedPath(path, locale);
   description={copy(demo.description, locale)}
 >
   <article class="watch-page">
-    <a class="breadcrumb" href={link('/products/calvingpocket')}>
-      CalvingPocket · {c('Product information', '产品介绍')}
-    </a>
-    <h1>{copy(demo.title, locale)}</h1>
-    <CalvingDemo locale={locale} watchPage />
+    <CalvingDemo locale={locale} watchPage>
+      <div>
+        <a class="breadcrumb" href={link('/products/calvingpocket')}>
+          CalvingPocket · {c('Product information', '产品介绍')}
+        </a>
+        <h1>{copy(demo.title, locale)}</h1>
+      </div>
+    </CalvingDemo>
+    <nav
+      class="watch-links"
+      aria-label={c('After the demo', '演示后可选的操作')}
+    >
+      <a href="#transcript">{c('Follow the four steps', '查看四步操作')}</a>
+      <a href="#season-check">{c('Check the export', '核对导出记录')}</a>
+      <a href="#try-calvingpocket">
+        {c('Try CalvingPocket on iPhone', '在 iPhone 上试用 CalvingPocket')}
+      </a>
+    </nav>
     <section id="transcript">
       <h2>
         {c('Video transcript and visual walkthrough', '视频字幕与画面步骤说明')}
       </h2>
       <p>
         {c(
-          'This is a silent recording. Each heading below reproduces or describes a video chapter; the text explains the visible action. The example is fictional, not a customer testimonial.',
-          '视频无旁白。下方标题对应视频章节，文字说明可见操作。示例为虚构数据，不是客户证言。',
+          'In this fictional example, a heifer is born on October 30 at 4:50 pm. The tag will come later. Select a time to replay that part of the silent video.',
+          '虚构示例中，一头母犊在 10 月 30 日下午 4 点 50 分出生，耳标稍后才有。选择下方时间可重放对应的无声片段。',
         )}
       </p>
       <ol class="transcript">
@@ -48,7 +61,44 @@ const link = (path: string) => localizedPath(path, locale);
         ))}
       </ol>
     </section>
-    <section>
+    <section id="season-check" tabindex="-1">
+      <h2>
+        {c(
+          'One birth, one line in the season export',
+          '一次出生，在当季导出中只记一条',
+        )}
+      </h2>
+      <p>
+        {c(
+          'When the tag arrives, match dam DEMO057, the heifer and the birth time to Untagged #1. Open that record, choose Edit and save DEMO-A101 in Calf ID. Check the season list for one calf with those details.',
+          '拿到耳标后，用母牛 DEMO057、母犊和出生时间核对 Untagged #1。打开该条记录，选择 Edit，在 Calf ID 填入 DEMO-A101 并保存。回到当季列表，确认这些信息只对应一头犊牛。',
+        )}
+      </p>
+      <dl>
+        <dt>{c('For a spreadsheet', '交给表格软件')}</dt>
+        <dd>
+          {c(
+            'In Settings, choose Export Current Season CSV. Find DEMO-A101 under the correct dam. Import ID columns as text to keep leading zeros. Birth times in CSV use UTC.',
+            '在 Settings 选择 Export Current Season CSV，核对 DEMO-A101 与母牛是否匹配。编号列按文本导入，保留开头的零。CSV 的出生时间使用 UTC。',
+          )}
+        </dd>
+        <dt>{c('For a paper handoff', '交接纸质记录')}</dt>
+        <dd>
+          {c(
+            'Choose Printable Season Report. The PDF shows times in your iPhone’s current time zone. Check the season and calf count before sharing a copy.',
+            '选择 Printable Season Report。PDF 按 iPhone 当前时区显示时间。分享前核对产犊季和犊牛数量。',
+          )}
+        </dd>
+        <dt>{c('For a move to another phone', '需要换手机')}</dt>
+        <dd>
+          {c(
+            'Choose Create Full Backup and keep the backup somewhere you can retrieve it. A CSV or printed report cannot restore the book.',
+            '选择 Create Full Backup，把备份放到换机后也能取用的位置。CSV 和打印报表都不能恢复完整的记录本。',
+          )}
+        </dd>
+      </dl>
+    </section>
+    <section id="try-calvingpocket" tabindex="-1">
       <h2>
         {c(
           'Prepare your calving book before heading out',
@@ -57,11 +107,11 @@ const link = (path: string) => localizedPath(path, locale);
       </h2>
       <p>
         {c(
-          'Activate the seven-day free trial or restore existing access while online, then record calves offline with active access. The trial does not renew or charge automatically. Read the product page for lifetime pricing, exports and full backups.',
-          '请先联网激活七天免费试用，或恢复已有购买，确认访问权限有效后即可离线记录。试用不会自动续费或扣款。终身价格、导出与完整备份详情见产品页。',
+          'Open the current season while you have coverage. If someone else is on the next shift, agree on one recording phone and share a report at handoff. Records stay on the device.',
+          '出发前在有网络的地方打开本季记录。有人接班时，先约定使用同一台记录手机，交班时再分享报表。记录保存在设备本地。',
         )}
       </p>
-      <AppStoreLink locale={locale} slug="calvingpocket" />
+      <AppStoreLink locale={locale} slug="calvingpocket" content="demo" />
       <ul>
         <li>
           <a href={link('/products/calvingpocket')}>
@@ -97,6 +147,23 @@ const link = (path: string) => localizedPath(path, locale);
   }
   section {
     margin-block: 2.5rem;
+  }
+  .watch-links {
+    display: flex;
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
+  }
+  .watch-links a,
+  .transcript a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0.3rem 0 1.2rem;
   }
   .transcript {
     padding-left: 1.5rem;

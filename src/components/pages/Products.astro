@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Product from '../../components/Product.astro';
 import { localizedPath, type Locale } from '../../data/i18n';
 import { copy } from '../../data/products';
-import { catalog, categories, listings } from '../../data/catalog';
+import { appTasks, catalog, categories, listings } from '../../data/catalog';
 
 interface Props {
   locale: Locale;
@@ -54,8 +54,9 @@ const productsBySlug = new Map(
       aria-label={locale === 'en' ? 'Jump to an app' : '直达 App'}
     >
       {downloadable.map(({ slug, name }) => (
-        <a href={`#download-${slug}`} lang="en">
-          {name}
+        <a href={`#download-${slug}`}>
+          <span lang="en">{name}</span>
+          {appTasks[slug] && <small>{copy(appTasks[slug], locale)}</small>}
         </a>
       ))}
     </nav>
@@ -147,22 +148,36 @@ const productsBySlug = new Map(
 
 <style>
   .app-jumps {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 8px;
     margin: 1rem 0;
     scroll-margin-top: 1rem;
   }
   .app-jumps a {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-decoration: none;
     min-height: 44px;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
 
+  .app-jumps a:hover {
+    border-color: var(--green);
+  }
+  .app-jumps small {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.875rem;
+  }
+
   #downloadable :global(.matrix-card) {
-    scroll-margin-top: 1.75rem;
+    scroll-margin-top: 0;
   }
   .full-catalog > summary {
     padding-block: 0.75rem;
