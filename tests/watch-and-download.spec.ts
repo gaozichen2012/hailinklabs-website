@@ -36,6 +36,9 @@ for (const prefix of ['', '/zh']) {
               [1000, 500],
               [844, 390],
               [601, 360],
+              [667, 375],
+              [761, 375],
+              [999, 599],
               [1024, 768],
               [1440, 900],
             ]) {
@@ -74,7 +77,7 @@ for (const prefix of ['', '/zh']) {
             await button.tap({ trial: true });
           } else {
             await expect(qr).toBeVisible();
-            if (width >= 844) await expect(qr).toBeInViewport({ ratio: 0.999 });
+            await expect(qr).toBeInViewport({ ratio: 0.999 });
             await button.click({ trial: true });
             await expect(qr).toHaveAttribute(
               'src',
