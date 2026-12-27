@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/studio.css';
 import '../styles/resources.css';
 import guideDetailCSS from '../styles/guide-detail.css?url&no-inline';
+import guideTargetsCSS from '../styles/guide-targets.css?url&no-inline';
 import watchCSS from '../styles/watch.css?url&no-inline';
 import downloadableCSS from '../styles/downloadable.css?url&no-inline';
 import { canonicalPath, isAlias } from '../data/route-policy';
@@ -132,9 +133,16 @@ const nav = [
         media={
           resource && 'workedExample' in resource && resource.workedExample
             ? 'all'
-            : 'print'
+            : 'print, screen and (max-width: 62rem), screen and (any-pointer: coarse)'
         }
         href={guideDetailCSS}
+      />
+    )}
+    {!printGuide && englishPath.startsWith('/guides/') && (
+      <link
+        rel="stylesheet"
+        media="screen and (max-width: 62rem), screen and (any-pointer: coarse)"
+        href={guideTargetsCSS}
       />
     )}
     {watch && <link rel="stylesheet" href={watchCSS} />}

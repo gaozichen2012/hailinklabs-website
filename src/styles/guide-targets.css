@@ -1,0 +1,15 @@
+@media screen and (max-width: 62rem), screen and (any-pointer: coarse) {
+  .resource-page
+    .resource-body
+    section
+    > ul
+    > li
+    > a:only-child:is([href^='/products/'], [href^='/zh/products/']) {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    min-height: 44px;
+    padding-block: 8px;
+    max-width: 100%;
+  }
+}
