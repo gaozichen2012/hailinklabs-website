@@ -118,7 +118,7 @@ for (const prefix of ['', '/zh']) {
   }) => {
     await page.setViewportSize({ width: 320, height: 667 });
     await page.goto(prefix + product);
-    const shots = page.locator('.product-gallery').last().locator('figure a');
+    const shots = page.locator('.product-gallery').last().locator('figure > a');
     const files = [
       'timer',
       'race-photo',

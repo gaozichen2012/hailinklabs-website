@@ -44,7 +44,7 @@ for (const prefix of ['', '/zh']) {
           .map((caption) => caption.textContent),
       );
     expect(overflow).toEqual([]);
-    const original = figures.first().locator('a');
+    const original = figures.first().locator(':scope > a');
     const href = await original.getAttribute('href');
     await original.press('Enter');
     await expect(page).toHaveURL(href!);

@@ -78,17 +78,19 @@ const galleryId = lead ? 'gallery-preview-title' : 'gallery-title';
               alt={shot.caption[locale === 'en' ? 0 : 1]}
             />
           </a>
-          <figcaption>{shot.caption[locale === 'en' ? 0 : 1]}</figcaption>
-          {!lead && example && (
-            <div class="screen-actions">
-              <a href="#gallery-preview-title">
-                {locale === 'en' ? 'Back to example' : '返回示例'}
-              </a>
-              <a href="#get-app">
-                {locale === 'en' ? 'Price & download' : '价格与下载'}
-              </a>
-            </div>
-          )}
+          <figcaption>
+            {shot.caption[locale === 'en' ? 0 : 1]}
+            {!lead && example && (
+              <div class="screen-actions">
+                <a href="#gallery-preview-title">
+                  {locale === 'en' ? 'Back to example' : '返回示例'}
+                </a>
+                <a href="#get-app">
+                  {locale === 'en' ? 'Price & download' : '价格与下载'}
+                </a>
+              </div>
+            )}
+          </figcaption>
         </figure>
       ))}
     </div>
