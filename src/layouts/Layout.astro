@@ -5,6 +5,8 @@ import '../styles/resources.css';
 import guideDetailCSS from '../styles/guide-detail.css?url&no-inline';
 import guideTargetsCSS from '../styles/guide-targets.css?url&no-inline';
 import watchCSS from '../styles/watch.css?url&no-inline';
+import exampleCSS from '../styles/product-example.css?url&no-inline';
+import { productExample } from '../data/product-examples';
 import downloadableCSS from '../styles/downloadable.css?url&no-inline';
 import { canonicalPath, isAlias } from '../data/route-policy';
 import { resourceForPath } from '../data/resources';
@@ -127,6 +129,9 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {appSlug && !resource && <link rel="stylesheet" href={downloadableCSS} />}
+    {appSlug && !resource && productExample(appSlug) && (
+      <link rel="stylesheet" href={exampleCSS} />
+    )}
     {printGuide && (
       <link
         rel="stylesheet"

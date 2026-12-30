@@ -1,4 +1,5 @@
 ---
+import { productExample } from '../../data/product-examples';
 import DownloadPanel from '../DownloadPanel.astro';
 import RelatedResources from '../RelatedResources.astro';
 import { guides, templates } from '../../data/resources';
@@ -19,6 +20,7 @@ interface Props {
   product: ProductData;
 }
 const { locale, product: p } = Astro.props;
+const example = productExample(p.slug);
 const isHybridLoop = p.slug === 'hybridloop';
 const highlight = highlights[p.slug];
 const hasDownload = Boolean(listings[p.slug]);
@@ -69,8 +71,19 @@ const href = (suffix: string) =>
         {p.storeName}
       </h1>
       {!isHybridLoop && <p class="intro-copy">{c(p.subtitle)}</p>}
-      <p class="product-positioning">{c(p.description)}</p>
+      <p
+        id={example ? 'get-app' : undefined}
+        tabindex={example ? -1 : undefined}
+        class="product-positioning"
+      >
+        {c(p.description)}
+      </p>
       {hasDownload && <AppStoreLink locale={locale} slug={p.slug} />}
+      {example && (
+        <a class="example-jump" href="#gallery-preview-title">
+          {c(example.title)} <span aria-hidden="true">↓</span>
+        </a>
+      )}
       {highlight && <p class="data-summary">{c(highlight.data)}</p>}
       {!hasDownload && <p class="availability">{c(availability(p.slug))}</p>}
       {p.slug === 'pressrecipe' && (

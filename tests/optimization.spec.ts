@@ -3,6 +3,7 @@ import { catalog, categories, listings } from '../src/data/catalog';
 import { buildAppStoreUrl } from '../src/data/app-store';
 import qrTargets from '../src/data/download-qr.json' with { type: 'json' };
 import { productGalleries } from '../src/data/screenshots';
+import { productExample } from '../src/data/product-examples';
 import { templates } from '../src/data/resources';
 for (const prefix of ['', '/zh']) {
   test(`${prefix || 'English'} downloadable catalog preserves every category deep link`, async ({
@@ -91,7 +92,7 @@ for (const prefix of ['', '/zh']) {
         page.locator('.product-opening .product-gallery img'),
       ).toHaveAttribute(
         'src',
-        `/products/${slug}/${productGalleries[slug][0].file}.jpg`,
+        `/products/${slug}/${productExample(slug)?.lead.file ?? productGalleries[slug][0].file}.jpg`,
       );
       await expect(
         page.locator('.product-intro .store-download a'),
